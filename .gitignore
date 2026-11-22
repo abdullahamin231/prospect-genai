@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.token.json
+data/*.jsonl
+data/*.json
+data/*.sqlite3
+data/cache/
+data/outbox/
+data/uploads/
+results/*.json
+results/*.jsonl
