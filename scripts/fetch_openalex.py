@@ -144,20 +144,34 @@ def fetch_authors(author_ids: list[str]) -> dict[str, dict]:
     meta: dict[str, dict] = {}
     for i in range(0, len(author_ids), 50):
         chunk = author_ids[i : i + 50]
-        r = get(
-            f"{BASE}/authors",
-            {
-                "filter": "id:" + "|".join(chunk),
-                "per-page": 50,
-                "select": (
-                    "id,display_name,orcid,works_count,cited_by_count,"
-                    "last_known_institutions,topics,summary_stats,homepage_url"
-                ),
-            },
-        )
-        for a in r["results"]:
-            meta[short_id(a["id"])] = a
-        print(f"  author metadata {len(meta)}/{len(author_ids)}")
+        print(f"  fetching authors: {chunk[:5]}..." if len(chunk) > 5 else f"  fetching authors: {chunk}")
+        try:
+            r = get(
+                f"{BASE}/authors",
+                {
+                    "filter": "id:" + "|".join(chunk),
+                    "per-page": 50,
+                    "select": (
+                        "id,display_name,orcid,works_count,cited_by_count,"
+                        "last_known_institutions,topics,summary_stats,homepage_url"
+                    ),
+                },
+            )
+            for a in r["results"]:
+                meta[short_id(a["id"])] = a
+            print(f"  author metadata {len(meta)}/{len(author_ids)}")
+        except Exception as e:
+            print(f"  error fetching chunk: {e}")
+            # Try individual requests for this chunk
+            for aid in chunk:
+                try:
+                    r = get(
+                        f"{BASE}/authors/{aid}",
+                        {"select": "id,display_name,orcid,works_count,cited_by_count,last_known_institutions,topics,summary_stats,homepage_url"},
+                    )
+                    meta[short_id(r["id"])] = r
+                except Exception as e2:
+                    print(f"    failed for {aid}: {e2}")
         time.sleep(0.12)
     return meta
 
@@ -203,7 +217,9 @@ def main() -> None:
             for au in w.get("authorships", []):
                 affs = {short_id(x["id"]) for x in au.get("institutions", [])}
                 if inst["id"] in affs and au.get("author"):
-                    author_counts[inst["id"]][short_id(au["author"]["id"])] += 1
+                    author_id = short_id(au["author"]["id"])
+                    if author_id:
+                        author_counts[inst["id"]][author_id] += 1
 
     # 2. Select the most prolific authors per university.
     selected: list[tuple[str, str]] = []  # (author_id, institution_id)

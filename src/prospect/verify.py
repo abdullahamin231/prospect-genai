@@ -16,6 +16,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .corpus import Paper
 from .llm import get_provider, parse_json
 from .schemas import Claim, PaperOut
 from .text import content_words, numbers, sentences, tokenize
@@ -121,9 +122,16 @@ class Verifier:
             )
 
     def verify_claims(
-        self, claims: list[Claim], papers: list[PaperOut] | list[dict]
+        self, claims: list[Claim], papers: list[PaperOut] | list[Paper] | list[dict]
     ) -> list[Claim]:
-        by_id = {p.id if isinstance(p, PaperOut) else p["id"]: p for p in papers}
+        by_id = {}
+        for p in papers:
+            if isinstance(p, PaperOut):
+                by_id[p.id] = p
+            elif isinstance(p, Paper):
+                by_id[p.id] = p
+            elif isinstance(p, dict):
+                by_id[p["id"]] = p
         for claim in claims:
             if not claim.paper_ids:
                 claim.supported = False
