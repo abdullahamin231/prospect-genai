@@ -91,6 +91,15 @@ def get_profile(profile_id: str) -> dict:
     return row
 
 
+@app.delete("/api/profiles/{profile_id}")
+def delete_profile(profile_id: str) -> dict:
+    """Delete all database rows and uploaded CV files for a profile (Requirement R8)."""
+    try:
+        return service.delete_profile(profile_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
 @app.put("/api/profiles/{profile_id}/confirm")
 def confirm_profile(profile_id: str, data: Profile) -> dict:
     if not service.repo.get_profile(profile_id):
