@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from . import config
 from .corpus import Corpus
+from .observability import summarize_traces
 from .pipeline import ProspectService
 from .schemas import Profile, TargetSelection
 
@@ -58,6 +59,12 @@ def health() -> dict:
 def _provider_label() -> str:
     # Health checks must not trigger a model download or allocate GPU memory.
     return config.LLM_PROVIDER
+
+
+@app.get("/api/observability/summary")
+def observability_summary(limit: int = 500) -> dict:
+    """Return p50/p95 latency, cost, failure/fallback rate, and prompt versions (C6/D7)."""
+    return summarize_traces(limit=limit)
 
 
 @app.get("/api/institutions")

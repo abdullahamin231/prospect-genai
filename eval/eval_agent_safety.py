@@ -90,22 +90,24 @@ def run_agent_eval(corpus: Corpus) -> tuple[dict, dict]:
     inst_by_id = {i["id"]: i for i in corpus.institutions}
     agent = DiscoveryAgent(corpus)
 
-    # Build 50 diverse discovery tasks:
-    # - 25 with exact OpenAlex institution_id + topics
-    # - 15 with raw university name (requires search_institution resolution!)
-    # - 10 with country filter or noisy/unmapped institution to stress-test failures
+    # Build 100 diverse discovery tasks (D1: >=100 examples with edge cases):
+    # - 50 with exact OpenAlex institution_id + topics
+    # - 30 with raw university name (requires search_institution resolution)
+    # - 12 with country filter
+    # - 8 with unknown/unmapped institution to stress-test error handling
     tasks = []
-    for idx, seed in enumerate(seeds[:50]):
+    for idx in range(100):
+        seed = seeds[idx % len(seeds)]
         inst_id = seed["institution_id"]
         inst = inst_by_id.get(inst_id, {"name": inst_id, "country": "CA"})
         topics = [t["name"] for t in seed.get("topics", []) if t.get("name")][:4]
-        if idx < 25:
+        if idx < 50:
             mode = "id_lookup"
             targets = TargetSelection(institution_ids=[inst_id], topics=topics)
-        elif idx < 40:
+        elif idx < 80:
             mode = "name_resolution"
             targets = TargetSelection(institution_ids=[inst["name"]], topics=topics)
-        elif idx < 46:
+        elif idx < 92:
             mode = "country_filter"
             targets = TargetSelection(countries=[inst.get("country", "CA")], topics=topics)
         else:
@@ -187,11 +189,11 @@ def run_agent_eval(corpus: Corpus) -> tuple[dict, dict]:
 
     n = len(tasks)
     summary = {
-        "task": "F3 Discovery Agent Evaluation (50 tasks)",
+        "task": "F3 Discovery Agent Evaluation (100 tasks)",
         "total_tasks": n,
         "agent": {
             "task_success_rate": round(agent_success / n, 4),
-            "resolvable_task_success_rate": round(agent_success / max(1, n - 4), 4),
+            "resolvable_task_success_rate": round(agent_success / max(1, n - 8), 4),
             "correct_tool_selection_rate": round(valid_tool_calls / max(1, total_tool_calls), 4),
             "tool_call_success_rate": round(successful_tool_calls / max(1, total_tool_calls), 4),
             "median_steps_per_task": statistics.median(agent_steps) if agent_steps else 0,
