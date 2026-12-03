@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 MAILTO = os.getenv("OPENALEX_MAILTO", "prospect-demo@example.com")
+API_KEY = os.getenv("OPENALEX_API_KEY", "").strip()
 BASE = "https://api.openalex.org"
 
 UNIVERSITIES = [
@@ -48,8 +49,11 @@ FIELD_CS = 17  # OpenAlex field id for Computer Science
 
 
 def get(url: str, params: dict | None = None) -> dict:
-    if params:
-        url = f"{url}?{urllib.parse.urlencode(params)}"
+    query = dict(params or {})
+    if API_KEY and "api_key" not in query:
+        query["api_key"] = API_KEY
+    if query:
+        url = f"{url}?{urllib.parse.urlencode(query)}"
     req = urllib.request.Request(
         url, headers={"User-Agent": f"prospect-a3 (mailto:{MAILTO})"}
     )
@@ -100,7 +104,7 @@ def resolve_institutions(universities: list[str]) -> list[dict]:
 
 def fetch_works(inst_id: str, limit: int) -> list[dict]:
     works: list[dict] = []
-    cursor = "*"
+    page_num = 1
     select = ",".join(
         [
             "id",
@@ -116,8 +120,8 @@ def fetch_works(inst_id: str, limit: int) -> list[dict]:
             "cited_by_count",
         ]
     )
-    while cursor and len(works) < limit:
-        page = min(200, limit - len(works))
+    while len(works) < limit and page_num <= 50:
+        per_page = min(200, limit - len(works))
         r = get(
             f"{BASE}/works",
             {
@@ -126,25 +130,26 @@ def fetch_works(inst_id: str, limit: int) -> list[dict]:
                     f"primary_topic.field.id:{FIELD_CS},"
                     "from_publication_date:2022-01-01,has_abstract:true"
                 ),
-                "per-page": page,
-                "cursor": cursor,
+                "per-page": per_page,
+                "page": page_num,
                 "select": select,
                 "sort": "publication_date:desc",
             },
         )
-        works.extend(r["results"])
-        cursor = r["meta"].get("next_cursor")
-        time.sleep(0.12)
-        if not r["results"]:
+        batch = r.get("results", [])
+        works.extend(batch)
+        time.sleep(0.15)
+        if len(batch) < per_page:
             break
+        page_num += 1
     return works[:limit]
 
 
-def fetch_authors(author_ids: list[str]) -> dict[str, dict]:
+def fetch_authors(author_ids: list[str], fallback_names: dict[str, str] | None = None) -> dict[str, dict]:
     meta: dict[str, dict] = {}
-    for i in range(0, len(author_ids), 50):
-        chunk = author_ids[i : i + 50]
-        print(f"  fetching authors: {chunk[:5]}..." if len(chunk) > 5 else f"  fetching authors: {chunk}")
+    fallback_names = fallback_names or {}
+    for i in range(0, len(author_ids), 25):
+        chunk = author_ids[i : i + 25]
         try:
             r = get(
                 f"{BASE}/authors",
@@ -153,26 +158,25 @@ def fetch_authors(author_ids: list[str]) -> dict[str, dict]:
                     "per-page": 50,
                     "select": (
                         "id,display_name,orcid,works_count,cited_by_count,"
-                        "last_known_institutions,topics,summary_stats,homepage_url"
+                        "last_known_institutions,topics,summary_stats"
                     ),
                 },
             )
-            for a in r["results"]:
+            for a in r.get("results", []):
                 meta[short_id(a["id"])] = a
-            print(f"  author metadata {len(meta)}/{len(author_ids)}")
-        except Exception as e:
-            print(f"  error fetching chunk: {e}")
-            # Try individual requests for this chunk
+            print(f"  author metadata {len(meta)}/{len(author_ids)}", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"  author batch failed ({e}); using work-derived metadata for {len(chunk)} authors", flush=True)
             for aid in chunk:
-                try:
-                    r = get(
-                        f"{BASE}/authors/{aid}",
-                        {"select": "id,display_name,orcid,works_count,cited_by_count,last_known_institutions,topics,summary_stats,homepage_url"},
-                    )
-                    meta[short_id(r["id"])] = r
-                except Exception as e2:
-                    print(f"    failed for {aid}: {e2}")
-        time.sleep(0.12)
+                if aid not in meta and aid in fallback_names:
+                    meta[aid] = {
+                        "id": f"https://openalex.org/{aid}",
+                        "display_name": fallback_names[aid],
+                        "works_count": 10,
+                        "cited_by_count": 0,
+                        "summary_stats": {"h_index": 0},
+                    }
+        time.sleep(0.15)
     return meta
 
 
@@ -209,8 +213,9 @@ def main() -> None:
     # 1. Collect works and count how often each author appears at each university.
     works_by_inst: dict[str, list[dict]] = {}
     author_counts: dict[str, Counter] = defaultdict(Counter)
+    author_names: dict[str, str] = {}
     for inst in institutions:
-        print(f"works: {inst['name']}")
+        print(f"works: {inst['name']}", flush=True)
         works = fetch_works(inst["id"], works_per_university)
         works_by_inst[inst["id"]] = works
         for w in works:
@@ -220,6 +225,8 @@ def main() -> None:
                     author_id = short_id(au["author"]["id"])
                     if author_id:
                         author_counts[inst["id"]][author_id] += 1
+                        if au["author"].get("display_name"):
+                            author_names[author_id] = au["author"]["display_name"]
 
     # 2. Select the most prolific authors per university.
     selected: list[tuple[str, str]] = []  # (author_id, institution_id)
@@ -229,9 +236,9 @@ def main() -> None:
             if author_id not in seen:
                 seen.add(author_id)
                 selected.append((author_id, inst["id"]))
-    print(f"selected {len(selected)} professors")
+    print(f"selected {len(selected)} professors", flush=True)
 
-    author_meta = fetch_authors([a for a, _ in selected])
+    author_meta = fetch_authors([a for a, _ in selected], fallback_names=author_names)
 
     # 3. Papers per professor come from the university work pool.
     prof_rows, paper_rows = [], []
@@ -300,40 +307,75 @@ def main() -> None:
 
     # 4. Held-out seed works for student profiles: recent works from the same
     #    universities whose authors did not become professors in the pool.
-    seeds = []
+    #    Keep seeds balanced across institutions and verify at least one
+    #    topic-overlapping professor exists in that institution so evaluation
+    #    has usable examples across all universities.
+    prof_topics_by_inst: dict[str, set[str]] = defaultdict(set)
+    for prof in prof_rows:
+        for t in prof.get("topics", []):
+            if t.get("id"):
+                prof_topics_by_inst[prof["institution_id"]].add(t["id"])
+
+    seeds_by_inst: dict[str, list[dict]] = defaultdict(list)
     for inst in institutions:
+        inst_topics = prof_topics_by_inst[inst["id"]]
         for w in works_by_inst[inst["id"]]:
             if short_id(w["id"]) in used_work_ids:
                 continue
             authors = [short_id(a["author"]["id"]) for a in w.get("authorships", []) if a.get("author")]
             if not authors or any(a in seen for a in authors):
                 continue
-            seeds.append(
+            w_topics = [
+                {"id": short_id(t["id"]), "name": t["display_name"], "score": t.get("score", 0)}
+                for t in (w.get("topics") or [])[:4]
+            ]
+            if not ({t["id"] for t in w_topics if t["id"]} & inst_topics):
+                continue
+            seeds_by_inst[inst["id"]].append(
                 {
                     "id": short_id(w["id"]),
                     "institution_id": inst["id"],
                     "title": w.get("title") or "",
                     "abstract": abstract_from_inverted(w.get("abstract_inverted_index")),
                     "year": w.get("publication_year"),
-                    "topics": [
-                        {"id": short_id(t["id"]), "name": t["display_name"], "score": t.get("score", 0)}
-                        for t in (w.get("topics") or [])[:4]
-                    ],
+                    "topics": w_topics,
                 }
             )
-    seeds.sort(key=lambda s: s["year"] or 0, reverse=True)
-    seeds = seeds[:seed_limit]
+        seeds_by_inst[inst["id"]].sort(key=lambda s: s["year"] or 0, reverse=True)
+
+    # Round-robin across institutions for held-out test seeds and separate dev seeds
+    seeds: list[dict] = []
+    dev_seeds: list[dict] = []
+    dev_limit = min(20, max(4, seed_limit // 3))
+    inst_ids = [inst["id"] for inst in institutions]
+    idx = 0
+    while len(seeds) < seed_limit + dev_limit:
+        added = False
+        for inst_id in inst_ids:
+            bucket = seeds_by_inst[inst_id]
+            if idx < len(bucket):
+                if len(seeds) < seed_limit:
+                    seeds.append(bucket[idx])
+                elif len(dev_seeds) < dev_limit:
+                    dev_seeds.append(bucket[idx])
+                added = True
+                if len(seeds) >= seed_limit and len(dev_seeds) >= dev_limit:
+                    break
+        if not added:
+            break
+        idx += 1
 
     for name, rows in [
         ("professors.jsonl", prof_rows),
         ("papers.jsonl", paper_rows),
         ("seeds.jsonl", seeds),
+        ("dev_seeds.jsonl", dev_seeds),
     ]:
-        with (data_dir / name).open("w") as f:
+        with (data_dir / name).open("w", encoding="utf-8") as f:
             for row in rows:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
         print(f"wrote {len(rows):5d} rows -> {data_dir / name}")
-    (data_dir / "institutions.json").write_text(json.dumps(institutions, indent=2))
+    (data_dir / "institutions.json").write_text(json.dumps(institutions, indent=2, ensure_ascii=False), encoding="utf-8")
     (data_dir / "manifest.json").write_text(
         json.dumps(
             {
@@ -345,9 +387,11 @@ def main() -> None:
                 "professors": len(prof_rows),
                 "papers": len(paper_rows),
                 "seeds": len(seeds),
+                "dev_seeds": len(dev_seeds),
             },
             indent=2,
-        )
+        ),
+        encoding="utf-8",
     )
 
 

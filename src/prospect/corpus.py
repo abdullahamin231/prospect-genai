@@ -61,6 +61,7 @@ class Professor:
     h_index: int = 0
     last_pub_year: int = 0
     topics: list[dict] = field(default_factory=list)
+    inactive: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -82,6 +83,13 @@ class Professor:
     @property
     def topic_names(self) -> list[str]:
         return [t["name"] for t in self.topics]
+
+    def is_inactive(self, reference_year: int | None = None, max_gap_years: int = 3) -> bool:
+        """Flag professors with no recorded publication in more than 3 years."""
+        from datetime import datetime, timezone
+
+        ref = reference_year or datetime.now(timezone.utc).year
+        return self.last_pub_year <= 0 or (ref - self.last_pub_year) > max_gap_years
 
 
 class Corpus:
@@ -109,13 +117,13 @@ class Corpus:
         self.seeds = self._read("seeds.jsonl")
         inst_path = self.dir / "institutions.json"
         if inst_path.exists():
-            self.institutions = json.loads(inst_path.read_text())
+            self.institutions = json.loads(inst_path.read_text(encoding="utf-8"))
 
     def _read(self, name: str) -> list[dict]:
         path = self.dir / name
         if not path.exists():
             return []
-        with path.open() as f:
+        with path.open(encoding="utf-8") as f:
             return [json.loads(line) for line in f if line.strip()]
 
     def __len__(self) -> int:
