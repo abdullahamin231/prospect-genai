@@ -11,8 +11,8 @@ from datetime import datetime, timezone
 from . import config
 from .agent import DiscoveryAgent
 from .corpus import Corpus, Professor
-from .cv import extract_profile, extract_text
-from .db import Repository
+from .cv import extract_profile, extract_profile_from_pdf, extract_text
+from .db import Repository, get_repository
 from .draft import draft_email
 from .explain import generate_explanation
 from .gmail import GmailClient
@@ -37,7 +37,7 @@ class ProspectService:
         corpus: Corpus | None = None,
         gmail: GmailClient | None = None,
     ):
-        self.repo = repo or Repository()
+        self.repo = repo or get_repository()
         self.corpus = corpus or Corpus()
         self.agent = DiscoveryAgent(self.corpus)
         self.gmail = gmail or GmailClient()
@@ -47,10 +47,8 @@ class ProspectService:
     def create_profile(self, pdf_bytes: bytes, filename: str) -> dict:
         user_id = self.repo.ensure_demo_user()
         text = extract_text(pdf_bytes)
-        if not text.strip():
-            raise ValueError("No text layer found in the PDF. Scanned CVs need the multimodal fallback.")
-        profile, meta = extract_profile(text)
-        pid = self.repo.create_profile(user_id, filename, text, profile.model_dump(), meta.__dict__)
+        profile, meta = extract_profile_from_pdf(pdf_bytes, text=text)
+        pid = self.repo.create_profile(user_id, filename, text or "[scanned-pdf]", profile.model_dump(), meta.__dict__)
         upload_path = config.UPLOADS / f"{pid}.pdf"
         upload_path.write_bytes(pdf_bytes)
         return self.repo.get_profile(pid)

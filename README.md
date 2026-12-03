@@ -59,12 +59,24 @@ two universities, or omit it for the full default corpus. The collection makes
 network requests and can take several minutes. It writes generated data under
 `data/`, which is ignored by Git.
 
-Run the initial T1 and T2 comparisons after fetching the corpus:
+Run the full evaluation suite after fetching the corpus:
 
 ```bash
-python -m eval.run_eval --task t1 --limit 50
-python -m eval.run_eval --task t2 --limit 50
+python eval/build_cv_dataset.py
+python -m eval.eval_t1 --limit 60
+python -m eval.eval_cv
+python -m eval.eval_t5
+python -m eval.eval_agent_safety
+python -m pytest -q
 ```
+
+## Run with Docker Compose (API + Worker + Postgres/pgvector + Redis)
+
+```bash
+docker compose up --build
+```
+
+This starts FastAPI (`http://127.0.0.1:8000`), PostgreSQL 16 with `pgvector` (`db/schema_postgres.sql`), Redis, and the Celery worker + beat scheduler.
 
 T1 uses exact OpenAlex topic-ID overlap within an institution as a reproducible
 silver label. It is a proxy for human relevance judgments, not a substitute for

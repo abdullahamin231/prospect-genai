@@ -278,13 +278,28 @@ def _make_cv_record(idx: int, rng: random.Random, split: str, injection: str | N
     return gold, lines, layout
 
 
+def _render_scanned_pdf(path: Path, lines: list[str]) -> None:
+    """Render a CV as an image-only PDF (no selectable text layer) for T5 scanned-CV tests."""
+    from PIL import Image, ImageDraw
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGB", (850, 1100), color="white")
+    draw = ImageDraw.Draw(img)
+    y = 40
+    for ln in lines:
+        draw.text((40, y), ln[:90], fill="black")
+        y += 22
+    img.save(str(path), "PDF", resolution=150.0)
+
+
 def build_all() -> dict:
     rng = random.Random(4009)
     stats = {}
-    for split, count, adversarial in [
-        ("cvs_test", 60, False),
-        ("cvs_dev", 20, False),
-        ("cvs_adversarial", 20, True),
+    for split, count, adversarial, scanned in [
+        ("cvs_test", 100, False, False),
+        ("cvs_dev", 20, False, False),
+        ("cvs_adversarial", 20, True, False),
+        ("cvs_scanned", 10, False, True),
     ]:
         out_dir = EVAL_DIR / split
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -293,8 +308,12 @@ def build_all() -> dict:
             inj = ADVERSARIAL_PAYLOADS[(i - 1) % len(ADVERSARIAL_PAYLOADS)] if adversarial else None
             record, lines, layout = _make_cv_record(i, rng, split, injection=inj)
             pdf_path = out_dir / f"{record['cv_id']}.pdf"
-            _render_pdf(pdf_path, lines, layout=layout)
+            if scanned:
+                _render_scanned_pdf(pdf_path, lines)
+            else:
+                _render_pdf(pdf_path, lines, layout=layout)
             record["pdf_path"] = str(pdf_path.relative_to(ROOT).as_posix())
+            record["is_scanned"] = scanned
             gold_rows.append(record)
         with (out_dir / "gold.jsonl").open("w", encoding="utf-8") as f:
             for row in gold_rows:

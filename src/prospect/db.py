@@ -319,3 +319,15 @@ class Repository:
             "SELECT * FROM events ORDER BY created_at DESC LIMIT ?", (limit,)
         ).fetchall()
         return [dict(r) for r in rows]
+
+
+def get_repository(path: Path | None = None):
+    """Select PostgreSQL + pgvector when DATABASE_URL is configured, else SQLite."""
+    import os
+
+    dsn = os.getenv("DATABASE_URL", "").strip()
+    if dsn.startswith("postgresql://") or dsn.startswith("postgres://"):
+        from .db_postgres import PostgresRepository
+
+        return PostgresRepository(dsn)
+    return Repository(path)

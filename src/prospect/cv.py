@@ -14,7 +14,9 @@ import io
 import re
 from dataclasses import dataclass, field
 
+from . import config
 from .llm import get_provider, parse_json
+from .observability import PROMPT_VERSIONS, TraceEvent, log_trace
 from .schemas import Education, Profile
 
 DEGREE_WORDS = (
@@ -442,6 +444,17 @@ def extract_profile(text: str) -> tuple[Profile, ExtractionMeta]:
     if provider is None or not clean_text.strip():
         meta.used_fallback = True
         meta.schema_valid = True
+        log_trace(
+            TraceEvent(
+                component="cv_extract",
+                operation="extract_profile",
+                model="deterministic",
+                provider="deterministic",
+                prompt_version=PROMPT_VERSIONS["cv_extract"],
+                used_fallback=True,
+                metadata={"injections_stripped": stripped},
+            )
+        )
         return fallback, meta
     prompt = PROMPT.format(cv=clean_text[:9000])
     result = provider.generate(prompt, SYSTEM, max_tokens=900, json_mode=True)
@@ -453,9 +466,115 @@ def extract_profile(text: str) -> tuple[Profile, ExtractionMeta]:
         parsed = parse_json(result.text)
         profile = normalize_profile_dates(Profile(**parsed))
         meta.schema_valid = True
+        log_trace(
+            TraceEvent(
+                component="cv_extract",
+                operation="extract_profile",
+                model=meta.model,
+                provider=meta.provider,
+                prompt_version=PROMPT_VERSIONS["cv_extract"],
+                latency_ms=meta.latency_ms,
+                input_tokens=meta.input_tokens,
+                output_tokens=meta.output_tokens,
+                cost_usd=meta.cost_usd,
+                metadata={"injections_stripped": stripped},
+            )
+        )
         return merge(profile, fallback), meta
     except Exception as exc:  # noqa: BLE001
         meta.warnings.append(f"model output rejected: {exc}")
         meta.used_fallback = True
         meta.schema_valid = True
+        log_trace(
+            TraceEvent(
+                component="cv_extract",
+                operation="extract_profile",
+                model=meta.model or "deterministic",
+                provider=meta.provider or "deterministic",
+                prompt_version=PROMPT_VERSIONS["cv_extract"],
+                latency_ms=meta.latency_ms,
+                success=False,
+                used_fallback=True,
+                error=str(exc),
+            )
+        )
         return fallback, meta
+
+
+def extract_profile_from_pdf(pdf_bytes: bytes, text: str | None = None) -> tuple[Profile, ExtractionMeta]:
+    """T5 Option (a) PyMuPDF+Parser for digital PDFs; Option (b) multimodal fallback for scans."""
+    extracted = extract_text(pdf_bytes) if text is None else text
+    if not is_scanned_pdf(pdf_bytes, extracted):
+        return extract_profile(extracted)
+
+    meta = ExtractionMeta(extractor="multimodal_pdf", is_scanned=True)
+    if config.LLM_PROVIDER.lower() in ("auto", "gemini") and config.GEMINI_API_KEY:
+        try:
+            import time
+            from google import genai
+            from google.genai import types
+
+            t0 = time.perf_counter()
+            client = genai.Client(api_key=config.GEMINI_API_KEY)
+            resp = client.models.generate_content(
+                model=config.GEMINI_MODEL,
+                contents=[
+                    types.Part.from_bytes(data=pdf_bytes, mime_type="application/pdf"),
+                    PROMPT.format(cv="[See attached scanned PDF]"),
+                ],
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM,
+                    temperature=config.LLM_TEMPERATURE,
+                    max_output_tokens=900,
+                    response_mime_type="application/json",
+                ),
+            )
+            meta.latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+            meta.provider = "gemini"
+            meta.model = config.GEMINI_MODEL
+            usage = getattr(resp, "usage_metadata", None)
+            meta.input_tokens = int(getattr(usage, "prompt_token_count", 0) or 0)
+            meta.output_tokens = int(getattr(usage, "candidates_token_count", 0) or 0)
+            price = config.PRICE.get(config.GEMINI_MODEL, config.PRICE["local"])
+            meta.cost_usd = round(
+                meta.input_tokens / 1e6 * price["input"] + meta.output_tokens / 1e6 * price["output"],
+                6,
+            )
+            parsed = parse_json(resp.text or "")
+            profile = normalize_profile_dates(Profile(**parsed))
+            meta.schema_valid = True
+            log_trace(
+                TraceEvent(
+                    component="cv_extract",
+                    operation="extract_profile_multimodal_pdf",
+                    model=meta.model,
+                    provider=meta.provider,
+                    prompt_version=PROMPT_VERSIONS["cv_extract"],
+                    latency_ms=meta.latency_ms,
+                    input_tokens=meta.input_tokens,
+                    output_tokens=meta.output_tokens,
+                    cost_usd=meta.cost_usd,
+                )
+            )
+            return profile, meta
+        except Exception as exc:  # noqa: BLE001
+            meta.warnings.append(f"multimodal PDF fallback failed: {exc}")
+
+    # Graceful offline fallback when scanned PDF has no text layer and no Gemini key
+    if not extracted.strip():
+        meta.used_fallback = True
+        meta.schema_valid = True
+        meta.warnings.append("scanned PDF detected without Gemini API key; returning empty editable profile")
+        log_trace(
+            TraceEvent(
+                component="cv_extract",
+                operation="extract_profile_multimodal_pdf",
+                model="deterministic",
+                provider="deterministic",
+                prompt_version=PROMPT_VERSIONS["cv_extract"],
+                used_fallback=True,
+                metadata={"is_scanned": True},
+            )
+        )
+        return Profile(), meta
+    return extract_profile(extracted)

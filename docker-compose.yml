@@ -15,6 +15,44 @@ services:
       - ./data:/app/data
       - ./results:/app/results
     depends_on:
+      worker:
+    build: .
+    command: ["celery", "-A", "prospect.worker.celery_app", "worker", "--beat", "--loglevel=info"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PROSPECT_LLM: ${PROSPECT_LLM:-none}
+      PROSPECT_DATA: /app/data
+      DATABASE_URL: postgresql://prospect:prospect@db:5432/prospect
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: ["celery", "-A", "prospect.worker.celery_app", "worker", "--beat", "--loglevel=info"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PROSPECT_LLM: ${PROSPECT_LLM:-none}
+      PROSPECT_DATA: /app/data
+      DATABASE_URL: postgresql://prospect:prospect@db:5432/prospect
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./data:/app/data
+    depends_on:
       db:
         condition: service_healthy
       redis:
