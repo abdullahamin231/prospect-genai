@@ -209,10 +209,10 @@ def merge(primary: Profile, fallback: Profile) -> Profile:
     return Profile(**data)
 
 
-def extract_profile(text: str) -> tuple[Profile, ExtractionMeta]:
+def extract_profile(text: str, provider=None) -> tuple[Profile, ExtractionMeta]:
     fallback = rule_profile(text)
     meta = ExtractionMeta()
-    provider = get_provider()
+    provider = provider or get_provider()
     if provider is None or not text.strip():
         meta.used_fallback = True
         meta.schema_valid = True
@@ -223,6 +223,11 @@ def extract_profile(text: str) -> tuple[Profile, ExtractionMeta]:
     meta.latency_ms = result.latency_ms
     meta.input_tokens, meta.output_tokens = result.input_tokens, result.output_tokens
     meta.cost_usd = result.cost_usd
+    if not result.text:
+        meta.warnings.append(result.error or "model returned no text")
+        meta.used_fallback = True
+        meta.schema_valid = True
+        return fallback, meta
     try:
         parsed = parse_json(result.text)
         profile = Profile(**parsed)

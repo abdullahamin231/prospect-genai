@@ -22,6 +22,23 @@ from .schemas import Claim, PaperOut
 from .text import content_words, numbers, sentences, tokenize
 
 
+def is_professor_claim(sentence: str) -> bool:
+    """Heuristic: does this sentence make a factual claim about the professor?"""
+    s = (sentence or "").strip()
+    if not s or s.endswith("?") or len(s) < 20:
+        return False
+    if re.search(r"\[W\d{6,}\]", s):
+        return True
+    if re.search(
+        r"\b(your (recent )?(work|research|paper|group|lab|study|project)|"
+        r"you (have|developed|showed|study|studied|work|proposed|introduced|found)|"
+        r"prof(essor)?\.?\s+[A-Z][a-z]+'s (work|research))",
+        s,
+    ):
+        return True
+    return False
+
+
 @dataclass
 class Support:
     supported: bool
@@ -32,6 +49,22 @@ class Support:
 
 def _bigrams(tokens: list[str]) -> set[tuple[str, str]]:
     return {(tokens[i], tokens[i + 1]) for i in range(len(tokens) - 1)}
+
+
+FRAMING_RE = re.compile(
+    r"\b(their|his|her|the)\s+(recent\s+)?(paper|work|research|study|article|chapter)\b|"
+    r"\b(reports?|shows?|finds?|found|argues?|proposes?|introduces?|presents?|describes?|studies|examines?)\s+that\b|"
+    r"\b(professor|prof\.?)\s+[A-Z][a-z]+('s)?\b",
+    re.I,
+)
+
+
+def _strip_framing(claim: str) -> str:
+    text = re.sub(r"\[W\d{6,}\]", "", claim or "")
+    text = re.sub(r"[\"“”'][^\"“”']{3,160}[\"“”']", " ", text)  # quoted paper title
+    text = re.sub(r"\((?:19|20)\d{2}\)", " ", text)
+    text = FRAMING_RE.sub(" ", text)
+    return text
 
 
 def lexical_support(claim: str, abstract: str, title: str = "") -> Support:
@@ -45,22 +78,40 @@ def lexical_support(claim: str, abstract: str, title: str = "") -> Support:
     ab = _bigrams(tokenize(abstract + " " + title))
     bigram = len(cb & ab) / len(cb) if cb else 0.0
     score = 0.6 * overlap + 0.4 * bigram
-    claim_numbers = numbers(claim)
+    claim_numbers = numbers(re.sub(r"\((?:19|20)\d{2}\)", "", claim))
     number_ok = claim_numbers.issubset(numbers(abstract + " " + title))
-    best, best_score = "", 0.0
+    best, best_score, best_bigram = "", 0.0, 0.0
     for s in sentences(abstract):
         sw = content_words(s)
         if not sw:
             continue
         s_overlap = len(cw & sw) / len(cw)
-        if s_overlap > best_score:
-            best, best_score = s, s_overlap
-    supported = number_ok and (score >= 0.42 or bigram >= 0.5)
+        sb = _bigrams(tokenize(s))
+        s_bigram = len(cb & sb) / len(cb) if cb else 0.0
+        if s_overlap + 0.25 * s_bigram > best_score + 0.25 * best_bigram:
+            best, best_score, best_bigram = s, s_overlap, s_bigram
+
+    # A quoted or lightly paraphrased abstract sentence should pass even when
+    # the surrounding email prose adds framing words. Compare the de-framed
+    # claim to the best supporting sentence as well as to the whole abstract.
+    stripped = _strip_framing(claim)
+    scw = content_words(stripped)
+    s_overlap = len(scw & content_words(best)) / len(scw) if scw and best else 0.0
+    scb = _bigrams(tokenize(stripped))
+    sb = _bigrams(tokenize(best))
+    s_bigram = len(scb & sb) / len(scb) if scb and sb else 0.0
+    supported = number_ok and (
+        score >= 0.42
+        or bigram >= 0.5
+        or s_overlap >= 0.45
+        or s_bigram >= 0.5
+    )
     reason = (
-        f"lexical overlap {overlap:.2f}, phrase overlap {bigram:.2f}"
+        f"lexical overlap {overlap:.2f}, phrase overlap {bigram:.2f}, "
+        f"best-sentence overlap {s_overlap:.2f}"
         + ("" if number_ok else ", year/number not in source")
     )
-    return Support(supported, round(score, 3), reason, best)
+    return Support(supported, round(max(score, s_overlap), 3), reason, best)
 
 
 JUDGE_SYSTEM = (
@@ -80,9 +131,11 @@ Return {{"supported": true|false, "score": 0.0-1.0, "reason": "short", "evidence
 
 
 class Verifier:
-    def __init__(self, mode: str = "auto"):
+    def __init__(self, mode: str = "auto", provider=None):
         self.mode = mode
-        self.provider = get_provider() if mode in ("auto", "llm") else None
+        self.provider = provider if provider is not None else (
+            get_provider() if mode in ("auto", "llm") else None
+        )
         self.used = "llm" if self.provider else "lexical"
         self.last_meta = {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "latency_ms": 0.0}
 
