@@ -475,6 +475,16 @@ def _providers_for_t3() -> list[tuple[str, object]]:
             out.append(("ollama", OllamaProvider()))
         except Exception as exc:  # noqa: BLE001
             print(f"[t3] ollama skipped: {exc}")
+    # The local Hugging Face model is the Colab/CPU alternative. Loading it is
+    # expensive, so it is only attempted when explicitly requested.
+    if config.LLM_PROVIDER.lower() in ("hf", "local"):
+        try:
+            from prospect.llm import HFProvider
+
+            model = config.HF_MODEL_GPU if __import__("torch").cuda.is_available() else config.HF_MODEL_CPU
+            out.append(("hf", HFProvider(model)))
+        except Exception as exc:  # noqa: BLE001
+            print(f"[t3] hf skipped: {exc}")
     return out
 
 
@@ -527,10 +537,10 @@ def run_t3(corpus: Corpus, seeds: list[dict], limit: int, out_dir: Path) -> dict
     summary = {
         "task": "T3 drafting model comparison",
         "examples_per_model": len(examples),
-        "models_run": [name for name, _ in candidates if name == "deterministic" or _ is not None],
+        "models_run": [name for name, provider in candidates if name == "deterministic" or provider is not None],
         "skipped": skipped,
         "models": {},
-        "note": "Deterministic is the offline baseline; model rows require a configured API key or Ollama.",
+        "note": "Deterministic is the offline baseline; model rows require a configured API key or a local model.",
     }
     for name, _ in candidates:
         items = [r for r in rows if r["model"] == name]
@@ -603,6 +613,25 @@ def run_t4(out_dir: Path, limit: int | None = None) -> dict:
     else:
         results["tfidf_logreg"] = {"skipped": note}
 
+    lora_path = out_dir / "t4_lora_predictions.jsonl"
+    if lora_path.exists():
+        lora_rows = {r["id"]: r for r in jsonl(lora_path)}
+        lora_preds = [lora_rows.get(r["id"], {}).get("prediction", "interested") for r in test]
+        predictions["deberta_lora"] = lora_preds
+        lora_summary = _load(out_dir / "t4_lora_summary.json")
+        results["deberta_lora"] = {
+            **classification_metrics(gold, lora_preds, LABELS),
+            "latency": latency_block([lora_summary.get("inference_ms_per_example", 0.0)]),
+            "cost": {"total_usd": 0.0},
+            "model": lora_summary.get("model", "microsoft/deberta-v3-small"),
+            "adapter": lora_summary.get("adapter"),
+            "note": "LoRA adapter trained on the 50-example development split",
+        }
+    else:
+        results["deberta_lora"] = {
+            "skipped": "run scripts/train_reply_lora.py to produce results/t4_lora_predictions.jsonl"
+        }
+
     provider = get_provider()
     if provider is not None:
         from prospect.replies import classify_llm
@@ -629,13 +658,13 @@ def run_t4(out_dir: Path, limit: int | None = None) -> dict:
         results["llm_few_shot"] = {"skipped": "no model provider configured"}
 
     examples = []
-    for row, gold_label in zip(test, gold):
+    for index, (row, gold_label) in enumerate(zip(test, gold)):
         examples.append(
             {
                 "id": row["id"],
                 "text": row["text"],
                 "gold": gold_label,
-                "predictions": {name: preds[i] for name, preds in predictions.items() for i in [len(examples)]},
+                "predictions": {name: preds[index] for name, preds in predictions.items()},
                 "difficulty": row.get("difficulty"),
             }
         )
