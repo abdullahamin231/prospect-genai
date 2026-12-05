@@ -25,6 +25,16 @@ def _minmax(scores: list[float]) -> list[float]:
     return [(s - lo) / (hi - lo) for s in scores]
 
 
+def dense_available() -> bool:
+    """True when Sentence Transformers is installed; false triggers BM25 fallback."""
+    try:
+        import sentence_transformers  # noqa: F401
+
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
 class ProfessorIndex:
     """Rank professors for a student profile under one of four configurations."""
 
@@ -35,6 +45,10 @@ class ProfessorIndex:
         self._bm25 = BM25(self.docs, config.BM25_K1, config.BM25_B)
         self._emb: np.ndarray | None = None
         self.timings: dict[str, float] = {}
+        self.dense = dense_available()
+        self.fallback_note = (
+            "" if self.dense else "sentence-transformers not installed; using BM25"
+        )
 
     @property
     def embeddings(self) -> np.ndarray:
@@ -50,6 +64,8 @@ class ProfessorIndex:
         return order, scores
 
     def _dense_ranking(self, query: str) -> tuple[list[int], list[float]]:
+        if not self.dense:
+            return self._bm25_ranking(query)
         q = Embedder.get().encode([query])[0]
         scores = (self.embeddings @ q).tolist()
         order = list(np.argsort(-np.asarray(scores)))
@@ -110,14 +126,19 @@ def rank_papers(
     method: str = "hybrid",
     k: int = 3,
 ) -> list[tuple[Paper, float]]:
-    """Retrieve evidence papers for one professor (T2 / F4)."""
+    """Retrieve evidence papers for one professor (T2 / F4).
+
+    Dense fusion needs Sentence Transformers. When the optional retrieval extra
+    is not installed the function degrades to BM25 instead of failing, so the
+    demo and the offline evaluation always run.
+    """
     if not papers:
         return []
     docs = [f"{p.title}. {p.abstract}" for p in papers]
     bm = BM25(docs)
     b_scores = bm.scores(query)
     b_order = list(np.argsort(-np.asarray(b_scores)))
-    if method == "bm25" or len(papers) <= 2:
+    if method == "bm25" or len(papers) <= 2 or not dense_available():
         order, scores = b_order, b_scores
     else:
         emb = Embedder.get().encode(docs)
