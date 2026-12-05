@@ -21,32 +21,24 @@
   </header>
 
   <main class="shell">
-    <section class="hero">
-      <div class="eyebrow">A research desk for graduate applications</div>
-      <h1>Find the people behind<br><em>the papers.</em></h1>
-      <p>Your CV becomes a shortlist of supervisors. Each match carries the papers behind it. Each draft carries the evidence for every claim about a professor.</p>
-      <div class="hero-actions">
-        <button class="button primary" id="start-button">Start with my CV <span>→</span></button>
-        <button class="button ghost" id="jump-eval">See evaluation results</button>
-      </div>
-      <div class="privacy-note"><span class="dot"></span><span>Nothing is sent automatically. You approve every Gmail draft, and the system has no send scope.</span></div>
-    </section>
-
     <nav class="tabs" id="tabs" aria-label="Sections">
-      <button class="tab active" data-tab="workflow">01 · Workflow</button>
-      <button class="tab" data-tab="evaluation">02 · Evaluation</button>
-      <button class="tab" data-tab="outreach">03 · Outreach tracker</button>
+      <button class="tab active" data-tab="workflow">Find supervisors</button>
+      <button class="tab" data-tab="evaluation">Evaluation</button>
+      <button class="tab" data-tab="outreach">Outreach tracker</button>
     </nav>
 
-    <div id="notice" class="notice" role="status" hidden></div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 
     <section id="tab-workflow">
-      <nav class="steps" aria-label="Workflow steps">
-        <div class="step active" data-step="1"><span>01</span><b>Profile</b></div>
-        <div class="step" data-step="2"><span>02</span><b>Targets</b></div>
-        <div class="step" data-step="3"><span>03</span><b>Shortlist</b></div>
-        <div class="step" data-step="4"><span>04</span><b>Outreach</b></div>
-      </nav>
+      <div id="workflow-anchor" class="workflow-anchor" tabindex="-1">
+        <nav class="steps" aria-label="Workflow steps">
+          <button class="step active" data-step="1" type="button"><span>01</span><b>Profile</b></button>
+          <button class="step" data-step="2" type="button"><span>02</span><b>Targets</b></button>
+          <button class="step" data-step="3" type="button"><span>03</span><b>Shortlist</b></button>
+          <button class="step" data-step="4" type="button"><span>04</span><b>Email</b></button>
+        </nav>
+        <div id="step-hint" class="step-hint">Step 1 of 4 · Upload your CV, check the extracted fields, then confirm.</div>
+      </div>
 
       <section class="panel" id="profile-panel">
         <div class="panel-heading"><div><div class="eyebrow">STEP 01 · F1</div><h2>Start with your CV</h2></div><span class="step-icon">↗</span></div>
@@ -86,7 +78,7 @@
 
       <section class="panel" id="shortlist-panel" hidden>
         <div class="panel-heading"><div><div class="eyebrow">STEP 03 · F3 / F4</div><h2>Your research matches</h2></div><span class="step-icon">⌕</span></div>
-        <p class="muted">Ranked by research fit, recent publication activity, and match evidence. Open “Evidence” to see the cited papers behind each explanation.</p>
+        <p class="muted">Ranked by research fit, recent publication activity, and match evidence. Press <b>Why this match?</b> to see the cited papers, then <b>Write email</b> on the supervisor you want to contact.</p>
         <div class="legend"><span class="legend-item"><i class="swatch supported"></i> supported claim</span><span class="legend-item"><i class="swatch unsupported"></i> unsupported claim</span><span class="legend-item"><i class="swatch uncited"></i> uncited claim</span></div>
         <div id="shortlist" class="matches"></div>
       </section>
@@ -116,7 +108,7 @@
           <div id="claim-table" class="claim-table"></div>
           <button class="button primary" id="approve-draft">Save as a Gmail draft <span>→</span></button>
         </div>
-        <div id="draft-placeholder" class="empty-state">Choose “Draft email” on a supervisor card to start.</div>
+        <div id="draft-placeholder" class="empty-state">Go to <b>Shortlist</b> and choose <b>Write email</b> on a supervisor.</div>
       </section>
     </section>
 
