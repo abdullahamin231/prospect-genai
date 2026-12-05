@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "Evidence-grounded supervisor discovery and outreach. Find the people behind the papers, see the evidence, and prepare an email you control.",
   metadataBase: new URL(process.env.AUTH_URL || "http://localhost:3000"),
+  icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "PROSPECT",
     description: "Find the people behind the papers.",
