@@ -436,22 +436,25 @@ def write_f4_sheet(rows: list[dict], out_dir: Path) -> None:
 def _providers_for_t3() -> list[tuple[str, object]]:
     """Instantiate every configured model for a controlled drafting comparison."""
     out: list[tuple[str, object]] = []
+    choice = config.LLM_PROVIDER.lower()
+    if choice in ("none", "deterministic"):
+        return out
     status = provider_status()
-    if status["gemini_key"]:
+    if choice in ("auto", "gemini") and status["gemini_key"]:
         try:
             from prospect.llm import GeminiProvider
 
             out.append(("gemini", GeminiProvider()))
         except Exception as exc:  # noqa: BLE001
             print(f"[t3] gemini skipped: {exc}")
-    if status["openai_key"]:
+    if choice in ("auto", "openai") and status["openai_key"]:
         try:
             from prospect.llm import OpenAICompatProvider
 
             out.append(("openai", OpenAICompatProvider()))
         except Exception as exc:  # noqa: BLE001
             print(f"[t3] openai skipped: {exc}")
-    if status["openrouter_key"]:
+    if choice in ("auto", "openrouter") and status["openrouter_key"]:
         try:
             from prospect.llm import OpenAICompatProvider
 
@@ -468,7 +471,7 @@ def _providers_for_t3() -> list[tuple[str, object]]:
             )
         except Exception as exc:  # noqa: BLE001
             print(f"[t3] openrouter skipped: {exc}")
-    if status["ollama"]:
+    if choice in ("auto", "ollama") and status["ollama"]:
         try:
             from prospect.llm import OllamaProvider
 
@@ -513,6 +516,7 @@ def run_t3(corpus: Corpus, seeds: list[dict], limit: int, out_dir: Path) -> dict
                 mode="rag_verified",
                 verifier=verifier,
                 provider=provider,
+                use_model=(name != "deterministic"),
             )
             latency_ms = (time.perf_counter() - started) * 1000
             claim_count = len(result.claims)

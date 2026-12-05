@@ -51,6 +51,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--max-length", type=int, default=192)
+    parser.add_argument("--fp16", action="store_true", help="Enable fp16 mixed precision (may be unstable on T4)")
     parser.add_argument("--output", type=Path, default=ROOT / "models" / "reply_deberta_lora")
     parser.add_argument("--predictions", type=Path, default=ROOT / "results" / "t4_lora_predictions.jsonl")
     parser.add_argument("--summary", type=Path, default=ROOT / "results" / "t4_lora_summary.json")
@@ -125,7 +126,7 @@ def main() -> None:
         logging_steps=10,
         report_to="none",
         use_cpu=not torch.cuda.is_available(),
-        fp16=torch.cuda.is_available(),
+        fp16=args.fp16 and torch.cuda.is_available(),
         seed=4009,
     )
     trainer = Trainer(

@@ -158,9 +158,10 @@ def draft_email(
     intake: str = "Fall 2027",
     verifier: Verifier | None = None,
     provider=None,
+    use_model: bool = True,
 ) -> EmailDraft:
     verifier = verifier or Verifier(provider=provider)
-    active_provider = provider or get_provider()
+    active_provider = (provider if provider is not None else get_provider()) if use_model else None
     # Keep judge cost and latency local to this email even when a verifier is
     # reused by a service or evaluation run.
     verifier.last_meta = {

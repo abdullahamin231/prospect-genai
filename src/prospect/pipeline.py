@@ -10,15 +10,25 @@ from datetime import datetime, timezone
 
 from . import config
 from .agent import DiscoveryAgent
+from .calendar import CalendarClient
 from .corpus import Corpus, Professor
 from .cv import extract_profile, extract_text
 from .db import Repository
 from .draft import draft_email
 from .explain import generate_explanation
 from .gmail import GmailClient
+from .replies import classify_reply
 from .retrieval import ProfessorIndex
 from .schemas import EmailDraft, Profile, TargetSelection
 from .verify import Verifier
+
+REPLY_STATUS = {
+    "interested": "replied_interested",
+    "apply_formally": "replied_apply",
+    "no_funding": "replied_no_funding",
+    "decline": "replied_decline",
+    "auto_reply": "replied_auto",
+}
 
 
 def _minmax(values: list[float]) -> list[float]:
@@ -41,11 +51,12 @@ class ProspectService:
         self.corpus = corpus or Corpus()
         self.agent = DiscoveryAgent(self.corpus)
         self.gmail = gmail or GmailClient()
+        self.calendar = CalendarClient()
         self.verifier = Verifier()
 
     # ----------------------------------------------------------------------- F1
-    def create_profile(self, pdf_bytes: bytes, filename: str) -> dict:
-        user_id = self.repo.ensure_demo_user()
+    def create_profile(self, pdf_bytes: bytes, filename: str, user_id: str = "") -> dict:
+        user_id = user_id or self.repo.ensure_demo_user()
         text = extract_text(pdf_bytes)
         if not text.strip():
             raise ValueError("No text layer found in the PDF. Scanned CVs need the multimodal fallback.")
@@ -159,25 +170,138 @@ class ProspectService:
             raise ValueError("draft not found")
         if draft["gmail_id"]:
             return draft
-        receipt = self.gmail.create_draft(draft["subject"], draft["body"], to=to)
+        receipt = self.gmail.create_draft(
+            draft["subject"], draft["body"], to=to, draft_id=draft_id
+        )
         self.repo._execute(
             "UPDATE drafts SET gmail_id=?, gmail_mode=? WHERE id=?",
             (receipt.id, receipt.mode, draft_id),
         )
+        self.repo.ensure_outreach_for_draft(
+            draft_id, gmail_thread_id=receipt.thread_id or ""
+        )
         self.repo.log_event(
-            draft_id, "gmail_draft_created", {"id": receipt.id, "mode": receipt.mode}
+            draft_id,
+            "gmail_draft_created",
+            {"id": receipt.id, "mode": receipt.mode, "thread_id": receipt.thread_id},
         )
         return self.repo.get_draft(draft_id)
+
+    # ----------------------------------------------------------------------- F7
+    def mark_sent(self, outreach_id: str, sent_at: str = "", days: int = 10) -> dict:
+        item = self.repo.get_outreach(outreach_id)
+        if not item:
+            raise ValueError("outreach item not found")
+        sent_at = sent_at or datetime.now(timezone.utc).date().isoformat()
+        receipt = self.calendar.create_followup(
+            item.get("professor_name", "supervisor"),
+            item.get("institution", ""),
+            draft_id=item.get("draft_id", ""),
+            days=days,
+        )
+        updated = self.repo.update_outreach(
+            outreach_id,
+            {
+                "status": "sent",
+                "sent_at": sent_at,
+                "follow_up_at": receipt.date,
+                "calendar_event_id": receipt.id,
+                "next_action": f"Wait for a reply; follow up on {receipt.date} if there is none.",
+            },
+        )
+        self.repo.log_event(
+            item.get("draft_id"),
+            "followup_scheduled",
+            {"outreach_id": outreach_id, "date": receipt.date, "mode": receipt.mode},
+        )
+        return updated
+
+    def sync_replies(self, profile_id: str) -> dict:
+        """Read tracked threads and *suggest* a status; never change it silently."""
+        updated = []
+        for item in self.repo.list_outreach(profile_id):
+            thread_id = item.get("gmail_thread_id") or ""
+            if not thread_id:
+                continue
+            try:
+                thread = self.gmail.get_thread(thread_id)
+            except Exception as exc:  # noqa: BLE001
+                updated.append({"id": item["id"], "error": f"{type(exc).__name__}: {exc}"})
+                continue
+            messages = thread.get("messages", [])
+            if len(messages) < 2:
+                updated.append({"id": item["id"], "messages": len(messages), "suggested": None})
+                continue
+            reply = messages[-1]
+            prediction = classify_reply(reply.get("body") or reply.get("snippet", ""))
+            suggested = REPLY_STATUS.get(prediction.label, "replied_interested")
+            self.repo.update_outreach(
+                item["id"],
+                {
+                    "reply_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "suggested_reply_label": prediction.label,
+                    "suggested_status": suggested,
+                    "next_action": prediction.next_action,
+                },
+            )
+            self.repo.log_event(
+                item.get("draft_id"),
+                "reply_classified",
+                {
+                    "outreach_id": item["id"],
+                    "label": prediction.label,
+                    "confidence": prediction.confidence,
+                    "suggested_status": suggested,
+                },
+            )
+            updated.append(
+                {
+                    "id": item["id"],
+                    "messages": len(messages),
+                    "suggested": suggested,
+                    "label": prediction.label,
+                    "confidence": prediction.confidence,
+                    "next_action": prediction.next_action,
+                }
+            )
+        return {"profile_id": profile_id, "updated": updated, "gmail_mode": self.gmail.mode}
+
+    def confirm_reply(self, outreach_id: str, status: str, reply_label: str = "") -> dict:
+        return self.repo.confirm_reply(outreach_id, status, reply_label)
+
+    def update_outreach(self, outreach_id: str, fields: dict) -> dict:
+        item = self.repo.get_outreach(outreach_id)
+        if not item:
+            raise ValueError("outreach item not found")
+        return self.repo.update_outreach(outreach_id, fields)
+
+    def classify_reply_text(self, text: str, method: str = "auto") -> dict:
+        return classify_reply(text, method=method).to_dict()
+
+    def delete_data(self, profile_id: str) -> dict:
+        return self.repo.delete_profile_data(profile_id)
+
+    def export_data(self, profile_id: str) -> dict:
+        return self.repo.export_profile_data(profile_id)
 
     # ------------------------------------------------------------------ dashboard
     def dashboard(self, profile_id: str) -> dict:
         profile = self.repo.get_profile(profile_id)
         drafts = self.repo.drafts_for_profile(profile_id)
         shortlist = self.repo.get_shortlist(profile_id)
+        outreach = self.repo.list_outreach(profile_id)
+        statuses = {}
+        for item in outreach:
+            statuses[item.get("status", "unknown")] = statuses.get(item.get("status", "unknown"), 0) + 1
         return {
             "profile": profile,
             "shortlist": shortlist,
             "drafts": drafts,
+            "outreach": outreach,
+            "status_counts": statuses,
+            "pending_replies": sum(1 for item in outreach if item.get("suggested_status")),
             "events": self.repo.events(50),
             "gmail_mode": self.gmail.mode,
+            "calendar_mode": self.calendar.mode,
+            "reminders": self.calendar.list_reminders()[:20],
         }

@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.getenv("PROSPECT_DATA", ROOT / "data"))
 RESULTS = Path(os.getenv("PROSPECT_RESULTS", ROOT / "results"))
-UPLOADS = DATA / "uploads"
-OUTBOX = DATA / "outbox"
+UPLOADS = Path(os.getenv("PROSPECT_UPLOADS", DATA / "uploads"))
+OUTBOX = Path(os.getenv("PROSPECT_OUTBOX", DATA / "outbox"))
 
 for _p in (DATA, RESULTS, UPLOADS, OUTBOX):
     _p.mkdir(parents=True, exist_ok=True)
