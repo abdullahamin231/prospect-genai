@@ -3,88 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2a">
+  <meta name="theme-color" content="#0d1726">
+  <meta name="description" content="PROSPECT — evidence-grounded supervisor discovery and outreach.">
   <title>PROSPECT — research supervisor discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="/" aria-label="PROSPECT home"><span class="brand-mark">P</span><span>PROSPECT</span></a>
     <div class="topbar-note">Evidence-grounded supervisor discovery</div>
-    <a class="text-link" href="/docs" target="_blank" rel="noreferrer">API docs ↗</a>
+    <div class="topbar-actions">
+      <span id="mode-pill" class="pill">checking…</span>
+      <a class="text-link" href="/docs" target="_blank" rel="noreferrer">API docs ↗</a>
+    </div>
   </header>
 
   <main class="shell">
     <section class="hero">
       <div class="eyebrow">YOUR RESEARCH, BETTER MATCHED</div>
       <h1>Find the people behind<br><em>the papers.</em></h1>
-      <p>Build a supervisor shortlist from your CV, see the research behind each match, then prepare a grounded outreach email for your review.</p>
-      <div class="privacy-note"><span class="dot"></span><span>Nothing is sent automatically. You approve every Gmail draft.</span></div>
+      <p>Build a supervisor shortlist from your CV, see the research behind each match, then prepare a grounded outreach email for your review. Every claim about a professor is tied to a real paper.</p>
+      <div class="hero-actions">
+        <button class="button primary" id="start-button">Start with my CV <span>→</span></button>
+        <button class="button ghost" id="jump-eval">See evaluation results</button>
+      </div>
+      <div class="privacy-note"><span class="dot"></span><span>Nothing is sent automatically. You approve every Gmail draft, and the system has no send scope.</span></div>
     </section>
 
-    <nav class="steps" aria-label="Workflow">
-      <div class="step active" data-step="1"><span>01</span><b>Profile</b></div>
-      <div class="step" data-step="2"><span>02</span><b>Targets</b></div>
-      <div class="step" data-step="3"><span>03</span><b>Shortlist</b></div>
-      <div class="step" data-step="4"><span>04</span><b>Outreach</b></div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button class="tab active" data-tab="workflow">01 · Workflow</button>
+      <button class="tab" data-tab="evaluation">02 · Evaluation</button>
+      <button class="tab" data-tab="outreach">03 · Outreach tracker</button>
     </nav>
 
     <div id="notice" class="notice" role="status" hidden></div>
-    <section class="panel" id="profile-panel">
-      <div class="panel-heading"><div><div class="eyebrow">STEP 01</div><h2>Start with your CV</h2></div><span class="step-icon">↗</span></div>
-      <p class="muted">Upload a PDF to extract your research profile. Review and edit every field before continuing.</p>
-      <form id="upload-form" class="upload-box">
-        <input id="cv-file" name="file" type="file" accept="application/pdf,.pdf" required hidden>
-        <button type="button" class="upload-trigger" id="choose-cv"><span class="upload-symbol">↑</span><span><strong id="file-label">Choose a PDF CV</strong><small>Maximum 12 MB · text-based PDF</small></span><span class="button secondary">Browse</span></button>
-        <button class="button primary" id="upload-submit" type="submit" disabled>Extract profile <span>→</span></button>
-      </form>
-      <div id="profile-editor" hidden>
-        <div class="section-rule"></div>
-        <div class="form-grid">
-          <label>Full name<input id="p-name" autocomplete="name"></label>
-          <label>Email<input id="p-email" type="email" autocomplete="email"></label>
-          <label>Degree goal<select id="p-degree"><option>MS</option><option>MSc</option><option>MASc</option><option>PhD</option></select></label>
-          <label class="span-2">Research interests <small>Separate items with commas</small><textarea id="p-interests" rows="2"></textarea></label>
-          <label class="span-2">Skills <small>Separate items with commas</small><textarea id="p-skills" rows="2"></textarea></label>
-          <label class="span-2">Profile summary<textarea id="p-summary" rows="3"></textarea></label>
+
+    <section id="tab-workflow">
+      <nav class="steps" aria-label="Workflow steps">
+        <div class="step active" data-step="1"><span>01</span><b>Profile</b></div>
+        <div class="step" data-step="2"><span>02</span><b>Targets</b></div>
+        <div class="step" data-step="3"><span>03</span><b>Shortlist</b></div>
+        <div class="step" data-step="4"><span>04</span><b>Outreach</b></div>
+      </nav>
+
+      <section class="panel" id="profile-panel">
+        <div class="panel-heading"><div><div class="eyebrow">STEP 01 · F1</div><h2>Start with your CV</h2></div><span class="step-icon">↗</span></div>
+        <p class="muted">Upload a PDF to extract your research profile. Review and edit every field before continuing. The deterministic parser runs offline; Gemini or a local model normalises the fields when configured.</p>
+        <form id="upload-form" class="upload-box">
+          <input id="cv-file" name="file" type="file" accept="application/pdf,.pdf" required hidden>
+          <button type="button" class="upload-trigger" id="choose-cv"><span class="upload-symbol">↑</span><span><strong id="file-label">Choose a PDF CV</strong><small>Maximum 12 MB · text-based PDF</small></span><span class="button secondary">Browse</span></button>
+          <button class="button primary" id="upload-submit" type="submit" disabled>Extract profile <span>→</span></button>
+        </form>
+        <div id="profile-editor" hidden>
+          <div class="section-rule"></div>
+          <div class="form-grid">
+            <label>Full name<input id="p-name" autocomplete="name"></label>
+            <label>Email<input id="p-email" type="email" autocomplete="email"></label>
+            <label>Degree goal<select id="p-degree"><option>MS</option><option>MSc</option><option>MASc</option><option>PhD</option></select></label>
+            <label class="span-2">Research interests <small>Separate items with commas</small><textarea id="p-interests" rows="2"></textarea></label>
+            <label class="span-2">Skills <small>Separate items with commas</small></label>
+            <textarea id="p-skills" class="span-2" rows="2"></textarea>
+            <label class="span-2">Profile summary<textarea id="p-summary" rows="3"></textarea></label>
+          </div>
+          <button class="button primary" id="confirm-profile">Confirm profile <span>→</span></button>
         </div>
-        <button class="button primary" id="confirm-profile">Confirm profile <span>→</span></button>
-      </div>
+      </section>
+
+      <section class="panel" id="targets-panel" hidden>
+        <div class="panel-heading"><div><div class="eyebrow">STEP 02 · F2</div><h2>Where do you want to go?</h2></div><span class="step-icon">◎</span></div>
+        <p class="muted">Choose institutions or countries. Your targets narrow the candidate pool before ranking.</p>
+        <div class="form-grid">
+          <label>Degree<select id="target-degree"><option>MS</option><option>MSc</option><option>MASc</option><option>PhD</option></select></label>
+          <label>Intake<input id="target-intake" value="Fall 2027"></label>
+          <label class="span-2">Research topics <small>Separate topics with commas</small><textarea id="target-topics" rows="2"></textarea></label>
+          <fieldset class="span-2"><legend>Countries</legend><div id="countries" class="chips"></div></fieldset>
+          <fieldset class="span-2"><legend>Institutions <small>Leave blank to use selected countries</small></legend><div id="institutions" class="institution-grid"></div></fieldset>
+        </div>
+        <button class="button primary" id="build-shortlist">Build my shortlist <span>→</span></button>
+      </section>
+
+      <section class="panel" id="shortlist-panel" hidden>
+        <div class="panel-heading"><div><div class="eyebrow">STEP 03 · F3 / F4</div><h2>Your research matches</h2></div><span class="step-icon">⌕</span></div>
+        <p class="muted">Ranked by research fit, recent publication activity, and match evidence. Open “Evidence” to see the cited papers behind each explanation.</p>
+        <div class="legend"><span class="legend-item"><i class="swatch supported"></i> supported claim</span><span class="legend-item"><i class="swatch unsupported"></i> unsupported claim</span><span class="legend-item"><i class="swatch uncited"></i> uncited claim</span></div>
+        <div id="shortlist" class="matches"></div>
+      </section>
+
+      <section class="panel" id="drafts-panel" hidden>
+        <div class="panel-heading"><div><div class="eyebrow">STEP 04 · F5 / F6</div><h2>Prepare your outreach</h2></div><span class="step-icon">✉</span></div>
+        <p class="muted">Generated claims are checked against the cited abstracts. Review the email, inspect every flagged sentence, then approve a Gmail draft. The system never sends.</p>
+        <div id="draft-editor" hidden>
+          <div class="draft-toolbar">
+            <label class="inline">Draft condition
+              <select id="draft-mode">
+                <option value="rag_verified">RAG + verifier (product)</option>
+                <option value="rag">RAG only (ablation)</option>
+                <option value="no_retrieval">No retrieval (ablation)</option>
+              </select>
+            </label>
+            <button class="button secondary" id="regenerate-draft" type="button">Regenerate</button>
+          </div>
+          <label>To<input id="draft-to" type="email" placeholder="professor@university.edu"></label>
+          <label>Subject<input id="draft-subject"></label>
+          <div class="draft-split">
+            <label>Email body<textarea id="draft-body" rows="14"></textarea></label>
+            <div class="preview-wrap"><div class="preview-label">Claim-checked preview</div><div id="draft-preview" class="draft-preview"></div></div>
+          </div>
+          <div class="claim-legend"><span class="legend-item"><i class="swatch supported"></i> supported</span><span class="legend-item"><i class="swatch unsupported"></i> unsupported / needs review</span><span class="legend-item"><i class="swatch uncited"></i> claim without a citation</span></div>
+          <div id="draft-status" class="draft-status"></div>
+          <div id="claim-table" class="claim-table"></div>
+          <button class="button primary" id="approve-draft">Save as a Gmail draft <span>→</span></button>
+        </div>
+        <div id="draft-placeholder" class="empty-state">Choose “Draft email” on a supervisor card to start.</div>
+      </section>
     </section>
 
-    <section class="panel" id="targets-panel" hidden>
-      <div class="panel-heading"><div><div class="eyebrow">STEP 02</div><h2>Where do you want to go?</h2></div><span class="step-icon">◎</span></div>
-      <p class="muted">Choose institutions or countries. Your targets narrow the candidate pool before ranking.</p>
-      <div class="form-grid">
-        <label>Degree<select id="target-degree"><option>MS</option><option>MSc</option><option>MASc</option><option>PhD</option></select></label>
-        <label>Intake<input id="target-intake" value="Fall 2027"></label>
-        <label class="span-2">Research topics <small>Separate topics with commas</small><textarea id="target-topics" rows="2"></textarea></label>
-        <fieldset class="span-2"><legend>Countries</legend><div id="countries" class="chips"></div></fieldset>
-        <fieldset class="span-2"><legend>Institutions <small>Leave blank to use selected countries</small></legend><div id="institutions" class="institution-grid"></div></fieldset>
-      </div>
-      <button class="button primary" id="build-shortlist">Build my shortlist <span>→</span></button>
+    <section id="tab-evaluation" hidden>
+      <section class="panel">
+        <div class="panel-heading"><div><div class="eyebrow">LIVE RESULTS</div><h2>AI evaluation dashboard</h2></div><span class="step-icon">▥</span></div>
+        <p class="muted">Every number is read from the latest evaluation run in <code>results/</code>. Model rows are marked deterministic when no API key or local model is configured; the harness never invents a metric.</p>
+        <div id="eval-status" class="eval-status"></div>
+        <div id="eval-grid" class="eval-grid"></div>
+        <div class="eval-columns">
+          <div class="eval-card"><h3>Datasets</h3><div id="eval-datasets"></div></div>
+          <div class="eval-card"><h3>Traces &amp; cost</h3><div id="eval-traces"></div></div>
+          <div class="eval-card"><h3>How to reproduce</h3><pre class="code-block">python -m eval.run_eval --task all --limit 60
+python scripts/train_reply_lora.py</pre><p class="muted">Set <code>GEMINI_API_KEY</code> or <code>PROSPECT_LLM=hf</code> to replace the deterministic rows with real model runs.</p></div>
+        </div>
+        <div id="eval-notes" class="eval-notes"></div>
+      </section>
     </section>
 
-    <section class="panel" id="shortlist-panel" hidden>
-      <div class="panel-heading"><div><div class="eyebrow">STEP 03</div><h2>Your research matches</h2></div><span class="step-icon">⌕</span></div>
-      <p class="muted">Ranked by research fit, recent publication activity, and match evidence.</p>
-      <div id="shortlist" class="matches"></div>
+    <section id="tab-outreach" hidden>
+      <section class="panel">
+        <div class="panel-heading"><div><div class="eyebrow">F8</div><h2>Outreach tracker</h2></div><span class="step-icon">▤</span></div>
+        <p class="muted">Every draft, sent date, reply classification and 10-day follow-up in one place. Status changes suggested by the classifier wait for your confirmation.</p>
+        <div id="outreach-summary" class="outreach-summary"></div>
+        <div id="outreach-table" class="table-wrap"></div>
+        <div class="outreach-actions">
+          <button class="button secondary" id="refresh-outreach">Refresh tracker</button>
+          <button class="button secondary" id="sync-replies">Sync tracked replies</button>
+          <button class="button danger" id="delete-data">Delete my data</button>
+        </div>
+        <div id="reminders" class="reminders"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><div class="eyebrow">F7 · T4</div><h2>Reply classifier</h2></div><span class="step-icon">◎</span></div>
+        <p class="muted">Paste a reply to see the five-class prediction, confidence and suggested next step. The product uses the configured model; the lexical baseline runs offline.</p>
+        <label>Reply text<textarea id="reply-text" rows="4" placeholder="Thanks for reaching out. Your background looks relevant; please send your CV and we can set up a call."></textarea></label>
+        <div class="outreach-actions"><button class="button primary" id="classify-reply">Classify reply <span>→</span></button><select id="reply-method" class="select-inline"><option value="auto">auto</option><option value="lexical">lexical baseline</option><option value="few_shot">LLM few-shot</option><option value="zero_shot">LLM zero-shot</option></select></div>
+        <div id="reply-result" class="reply-result"></div>
+      </section>
     </section>
 
-    <section class="panel" id="drafts-panel" hidden>
-      <div class="panel-heading"><div><div class="eyebrow">STEP 04</div><h2>Prepare your outreach</h2></div><span class="step-icon">✉</span></div>
-      <p class="muted">Generated claims are checked against the cited abstracts. Review the email before approving a Gmail draft.</p>
-      <div id="draft-editor" hidden>
-        <label>To<input id="draft-to" type="email" placeholder="professor@university.edu"></label>
-        <label>Subject<input id="draft-subject"></label>
-        <label>Email body<textarea id="draft-body" rows="12"></textarea></label>
-        <div id="draft-status" class="draft-status"></div>
-        <button class="button primary" id="approve-draft">Save as a Gmail draft <span>→</span></button>
-      </div>
-      <div id="draft-placeholder" class="empty-state">Choose “Draft email” on a supervisor card to start.</div>
-    </section>
-
-    <footer><span>PROSPECT · AI-4009</span><span>AI suggests. You decide.</span></footer>
+    <footer><span>PROSPECT · AI-4009 · Pure Product</span><span>AI suggests. You decide. Never auto-send.</span></footer>
   </main>
   <script src="/static/app.js" defer></script>
 </body>
