@@ -314,9 +314,13 @@ export default function Dashboard({
       const exp = await call<Json>(`shortlists/${row.id}/explain`, { method: "POST" });
       setEvidence((current) => ({ ...current, [row.id]: exp }));
     } catch (error: any) {
+      setEvidence((current) => ({ ...current, [row.id]: { error: error.message } }));
       flash(error.message, "error");
     } finally {
       setLoading("");
+      requestAnimationFrame(() => {
+        document.getElementById(`evidence-${row.id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     }
   }
 
@@ -691,16 +695,25 @@ export default function Dashboard({
                         {professor.homepage && <a className="btn btn-ghost btn-sm" href={professor.homepage} target="_blank" rel="noreferrer">Faculty page ↗</a>}
                       </div>
                       {exp && (
-                        <div className="explanation">
-                          <p style={{ marginBottom: 8 }}>{exp.text}</p>
-                          <div className="citation-list">
-                            {(exp.citations || []).map((cite: Json) => (
-                              <a className="citation" key={cite.paper_id} href={cite.url || `https://openalex.org/${cite.paper_id}`} target="_blank" rel="noreferrer">
-                                {cite.title}{cite.year ? ` (${cite.year})` : ""} ↗
-                              </a>
-                            ))}
-                          </div>
-                          {!exp.verified && <div className="notice error" style={{ marginTop: 10, marginBottom: 0 }}>Some explanation sentences could not be verified.</div>}
+                        <div className="explanation" id={`evidence-${row.id}`}>
+                          {exp.error ? (
+                            <div className="notice error" style={{ marginBottom: 0 }}>
+                              Could not load evidence: {exp.error}
+                            </div>
+                          ) : (
+                            <>
+                              <div className="eyebrow" style={{ marginBottom: 7 }}>Evidence from recent papers</div>
+                              <p style={{ marginBottom: 8 }}>{exp.text}</p>
+                              <div className="citation-list">
+                                {(exp.citations || []).map((cite: Json) => (
+                                  <a className="citation" key={cite.paper_id} href={cite.url || `https://openalex.org/${cite.paper_id}`} target="_blank" rel="noreferrer">
+                                    {cite.title}{cite.year ? ` (${cite.year})` : ""} ↗
+                                  </a>
+                                ))}
+                              </div>
+                              {!exp.verified && <div className="notice error" style={{ marginTop: 10, marginBottom: 0 }}>Some explanation sentences could not be verified.</div>}
+                            </>
+                          )}
                         </div>
                       )}
                     </article>

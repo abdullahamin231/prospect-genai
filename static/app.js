@@ -355,7 +355,8 @@ function renderShortlist(rows) {
             $("#draft-editor").hidden = false;
             setDraft(draft);
             state.unlocked = Math.max(state.unlocked, 4);
-            setStep(4);
+            setStep(4, { scroll: false });
+            scrollToAnchor($("#draft-editor"));
             notice("Draft is ready for your review.", "success");
           } catch (error) {
             notice(error.message, "error");
