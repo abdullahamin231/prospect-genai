@@ -1,0 +1,15 @@
+{
+  "choice": "none",
+  "gemini_key": false,
+  "openai_key": false,
+  "openrouter_key": true,
+  "anthropic_key": false,
+  "ollama": false,
+  "last_error": "",
+  "model": {
+    "gemini": "gemini-2.5-flash",
+    "openai": "gpt-4o-mini",
+    "openrouter": "google/gemini-2.5-flash",
+    "ollama": "qwen2.5:0.5b"
+  }
+}

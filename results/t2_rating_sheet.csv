@@ -1,0 +1,1249 @@
+example,mode,professor_name,institution,subject,body,claim_count,unsupported_claims,personalization_rater_1,personalization_rater_2,claim_support_rater_1,claim_support_rater_2,notes
+1,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Privacy-Preserving Technologies in Data,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Privacy-Preserving Technologies in Data, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+1,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Privacy-Preserving Technologies in Data,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Privacy-Preserving Technologies in Data, and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+1,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Privacy-Preserving Technologies in Data,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Privacy-Preserving Technologies in Data, and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+2,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+2,rag,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+2,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+3,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Generative Adversarial Networks and Image Synthesis,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Generative Adversarial Networks and Image Synthesis, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+3,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Generative Adversarial Networks and Image Synthesis,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Generative Adversarial Networks and Image Synthesis, and I am looking for a group where I can continue it. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Generative Adversarial Networks and Image Synthesis. Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Generative Adversarial Networks and Image Synthesis.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+3,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Generative Adversarial Networks and Image Synthesis,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Generative Adversarial Networks and Image Synthesis, and I am looking for a group where I can continue it. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Generative Adversarial Networks and Image Synthesis. Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Generative Adversarial Networks and Image Synthesis.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+4,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+4,rag,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+4,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+5,no_retrieval,Shion Guha,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Guha,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+5,rag,Shion Guha,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it. Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Your paper ""Fairness Theatre: Evaluating Post-Hoc Fairness Interventions in Vendor-Controlled Early Warning Systems"" (2026) reports that Public institutions increasingly procure AI systems whose design they cannot inspect or change. [W7215090502]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+5,rag_verified,Shion Guha,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it. Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Your paper ""Fairness Theatre: Evaluating Post-Hoc Fairness Interventions in Vendor-Controlled Early Warning Systems"" (2026) reports that Public institutions increasingly procure AI systems whose design they cannot inspect or change. [W7215090502]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+6,no_retrieval,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Blockchain Technology Applications and Security,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Blockchain Technology Applications and Security, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+6,rag,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Blockchain Technology Applications and Security,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Blockchain Technology Applications and Security, and I am looking for a group where I can continue it.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Blockchain Technology Applications and Security.
+
+Your paper ""Finite Horizon Models"" (2026) reports that This chapter formulates a finite horizon model, in which the MDP ends at a fixed future stage that is known at the start of the planning horizon. [W7225313526]. This is close to the direction I want to pursue, particularly the part on Blockchain Technology Applications and Security.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+6,rag_verified,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Blockchain Technology Applications and Security,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Blockchain Technology Applications and Security, and I am looking for a group where I can continue it.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Blockchain Technology Applications and Security.
+
+Your paper ""Finite Horizon Models"" (2026) reports that This chapter formulates a finite horizon model, in which the MDP ends at a fixed future stage that is known at the start of the planning horizon. [W7225313526]. This is close to the direction I want to pursue, particularly the part on Blockchain Technology Applications and Security.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+7,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in Medical Image Segmentation Techniques,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Medical Image Segmentation Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+7,rag,David B. Lindell,University of Toronto,Prospective MS student interested in Medical Image Segmentation Techniques,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Medical Image Segmentation Techniques, and I am looking for a group where I can continue it. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+7,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in Medical Image Segmentation Techniques,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Medical Image Segmentation Techniques, and I am looking for a group where I can continue it. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+8,no_retrieval,Yibin Yang,University of Toronto,"Prospective MS student interested in Logic, programming, and type systems","Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Logic, programming, and type systems, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+8,rag,Yibin Yang,University of Toronto,"Prospective MS student interested in Logic, programming, and type systems","Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Logic, programming, and type systems, and I am looking for a group where I can continue it. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+8,rag_verified,Yibin Yang,University of Toronto,"Prospective MS student interested in Logic, programming, and type systems","Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Logic, programming, and type systems, and I am looking for a group where I can continue it. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+9,no_retrieval,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Research Data Management Practices,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Research Data Management Practices, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+9,rag,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Research Data Management Practices,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Research Data Management Practices, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Research Data Management Practices.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Research Data Management Practices.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+9,rag_verified,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Research Data Management Practices,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Research Data Management Practices, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Research Data Management Practices.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Research Data Management Practices.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+10,no_retrieval,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Model-Driven Software Engineering Techniques,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Model-Driven Software Engineering Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+10,rag,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Model-Driven Software Engineering Techniques,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Model-Driven Software Engineering Techniques, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Model-Driven Software Engineering Techniques.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Model-Driven Software Engineering Techniques.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+10,rag_verified,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Model-Driven Software Engineering Techniques,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Model-Driven Software Engineering Techniques, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Model-Driven Software Engineering Techniques.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Model-Driven Software Engineering Techniques.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+11,no_retrieval,Yibin Yang,University of Toronto,"Prospective MS student interested in Logic, programming, and type systems","Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Logic, programming, and type systems, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+11,rag,Yibin Yang,University of Toronto,"Prospective MS student interested in Logic, programming, and type systems","Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Logic, programming, and type systems, and I am looking for a group where I can continue it. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+11,rag_verified,Yibin Yang,University of Toronto,"Prospective MS student interested in Logic, programming, and type systems","Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Logic, programming, and type systems, and I am looking for a group where I can continue it. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Logic, programming, and type systems. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+12,no_retrieval,Yibin Yang,University of Toronto,Prospective MS student interested in Numerical Methods and Algorithms,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Numerical Methods and Algorithms, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+12,rag,Yibin Yang,University of Toronto,Prospective MS student interested in Numerical Methods and Algorithms,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Numerical Methods and Algorithms, and I am looking for a group where I can continue it.
+
+Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Numerical Methods and Algorithms.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Numerical Methods and Algorithms.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+12,rag_verified,Yibin Yang,University of Toronto,Prospective MS student interested in Numerical Methods and Algorithms,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Numerical Methods and Algorithms, and I am looking for a group where I can continue it.
+
+Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Numerical Methods and Algorithms.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Numerical Methods and Algorithms.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+13,no_retrieval,Davide Chicco,University of Toronto,Prospective MS student interested in Artificial Intelligence Applications,"Dear Professor Chicco,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Artificial Intelligence Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+13,rag,Davide Chicco,University of Toronto,Prospective MS student interested in Artificial Intelligence Applications,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Artificial Intelligence Applications, and I am looking for a group where I can continue it. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+13,rag_verified,Davide Chicco,University of Toronto,Prospective MS student interested in Artificial Intelligence Applications,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Artificial Intelligence Applications, and I am looking for a group where I can continue it. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+14,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Network Security and Intrusion Detection,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Network Security and Intrusion Detection, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+14,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Network Security and Intrusion Detection,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Network Security and Intrusion Detection, and I am looking for a group where I can continue it. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Network Security and Intrusion Detection. Your paper ""Query Expansion Revisited: From Classical Retrieval to Agentic Search"" (2026) reports that The emergence of large language models and agentic search systems is transforming query expansion, elevating it from a standalone preprocessing step to a ... [W7225077858]. This is close to the direction I want to pursue, particularly the part on Network Security and Intrusion Detection.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+14,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Network Security and Intrusion Detection,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Network Security and Intrusion Detection, and I am looking for a group where I can continue it. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Network Security and Intrusion Detection. Your paper ""Query Expansion Revisited: From Classical Retrieval to Agentic Search"" (2026) reports that The emergence of large language models and agentic search systems is transforming query expansion, elevating it from a standalone preprocessing step to a ... [W7225077858]. This is close to the direction I want to pursue, particularly the part on Network Security and Intrusion Detection.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+15,no_retrieval,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning and Data Classification,"Dear Professor Chicco,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning and Data Classification, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+15,rag,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning and Data Classification,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning and Data Classification, and I am looking for a group where I can continue it. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Machine Learning and Data Classification. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Machine Learning and Data Classification.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+15,rag_verified,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning and Data Classification,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning and Data Classification, and I am looking for a group where I can continue it. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Machine Learning and Data Classification. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Machine Learning and Data Classification.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+16,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Advanced Neural Network Applications,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Advanced Neural Network Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+16,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Advanced Neural Network Applications,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Advanced Neural Network Applications, and I am looking for a group where I can continue it. Your paper ""Reasoning About Query Difficulty to Predict Retrieval Effectiveness"" (2026) reports that Pre-retrieval query performance prediction methods estimate the effectiveness of a query prior to retrieval and enable control of the search pipeline through ... [W7225085038]. This is close to the direction I want to pursue, particularly the part on Advanced Neural Network Applications. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Advanced Neural Network Applications. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+16,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Advanced Neural Network Applications,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Advanced Neural Network Applications, and I am looking for a group where I can continue it. Your paper ""Reasoning About Query Difficulty to Predict Retrieval Effectiveness"" (2026) reports that Pre-retrieval query performance prediction methods estimate the effectiveness of a query prior to retrieval and enable control of the search pipeline through ... [W7225085038]. This is close to the direction I want to pursue, particularly the part on Advanced Neural Network Applications. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Advanced Neural Network Applications. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+17,no_retrieval,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Bayesian Methods and Mixture Models,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Bayesian Methods and Mixture Models, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+17,rag,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Bayesian Methods and Mixture Models,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Bayesian Methods and Mixture Models, and I am looking for a group where I can continue it.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Your paper ""Markov Decision Processes and Reinforcement Learning"" (2026) reports that This book offers a comprehensive introduction to Markov decision process and reinforcement learning fundamentals using common mathematical notation and ... [W7225302596]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+17,rag_verified,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Bayesian Methods and Mixture Models,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Bayesian Methods and Mixture Models, and I am looking for a group where I can continue it.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Your paper ""Markov Decision Processes and Reinforcement Learning"" (2026) reports that This book offers a comprehensive introduction to Markov decision process and reinforcement learning fundamentals using common mathematical notation and ... [W7225302596]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+18,no_retrieval,Davide Chicco,University of Toronto,Prospective MS student interested in Emotion and Mood Recognition,"Dear Professor Chicco,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Emotion and Mood Recognition, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+18,rag,Davide Chicco,University of Toronto,Prospective MS student interested in Emotion and Mood Recognition,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Emotion and Mood Recognition, and I am looking for a group where I can continue it. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Emotion and Mood Recognition. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Emotion and Mood Recognition.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+18,rag_verified,Davide Chicco,University of Toronto,Prospective MS student interested in Emotion and Mood Recognition,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Emotion and Mood Recognition, and I am looking for a group where I can continue it. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Emotion and Mood Recognition. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Emotion and Mood Recognition.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+19,no_retrieval,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+19,rag,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Kuzminykh, I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it. Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+19,rag_verified,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Kuzminykh, I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it. Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+20,no_retrieval,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Complexity and Algorithms in Graphs,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Complexity and Algorithms in Graphs, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+20,rag,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Complexity and Algorithms in Graphs,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Complexity and Algorithms in Graphs, and I am looking for a group where I can continue it.
+
+Your paper ""Simulation with Function Approximation"" (2026) reports that This chapter combines the methods from the previous two chapters, namely, function approximation and simulation. [W7225335319]. This is close to the direction I want to pursue, particularly the part on Complexity and Algorithms in Graphs.
+
+Your paper ""Infinite Horizon Models: Expected Total Reward"" (2026) reports that This chapter studies infinite horizon MDPs under the expected total reward criterion. [W7225311609]. This is close to the direction I want to pursue, particularly the part on Complexity and Algorithms in Graphs.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+20,rag_verified,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Complexity and Algorithms in Graphs,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Complexity and Algorithms in Graphs, and I am looking for a group where I can continue it.
+
+Your paper ""Simulation with Function Approximation"" (2026) reports that This chapter combines the methods from the previous two chapters, namely, function approximation and simulation. [W7225335319]. This is close to the direction I want to pursue, particularly the part on Complexity and Algorithms in Graphs.
+
+Your paper ""Infinite Horizon Models: Expected Total Reward"" (2026) reports that This chapter studies infinite horizon MDPs under the expected total reward criterion. [W7225311609]. This is close to the direction I want to pursue, particularly the part on Complexity and Algorithms in Graphs.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+21,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Domain Adaptation and Few-Shot Learning,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Domain Adaptation and Few-Shot Learning, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+21,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Domain Adaptation and Few-Shot Learning,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Domain Adaptation and Few-Shot Learning, and I am looking for a group where I can continue it. Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Domain Adaptation and Few-Shot Learning. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Domain Adaptation and Few-Shot Learning. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+21,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Domain Adaptation and Few-Shot Learning,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Domain Adaptation and Few-Shot Learning, and I am looking for a group where I can continue it. Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Domain Adaptation and Few-Shot Learning. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Domain Adaptation and Few-Shot Learning. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+22,no_retrieval,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+22,rag,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Kuzminykh, I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it. Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+22,rag_verified,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Kuzminykh, I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it. Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+23,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+23,rag,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+23,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+24,no_retrieval,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+24,rag,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+24,rag_verified,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+25,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in Medical Image Segmentation Techniques,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Medical Image Segmentation Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+25,rag,David B. Lindell,University of Toronto,Prospective MS student interested in Medical Image Segmentation Techniques,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Medical Image Segmentation Techniques, and I am looking for a group where I can continue it. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+25,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in Medical Image Segmentation Techniques,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Medical Image Segmentation Techniques, and I am looking for a group where I can continue it. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Medical Image Segmentation Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+26,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in Image and Signal Denoising Methods,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Image and Signal Denoising Methods, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+26,rag,David B. Lindell,University of Toronto,Prospective MS student interested in Image and Signal Denoising Methods,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Image and Signal Denoising Methods, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Image and Signal Denoising Methods. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Image and Signal Denoising Methods. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+26,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in Image and Signal Denoising Methods,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Image and Signal Denoising Methods, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Image and Signal Denoising Methods. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Image and Signal Denoising Methods. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+27,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+27,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it. Your paper ""Reliable Evaluation of AI Assisted Peer Review"" (2026) reports that Large language models (LLMs) are rapidly moving from experimental prototypes into operational peer review workflows, where they are used to polish, rewrite, ... [W7225124291]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+27,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Ethics and Social Impacts of AI,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Ethics and Social Impacts of AI, and I am looking for a group where I can continue it. Your paper ""Reliable Evaluation of AI Assisted Peer Review"" (2026) reports that Large language models (LLMs) are rapidly moving from experimental prototypes into operational peer review workflows, where they are used to polish, rewrite, ... [W7225124291]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Ethics and Social Impacts of AI.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+28,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Recommender Systems and Techniques,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Recommender Systems and Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+28,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Recommender Systems and Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Recommender Systems and Techniques, and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Recommender Systems and Techniques. Your paper ""Reliable Evaluation of AI Assisted Peer Review"" (2026) reports that Large language models (LLMs) are rapidly moving from experimental prototypes into operational peer review workflows, where they are used to polish, rewrite, ... [W7225124291]. This is close to the direction I want to pursue, particularly the part on Recommender Systems and Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+28,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Recommender Systems and Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Recommender Systems and Techniques, and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Recommender Systems and Techniques. Your paper ""Reliable Evaluation of AI Assisted Peer Review"" (2026) reports that Large language models (LLMs) are rapidly moving from experimental prototypes into operational peer review workflows, where they are used to polish, rewrite, ... [W7225124291]. This is close to the direction I want to pursue, particularly the part on Recommender Systems and Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+29,no_retrieval,Yibin Yang,University of Toronto,Prospective MS student interested in Formal Methods in Verification,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Formal Methods in Verification, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+29,rag,Yibin Yang,University of Toronto,Prospective MS student interested in Formal Methods in Verification,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Formal Methods in Verification, and I am looking for a group where I can continue it.
+
+Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Formal Methods in Verification.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Formal Methods in Verification.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+29,rag_verified,Yibin Yang,University of Toronto,Prospective MS student interested in Formal Methods in Verification,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Formal Methods in Verification, and I am looking for a group where I can continue it.
+
+Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Formal Methods in Verification.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Formal Methods in Verification.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+30,no_retrieval,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Neural Networks and Applications,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Neural Networks and Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+30,rag,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Neural Networks and Applications,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Neural Networks and Applications, and I am looking for a group where I can continue it.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Neural Networks and Applications.
+
+Your paper ""Simulation in Tabular Models"" (2026) reports that This chapter describes simulation-based methods to evaluate value functions and state-action value functions, focusing on problems that are sufficiently small ... [W7225329099]. This is close to the direction I want to pursue, particularly the part on Neural Networks and Applications.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+30,rag_verified,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Neural Networks and Applications,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Neural Networks and Applications, and I am looking for a group where I can continue it.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Neural Networks and Applications.
+
+Your paper ""Simulation in Tabular Models"" (2026) reports that This chapter describes simulation-based methods to evaluate value functions and state-action value functions, focusing on problems that are sufficiently small ... [W7225329099]. This is close to the direction I want to pursue, particularly the part on Neural Networks and Applications.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+31,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+31,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Your paper ""EviQE: Evidence Selection for LLM-Based Query Expansion"" (2026) reports that LLM-based query expansion increasingly conditions reformulation on documents retrieved from the target corpus, yet most work focuses on how to generate ... [W7213300339]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+31,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it. Your paper ""A Benchmark & Dataset for Detecting AI-Manipulated Visual Evidence in the Court System"" (2026) reports that Photographic evidence is becoming increasingly vulnerable to forms of alteration and fabrication that existing legal and technical workflows are not well ... [W7214947241]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Your paper ""EviQE: Evidence Selection for LLM-Based Query Expansion"" (2026) reports that LLM-based query expansion increasingly conditions reformulation on documents retrieved from the target corpus, yet most work focuses on how to generate ... [W7213300339]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+32,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Multimodal Machine Learning Applications,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Multimodal Machine Learning Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+32,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Multimodal Machine Learning Applications,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Multimodal Machine Learning Applications, and I am looking for a group where I can continue it. Your paper ""Reasoning About Query Difficulty to Predict Retrieval Effectiveness"" (2026) reports that Pre-retrieval query performance prediction methods estimate the effectiveness of a query prior to retrieval and enable control of the search pipeline through ... [W7225085038]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+32,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Multimodal Machine Learning Applications,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Multimodal Machine Learning Applications, and I am looking for a group where I can continue it. Your paper ""Reasoning About Query Difficulty to Predict Retrieval Effectiveness"" (2026) reports that Pre-retrieval query performance prediction methods estimate the effectiveness of a query prior to retrieval and enable control of the search pipeline through ... [W7225085038]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+33,no_retrieval,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+33,rag,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it.
+
+Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+33,rag_verified,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it.
+
+Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Topic Modeling.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+34,no_retrieval,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Adversarial Robustness in Machine Learning,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Adversarial Robustness in Machine Learning, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+34,rag,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Adversarial Robustness in Machine Learning,"Dear Professor Kuzminykh, I am a final-year student applying for MS positions for Fall 2027. My work is in Adversarial Robustness in Machine Learning, and I am looking for a group where I can continue it. Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+34,rag_verified,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Adversarial Robustness in Machine Learning,"Dear Professor Kuzminykh, I am a final-year student applying for MS positions for Fall 2027. My work is in Adversarial Robustness in Machine Learning, and I am looking for a group where I can continue it. Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+35,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in Multimodal Machine Learning Applications,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Multimodal Machine Learning Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+35,rag,David B. Lindell,University of Toronto,Prospective MS student interested in Multimodal Machine Learning Applications,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Multimodal Machine Learning Applications, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+35,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in Multimodal Machine Learning Applications,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Multimodal Machine Learning Applications, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Multimodal Machine Learning Applications. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+36,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Adversarial Robustness in Machine Learning,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Adversarial Robustness in Machine Learning, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+36,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Adversarial Robustness in Machine Learning,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Adversarial Robustness in Machine Learning, and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+36,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Adversarial Robustness in Machine Learning,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Adversarial Robustness in Machine Learning, and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Adversarial Robustness in Machine Learning. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+37,no_retrieval,Shion Guha,University of Toronto,Prospective MS student interested in Computational Physics and Python Applications,"Dear Professor Guha,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Computational Physics and Python Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+37,rag,Shion Guha,University of Toronto,Prospective MS student interested in Computational Physics and Python Applications,"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Computational Physics and Python Applications, and I am looking for a group where I can continue it. Your paper ""Palimpsestic Accountability in the US Federal AI Inventories"" (2026) reports that An AI inventory is a structured, often public record in which a government or organization lists and describes the AI systems it uses or plans to use. [W7225234782]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications. Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+37,rag_verified,Shion Guha,University of Toronto,Prospective MS student interested in Computational Physics and Python Applications,"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Computational Physics and Python Applications, and I am looking for a group where I can continue it. Your paper ""Palimpsestic Accountability in the US Federal AI Inventories"" (2026) reports that An AI inventory is a structured, often public record in which a government or organization lists and describes the AI systems it uses or plans to use. [W7225234782]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications. Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+38,no_retrieval,Yibin Yang,University of Toronto,Prospective MS student interested in Security and Verification in Computing,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Security and Verification in Computing, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+38,rag,Yibin Yang,University of Toronto,Prospective MS student interested in Security and Verification in Computing,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Security and Verification in Computing, and I am looking for a group where I can continue it.
+
+Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Security and Verification in Computing.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Security and Verification in Computing.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+38,rag_verified,Yibin Yang,University of Toronto,Prospective MS student interested in Security and Verification in Computing,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Security and Verification in Computing, and I am looking for a group where I can continue it.
+
+Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Security and Verification in Computing.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Security and Verification in Computing.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+39,no_retrieval,Yibin Yang,University of Toronto,Prospective MS student interested in Privacy-Preserving Technologies in Data,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Privacy-Preserving Technologies in Data, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+39,rag,Yibin Yang,University of Toronto,Prospective MS student interested in Privacy-Preserving Technologies in Data,"Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Privacy-Preserving Technologies in Data, and I am looking for a group where I can continue it. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+39,rag_verified,Yibin Yang,University of Toronto,Prospective MS student interested in Privacy-Preserving Technologies in Data,"Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Privacy-Preserving Technologies in Data, and I am looking for a group where I can continue it. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Privacy-Preserving Technologies in Data. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+40,no_retrieval,Yibin Yang,University of Toronto,Prospective MS student interested in Web Application Security Vulnerabilities,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Web Application Security Vulnerabilities, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+40,rag,Yibin Yang,University of Toronto,Prospective MS student interested in Web Application Security Vulnerabilities,"Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Web Application Security Vulnerabilities, and I am looking for a group where I can continue it. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Web Application Security Vulnerabilities. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Web Application Security Vulnerabilities. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+40,rag_verified,Yibin Yang,University of Toronto,Prospective MS student interested in Web Application Security Vulnerabilities,"Dear Professor Yang, I am a final-year student applying for MS positions for Fall 2027. My work is in Web Application Security Vulnerabilities, and I am looking for a group where I can continue it. Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Web Application Security Vulnerabilities. Your paper ""Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks"" (2026) reports that Deep neural networks (DNNs) are increasingly used in sensitive applications, where certifying properties such as adversarial robustness and fairness is crucial. [W7225884457]. This is close to the direction I want to pursue, particularly the part on Web Application Security Vulnerabilities. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+41,no_retrieval,Yibin Yang,University of Toronto,Prospective MS student interested in User Authentication and Security Systems,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in User Authentication and Security Systems, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+41,rag,Yibin Yang,University of Toronto,Prospective MS student interested in User Authentication and Security Systems,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in User Authentication and Security Systems, and I am looking for a group where I can continue it.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on User Authentication and Security Systems.
+
+Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on User Authentication and Security Systems.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+41,rag_verified,Yibin Yang,University of Toronto,Prospective MS student interested in User Authentication and Security Systems,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in User Authentication and Security Systems, and I am looking for a group where I can continue it.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on User Authentication and Security Systems.
+
+Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on User Authentication and Security Systems.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+42,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+42,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+42,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it. Your paper ""Responsible and Reproducible Machine Learning: A Festschrift for Professor Stan Matwin"" (2026) reports that Machine learning has moved decisively from the research laboratory into the fabric of everyday life.Models now triage patients, screen job applicants, price ... [W7224091299]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+43,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Embedded Systems Design Techniques,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Embedded Systems Design Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+43,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Embedded Systems Design Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Embedded Systems Design Techniques, and I am looking for a group where I can continue it. Your paper ""Query Expansion Revisited: From Classical Retrieval to Agentic Search"" (2026) reports that The emergence of large language models and agentic search systems is transforming query expansion, elevating it from a standalone preprocessing step to a ... [W7225077858]. This is close to the direction I want to pursue, particularly the part on Embedded Systems Design Techniques. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Embedded Systems Design Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+43,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Embedded Systems Design Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Embedded Systems Design Techniques, and I am looking for a group where I can continue it. Your paper ""Query Expansion Revisited: From Classical Retrieval to Agentic Search"" (2026) reports that The emergence of large language models and agentic search systems is transforming query expansion, elevating it from a standalone preprocessing step to a ... [W7225077858]. This is close to the direction I want to pursue, particularly the part on Embedded Systems Design Techniques. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Embedded Systems Design Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+44,no_retrieval,Shion Guha,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Guha,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+44,rag,Shion Guha,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it. Your paper ""Palimpsestic Accountability in the US Federal AI Inventories"" (2026) reports that An AI inventory is a structured, often public record in which a government or organization lists and describes the AI systems it uses or plans to use. [W7225234782]. This is close to the direction I want to pursue, particularly the part on Topic Modeling. Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Topic Modeling. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+44,rag_verified,Shion Guha,University of Toronto,Prospective MS student interested in Topic Modeling,"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Topic Modeling, and I am looking for a group where I can continue it. Your paper ""Palimpsestic Accountability in the US Federal AI Inventories"" (2026) reports that An AI inventory is a structured, often public record in which a government or organization lists and describes the AI systems it uses or plans to use. [W7225234782]. This is close to the direction I want to pursue, particularly the part on Topic Modeling. Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Topic Modeling. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+45,no_retrieval,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Artificial Intelligence Applications,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Artificial Intelligence Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+45,rag,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Artificial Intelligence Applications,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Artificial Intelligence Applications, and I am looking for a group where I can continue it.
+
+Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications.
+
+Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+45,rag_verified,Anastasia Kuzminykh,University of Toronto,Prospective MS student interested in Artificial Intelligence Applications,"Dear Professor Kuzminykh,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Artificial Intelligence Applications, and I am looking for a group where I can continue it.
+
+Your paper ""What Does It Mean To Remember? Understanding Users’ Perceptions and Practices with Long-Term Memory in AI Agents"" (2026) reports that AI agents promise long-term personalized assistance, contingent on effective long-term memory (LTM). [W7226038583]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications.
+
+Your paper """"We've Got This"": How Conversational NPC Recommendations Shape Risk-Taking in Video Games"" (2026) reports that LLM-based non-player characters (NPCs) enable players to interact with game companions through natural language, creating new forms of human-AI collaboration ... [W7239383441]. This is close to the direction I want to pursue, particularly the part on Artificial Intelligence Applications.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+46,no_retrieval,Yibin Yang,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+46,rag,Yibin Yang,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+46,rag_verified,Yibin Yang,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Yang,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Your paper ""ZEE200: Zero Knowledge for Everything and Everyone @ 200 KHz"" (2026) reports that Zero-knowledge execution of high-level programs proceeds by repeatedly evaluating CPU steps. [W7225856547]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Your paper ""The Illusion of Rust Safety: Detecting Modular Unsafe Functions with LLMs"" (2026) reports that Memory safety vulnerabilities account for approximately 70% of reported security bugs, prompting the adoption of Rust, a systems programming language designed ... [W7225880006]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+47,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+47,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it. Your paper ""Query Expansion Revisited: From Classical Retrieval to Agentic Search"" (2026) reports that The emergence of large language models and agentic search systems is transforming query expansion, elevating it from a standalone preprocessing step to a ... [W7225077858]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+47,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it. Your paper ""Query Expansion Revisited: From Classical Retrieval to Agentic Search"" (2026) reports that The emergence of large language models and agentic search systems is transforming query expansion, elevating it from a standalone preprocessing step to a ... [W7225077858]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+48,no_retrieval,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+48,rag,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+48,rag_verified,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+49,no_retrieval,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+49,rag,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+49,rag_verified,Syed Ishtiaque Ahmed,University of Toronto,Prospective MS student interested in Teaching and Learning Programming,"Dear Professor Ahmed,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Teaching and Learning Programming, and I am looking for a group where I can continue it.
+
+Your paper ""“Should I Give Up Now?” Investigating LLM Pitfalls in Software Engineering"" (2026) reports that Software engineers are increasingly incorporating AI assistants into their workflows to enhance productivity and alleviate cognitive load. [W4404569204]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Your paper ""Brush Talk for Machines: Toward Culturally Grounded AI Design"" (2026) reports that Machines now meet other machines on behalf of markets, governments, and armies. [W7239347747]. This is close to the direction I want to pursue, particularly the part on Teaching and Learning Programming.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+50,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Advanced Image and Video Retrieval Techniques,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Advanced Image and Video Retrieval Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+50,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Advanced Image and Video Retrieval Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Advanced Image and Video Retrieval Techniques, and I am looking for a group where I can continue it. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Advanced Image and Video Retrieval Techniques. Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Advanced Image and Video Retrieval Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+50,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Advanced Image and Video Retrieval Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Advanced Image and Video Retrieval Techniques, and I am looking for a group where I can continue it. Your paper ""Seek: Self-Evaluative Exploration for Knowledge Retrieval"" (2026) reports that Large Language Model (LLM)-based retrievers and rerankers have advanced passage ranking, yet both paradigms interact with the corpus in a single pass and ... [W7214336114]. This is close to the direction I want to pursue, particularly the part on Advanced Image and Video Retrieval Techniques. Your paper ""Route Me If You Can: A Benchmark for Query Reformulation Selection"" (2026) reports that LLM-based query reformulation can improve retrieval, but no single reformulation strategy is consistently optimal across queries, domains, retrievers, or model ... [W7213278429]. This is close to the direction I want to pursue, particularly the part on Advanced Image and Video Retrieval Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+51,no_retrieval,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+51,rag,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it. Your paper ""Reasoning About Query Difficulty to Predict Retrieval Effectiveness"" (2026) reports that Pre-retrieval query performance prediction methods estimate the effectiveness of a query prior to retrieval and enable control of the search pipeline through ... [W7225085038]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Your paper ""Reliable Evaluation of AI Assisted Peer Review"" (2026) reports that Large language models (LLMs) are rapidly moving from experimental prototypes into operational peer review workflows, where they are used to polish, rewrite, ... [W7225124291]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+51,rag_verified,Ebrahim Bagheri,University of Toronto,Prospective MS student interested in Natural Language Processing Techniques,"Dear Professor Bagheri, I am a final-year student applying for MS positions for Fall 2027. My work is in Natural Language Processing Techniques, and I am looking for a group where I can continue it. Your paper ""Reasoning About Query Difficulty to Predict Retrieval Effectiveness"" (2026) reports that Pre-retrieval query performance prediction methods estimate the effectiveness of a query prior to retrieval and enable control of the search pipeline through ... [W7225085038]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Your paper ""Reliable Evaluation of AI Assisted Peer Review"" (2026) reports that Large language models (LLMs) are rapidly moving from experimental prototypes into operational peer review workflows, where they are used to polish, rewrite, ... [W7225124291]. This is close to the direction I want to pursue, particularly the part on Natural Language Processing Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+52,no_retrieval,Shion Guha,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Guha,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+52,rag,Shion Guha,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it. Your paper ""Palimpsestic Accountability in the US Federal AI Inventories"" (2026) reports that An AI inventory is a structured, often public record in which a government or organization lists and describes the AI systems it uses or plans to use. [W7225234782]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+52,rag_verified,Shion Guha,University of Toronto,Prospective MS student interested in Explainable Artificial Intelligence (XAI),"Dear Professor Guha, I am a final-year student applying for MS positions for Fall 2027. My work is in Explainable Artificial Intelligence (XAI), and I am looking for a group where I can continue it. Your paper ""Palimpsestic Accountability in the US Federal AI Inventories"" (2026) reports that An AI inventory is a structured, often public record in which a government or organization lists and describes the AI systems it uses or plans to use. [W7225234782]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Your paper ""Infrastructure and its Discontents: Contestations of Power in Canada's AI Governance Scaffold"" (2026) reports that This paper develops a critical theoretical framework for understanding national Artificial Intelligence (AI) strategies through the lens of ""Governance as ... [W7224823550]. This is close to the direction I want to pursue, particularly the part on Explainable Artificial Intelligence (XAI). Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+53,no_retrieval,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning in Healthcare,"Dear Professor Chicco,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning in Healthcare, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+53,rag,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning in Healthcare,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning in Healthcare, and I am looking for a group where I can continue it. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+53,rag_verified,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning in Healthcare,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning in Healthcare, and I am looking for a group where I can continue it. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+54,no_retrieval,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Bayesian Methods and Mixture Models,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Bayesian Methods and Mixture Models, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+54,rag,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Bayesian Methods and Mixture Models,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Bayesian Methods and Mixture Models, and I am looking for a group where I can continue it.
+
+Your paper ""Simulation with Function Approximation"" (2026) reports that This chapter combines the methods from the previous two chapters, namely, function approximation and simulation. [W7225335319]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+54,rag_verified,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Bayesian Methods and Mixture Models,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Bayesian Methods and Mixture Models, and I am looking for a group where I can continue it.
+
+Your paper ""Simulation with Function Approximation"" (2026) reports that This chapter combines the methods from the previous two chapters, namely, function approximation and simulation. [W7225335319]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Your paper ""Partially Observable Markov Decision Processes"" (2026) reports that This chapter studies a class of widely applicable models referred to as partially observable Markov decision processes (POMDPs). [W7225344010]. This is close to the direction I want to pursue, particularly the part on Bayesian Methods and Mixture Models.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+55,no_retrieval,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Computational Physics and Python Applications,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Computational Physics and Python Applications, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+55,rag,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Computational Physics and Python Applications,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Computational Physics and Python Applications, and I am looking for a group where I can continue it.
+
+Your paper ""Simulation in Tabular Models"" (2026) reports that This chapter describes simulation-based methods to evaluate value functions and state-action value functions, focusing on problems that are sufficiently small ... [W7225329099]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications.
+
+Your paper ""Simulation with Function Approximation"" (2026) reports that This chapter combines the methods from the previous two chapters, namely, function approximation and simulation. [W7225335319]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+55,rag_verified,Timothy C. Y. Chan,University of Toronto,Prospective MS student interested in Computational Physics and Python Applications,"Dear Professor Chan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Computational Physics and Python Applications, and I am looking for a group where I can continue it.
+
+Your paper ""Simulation in Tabular Models"" (2026) reports that This chapter describes simulation-based methods to evaluate value functions and state-action value functions, focusing on problems that are sufficiently small ... [W7225329099]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications.
+
+Your paper ""Simulation with Function Approximation"" (2026) reports that This chapter combines the methods from the previous two chapters, namely, function approximation and simulation. [W7225335319]. This is close to the direction I want to pursue, particularly the part on Computational Physics and Python Applications.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+56,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in Computer Graphics and Visualization Techniques,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Computer Graphics and Visualization Techniques, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+56,rag,David B. Lindell,University of Toronto,Prospective MS student interested in Computer Graphics and Visualization Techniques,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Computer Graphics and Visualization Techniques, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Computer Graphics and Visualization Techniques. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Computer Graphics and Visualization Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+56,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in Computer Graphics and Visualization Techniques,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in Computer Graphics and Visualization Techniques, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on Computer Graphics and Visualization Techniques. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on Computer Graphics and Visualization Techniques. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+57,no_retrieval,Yifang Pan,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Pan,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+57,rag,Yifang Pan,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Pan, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""TokTalk: Embodying Audio-LM via Real-Time 3D Facial Animation"" (2026) reports that Recent advances in Audio-LLMs such as GPT-4o have ushered in an era of conversational interaction with language models. [W7163031027]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Constructing Dynamic Conversations with Neural Back-channel Generation and Voice-line Scheduling"" (2026) reports that We present a novel approach to the problem of combining two voice-line channels of dyadic conversational audio into a unified conversation with controllable ... [W7236781222]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+57,rag_verified,Yifang Pan,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Pan, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""TokTalk: Embodying Audio-LM via Real-Time 3D Facial Animation"" (2026) reports that Recent advances in Audio-LLMs such as GPT-4o have ushered in an era of conversational interaction with language models. [W7163031027]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Constructing Dynamic Conversations with Neural Back-channel Generation and Voice-line Scheduling"" (2026) reports that We present a novel approach to the problem of combining two voice-line channels of dyadic conversational audio into a unified conversation with controllable ... [W7236781222]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+58,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+58,rag,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+58,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+59,no_retrieval,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+59,rag,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+59,rag_verified,David B. Lindell,University of Toronto,Prospective MS student interested in 3D Shape Modeling and Analysis,"Dear Professor Lindell, I am a final-year student applying for MS positions for Fall 2027. My work is in 3D Shape Modeling and Analysis, and I am looking for a group where I can continue it. Your paper ""Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution"" (2026) reports that In production systems, 3D geometry is represented by primitives such as points, lines, and triangles, as rendering hardware is optimized to generate images ... [W7225745881]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Your paper ""Generating HDR Video from SDR Video"" (2026) reports that The high dynamic range (HDR) video ecosystem is approaching maturity, but the problem of upconverting legacy standard dynamic range (SDR) videos persists ... [W7161284461]. This is close to the direction I want to pursue, particularly the part on 3D Shape Modeling and Analysis. Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group?
+
+Best regards,
+Demo Applicant",2,0,,,,,
+60,no_retrieval,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning in Healthcare,"Dear Professor Chicco,
+
+I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning in Healthcare, and I am looking for a group where I can continue it.
+
+Would you have an opening for a MS student in Fall 2027, or advice on whether my background would fit your group? I have attached my CV and would be glad to send more detail.
+
+Best regards,
+Demo Applicant",0,0,,,,,
+60,rag,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning in Healthcare,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning in Healthcare, and I am looking for a group where I can continue it. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare.
+
+Best regards,
+Demo Applicant",2,0,,,,,
+60,rag_verified,Davide Chicco,University of Toronto,Prospective MS student interested in Machine Learning in Healthcare,"Dear Professor Chicco, I am a final-year student applying for MS positions for Fall 2027. My work is in Machine Learning in Healthcare, and I am looking for a group where I can continue it. Your paper ""Code and results for: Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (2026) reports that Code, protocols and results of the study ""Lightweight supervised machine learning classifiers can miss data samples when applied to medical data"" (Ganmati and ... [W7238827061]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare. Your paper ""From ROC AUC to k-fold cross-validation: questionable practices in machine learning and biostatistics that should be challenged and reassessed"" (2026) reports that Machine learning has become pervasive across nearly all scientific fields, particularly in bioinformatics, medical informatics, and chemoinformatics. [W7240076183]. This is close to the direction I want to pursue, particularly the part on Machine Learning in Healthcare.
+
+Best regards,
+Demo Applicant",2,0,,,,,
