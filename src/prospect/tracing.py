@@ -115,19 +115,30 @@ def summary(path: Path | None = None) -> dict:
 
     def block(items: list[dict]) -> dict:
         latencies = sorted(float(r.get("latency_ms", 0)) for r in items)
-        p50 = statistics.median(latencies) if latencies else 0.0
-        p95 = latencies[min(len(latencies) - 1, int(0.95 * len(latencies)))] if latencies else 0.0
+        successful = [r for r in items if r.get("ok", True)]
+        success_latencies = sorted(float(r.get("latency_ms", 0)) for r in successful)
+
+        def pct(values: list[float], q: float) -> float:
+            if not values:
+                return 0.0
+            return values[min(len(values) - 1, int(q * len(values)))]
+
         return {
             "events": len(items),
-            "p50_latency_ms": round(p50, 1),
-            "p95_latency_ms": round(p95, 1),
+            "successful_events": len(successful),
+            "p50_latency_ms": round(statistics.median(latencies), 1) if latencies else 0.0,
+            "p95_latency_ms": round(pct(latencies, 0.95), 1),
             "mean_latency_ms": round(statistics.mean(latencies), 1) if latencies else 0.0,
+            # Failed calls include retries and timeouts; successful-call latency is
+            # the number that describes model speed.
+            "p50_latency_ms_success": round(statistics.median(success_latencies), 1)
+            if success_latencies
+            else 0.0,
+            "p95_latency_ms_success": round(pct(success_latencies, 0.95), 1),
             "cost_usd": round(sum(float(r.get("cost_usd", 0)) for r in items), 6),
             "input_tokens": sum(int(r.get("input_tokens", 0)) for r in items),
             "output_tokens": sum(int(r.get("output_tokens", 0)) for r in items),
-            "failure_rate": round(
-                sum(1 for r in items if not r.get("ok", True)) / max(1, len(items)), 4
-            ),
+            "failure_rate": round((len(items) - len(successful)) / max(1, len(items)), 4),
         }
 
     by_kind: dict[str, list[dict]] = {}

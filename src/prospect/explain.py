@@ -77,9 +77,10 @@ def generate_explanation(
     papers: list[Paper],
     verifier: Verifier | None = None,
     provider=None,
+    use_model: bool = True,
 ) -> FitExplanation:
     verifier = verifier or Verifier(provider=provider)
-    active_provider = provider or get_provider()
+    active_provider = (provider if provider is not None else get_provider()) if use_model else None
     verifier.last_meta = {
         "input_tokens": 0,
         "output_tokens": 0,
