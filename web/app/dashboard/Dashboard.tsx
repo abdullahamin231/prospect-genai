@@ -102,13 +102,13 @@ function ScoreBar({ label, value }: { label: string; value: number }) {
   return (
     <div className="row" style={{ gap: 8, marginBottom: 4, fontSize: 10, color: "var(--faint)" }}>
       <span style={{ width: 86 }}>{label}</span>
-      <span style={{ flex: 1, height: 4, background: "#0c1725", borderRadius: 99, overflow: "hidden" }}>
+      <span style={{ flex: 1, height: 1, background: "var(--rule)", overflow: "hidden" }}>
         <span
           style={{
             display: "block",
             height: "100%",
             width: `${Math.max(2, Math.min(100, Number(value || 0) * 100))}%`,
-            background: "linear-gradient(90deg,#6f9a49,#c4f278)",
+            background: "var(--oxblood)",
           }}
         />
       </span>
@@ -579,7 +579,7 @@ export default function Dashboard({
                     <button
                       key={code}
                       className={`tag`}
-                      style={active ? { borderColor: "var(--mint)", color: "var(--mint)", background: "#1a2a1c" } : {}}
+                      style={active ? { borderColor: "var(--oxblood)", color: "var(--oxblood)", background: "transparent" } : {}}
                       onClick={() => setSelectedCountries(active ? selectedCountries.filter((x) => x !== code) : [...selectedCountries, code])}
                     >
                       {code}
@@ -595,7 +595,7 @@ export default function Dashboard({
                     <button
                       key={institution.id}
                       className="tag"
-                      style={{ textAlign: "left", padding: "8px 10px", ...(active ? { borderColor: "var(--mint)", color: "var(--mint)", background: "#1a2a1c" } : {}) }}
+                      style={{ textAlign: "left", padding: "8px 10px", ...(active ? { borderColor: "var(--oxblood)", color: "var(--oxblood)", background: "transparent" } : {}) }}
                       onClick={() => setSelectedInstitutions(active ? selectedInstitutions.filter((x) => x !== institution.id) : [...selectedInstitutions, institution.id])}
                     >
                       {institution.name} · {institution.country}
@@ -793,7 +793,7 @@ export default function Dashboard({
                             <td>
                               {item.suggested_status ? (
                                 <>
-                                  <span className="small" style={{ color: "var(--amber)", display: "block", marginBottom: 4 }}>
+                                  <span className="small" style={{ color: "var(--ochre)", display: "block", marginBottom: 4 }}>
                                     suggested: {item.suggested_reply_label || item.suggested_status}
                                   </span>
                                   <button className="btn btn-secondary btn-sm" onClick={() => confirmReply(item)} disabled={loading === `reply-${item.id}`}>Confirm</button>
@@ -821,7 +821,7 @@ export default function Dashboard({
                   {!(dashboard.reminders || []).length && <div className="empty">No reminders yet. Mark a draft as sent to schedule one.</div>}
                   <div style={{ display: "grid", gap: 6 }}>
                     {(dashboard.reminders || []).map((item: Json, index: number) => (
-                      <div key={index} className="row" style={{ justifyContent: "space-between", border: "1px solid var(--line)", borderLeft: "3px solid var(--mint)", borderRadius: 8, background: "#101d2e", padding: "9px 12px", fontSize: 12 }}>
+                      <div key={index} className="row" style={{ justifyContent: "space-between", borderTop: "1px solid var(--rule)", borderLeft: "2px solid var(--oxblood)", borderRadius: 0, background: "transparent", padding: "8px 10px", fontSize: 11 }}>
                         <b>{item.summary || "Follow up"}</b>
                         <span className="mono faint">{item.start?.date || item.start || item.date || "—"}</span>
                       </div>
@@ -860,7 +860,7 @@ export default function Dashboard({
                     <div className="eval-card">
                       <h3>Datasets</h3>
                       {Object.entries(evalData.datasets || {}).map(([key, value]) => (
-                        <div className="row" key={key} style={{ justifyContent: "space-between", borderBottom: "1px solid #ffffff0c", padding: "5px 0", fontSize: 11 }}>
+                        <div className="row" key={key} style={{ justifyContent: "space-between", borderBottom: "1px solid var(--rule)", padding: "5px 0", fontSize: 11 }}>
                           <span className="muted">{key}</span><b className="mono">{String(value)}</b>
                         </div>
                       ))}

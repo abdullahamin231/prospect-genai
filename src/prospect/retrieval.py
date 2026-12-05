@@ -12,7 +12,7 @@ import numpy as np
 from . import config
 from .corpus import Corpus, Paper
 from .embed import Embedder
-from .rerank import Reranker
+from .rerank import Reranker, rerank_available
 from .text import BM25, tokenize
 
 
@@ -66,8 +66,17 @@ class ProfessorIndex:
     def _dense_ranking(self, query: str) -> tuple[list[int], list[float]]:
         if not self.dense:
             return self._bm25_ranking(query)
-        q = Embedder.get().encode([query])[0]
-        scores = (self.embeddings @ q).tolist()
+        try:
+            q = Embedder.get().encode([query])[0]
+            scores = (self.embeddings @ q).tolist()
+        except Exception as exc:  # noqa: BLE001
+            # A missing package is caught at construction; this also covers a
+            # failed model download or an out-of-memory GPU. Ranking must still work.
+            self.dense = False
+            self.fallback_note = (
+                f"dense retrieval unavailable ({type(exc).__name__}); using BM25"
+            )
+            return self._bm25_ranking(query)
         order = list(np.argsort(-np.asarray(scores)))
         return order, scores
 
@@ -101,16 +110,29 @@ class ProfessorIndex:
             if method == "hybrid":
                 ranked = [(self.ids[i], fused[i]) for i in order[:k]]
             elif method == "hybrid_rerank":
-                pool = order[: config.RERANK_TOP]
-                rr = Reranker.get().score(query, [self.docs[i] for i in pool])
-                rr_order = [pool[j] for j in np.argsort(-np.asarray(rr))]
-                # The reranker only scores its candidate pool; preserve the
-                # fused-ranking tail when the requested k extends beyond it.
-                tail = [i for i in order if i not in set(pool)]
-                ranked = [(self.ids[i], 0.0) for i in rr_order] + [
-                    (self.ids[i], -1.0) for i in tail
-                ]
-                ranked = ranked[:k]
+                if not rerank_available():
+                    self.fallback_note = (
+                        "cross-encoder reranker unavailable; using hybrid ranking"
+                    )
+                    ranked = [(self.ids[i], fused[i]) for i in order[:k]]
+                else:
+                    try:
+                        pool = order[: config.RERANK_TOP]
+                        rr = Reranker.get().score(query, [self.docs[i] for i in pool])
+                    except Exception as exc:  # noqa: BLE001
+                        self.fallback_note = (
+                            f"reranker unavailable ({type(exc).__name__}); using hybrid ranking"
+                        )
+                        ranked = [(self.ids[i], fused[i]) for i in order[:k]]
+                    else:
+                        rr_order = [pool[j] for j in np.argsort(-np.asarray(rr))]
+                        # The reranker only scores its candidate pool; preserve the
+                        # fused-ranking tail when the requested k extends beyond it.
+                        tail = [i for i in order if i not in set(pool)]
+                        ranked = [(self.ids[i], 0.0) for i in rr_order] + [
+                            (self.ids[i], -1.0) for i in tail
+                        ]
+                        ranked = ranked[:k]
             else:
                 raise ValueError(f"unknown method {method}")
         self.timings[method] = (time.perf_counter() - t0) * 1000
