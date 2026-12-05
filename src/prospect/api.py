@@ -18,6 +18,8 @@ from .auth import identity
 from .corpus import Corpus
 from .llm import provider_status
 from .pipeline import ProspectService
+from .rerank import rerank_available
+from .retrieval import dense_available
 from .schemas import Profile, TargetSelection
 
 MAX_CV_BYTES = 12 * 1024 * 1024
@@ -95,6 +97,11 @@ def health() -> dict:
         "papers": len(service.corpus.papers),
         "llm": config.LLM_PROVIDER,
         "providers": provider_status(),
+        "retrieval": {
+            "dense": dense_available(),
+            "rerank": rerank_available(),
+            "note": "Install the retrieval extra for dense search and reranking; BM25 always works.",
+        },
         "gmail_mode": service.gmail.mode,
         "calendar_mode": service.calendar.mode,
     }

@@ -224,10 +224,7 @@ function renderShortlist(rows) {
     const card = el("article", "match");
     const top = el("div", "match-top");
     const identity = el("div", "match-identity");
-    identity.append(
-      el("div", "rank", String(row.rank || index + 1).padStart(2, "0")),
-      el("div", "", ""),
-    );
+    identity.append(el("div", "rank", String(row.rank || index + 1).padStart(2, "0")));
     const nameWrap = el("div");
     nameWrap.append(
       el("div", "match-name", professor.name || "Unknown professor"),

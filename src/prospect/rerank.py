@@ -10,6 +10,16 @@ from __future__ import annotations
 from . import config
 
 
+def rerank_available() -> bool:
+    """True when the optional cross-encoder dependency is installed."""
+    try:
+        import sentence_transformers  # noqa: F401
+
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
 class Reranker:
     _instance: "Reranker | None" = None
 
