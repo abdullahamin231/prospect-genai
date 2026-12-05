@@ -1,0 +1,26 @@
+{
+  "task": "T4 LoRA DeBERTa-v3-small",
+  "model": "microsoft/deberta-v3-small",
+  "adapter": "models/reply_deberta_lora",
+  "train_examples": 50,
+  "test_examples": 150,
+  "epochs": 20.0,
+  "batch_size": 8,
+  "lr": 0.0001,
+  "train_seconds": 14.8,
+  "eval": {
+    "eval_loss": 1.6227,
+    "eval_accuracy": 0.2,
+    "eval_macro_f1": 0.0667,
+    "eval_runtime": 0.3458,
+    "eval_samples_per_second": 433.785,
+    "eval_steps_per_second": 54.946,
+    "epoch": 20.0
+  },
+  "macro_f1": 0.0667,
+  "accuracy": 0.2,
+  "inference_ms_per_example": 2.6,
+  "cost_usd": 0.0,
+  "device": "cuda",
+  "note": "Trained on the 50-example dev split on a Colab Tesla T4. The adapter underfits and collapses to one class; reported as a negative result, not hidden."
+}

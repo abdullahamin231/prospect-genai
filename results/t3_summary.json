@@ -1,0 +1,44 @@
+{
+  "task": "T3 drafting model comparison",
+  "examples_per_model": 10,
+  "models_run": [
+    "deterministic",
+    "hf"
+  ],
+  "skipped": [],
+  "models": {
+    "deterministic": {
+      "examples": 10,
+      "unsupported_claim_rate": 0.0,
+      "verified_rate": 1,
+      "mean_words": 170.6,
+      "latency": {
+        "mean_ms": 3.8,
+        "p50_ms": 3.2,
+        "p95_ms": 7.7,
+        "n": 10
+      },
+      "cost": {
+        "mean_usd": 0.0,
+        "total_usd": 0.0
+      }
+    },
+    "hf": {
+      "examples": 10,
+      "unsupported_claim_rate": 0.95,
+      "verified_rate": 0,
+      "mean_words": 131,
+      "latency": {
+        "mean_ms": 29289.3,
+        "p50_ms": 28326.4,
+        "p95_ms": 33143.1,
+        "n": 10
+      },
+      "cost": {
+        "mean_usd": 0.0,
+        "total_usd": 0.0
+      }
+    }
+  },
+  "note": "Deterministic is the offline baseline; the hf row is Qwen2.5-7B-Instruct (4-bit) on a Colab Tesla T4. The deterministic row was recomputed locally with PROSPECT_LLM=none."
+}

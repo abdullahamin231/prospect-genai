@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PROSPECT_LLM: ${PROSPECT_LLM:-none}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PROSPECT_GMAIL_CREDENTIALS: ${PROSPECT_GMAIL_CREDENTIALS:-}
+      PROSPECT_CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET:-local-dev-secret}
+      AUTH_URL: http://localhost:3000
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      PROSPECT_API_URL: http://api:8000
+    depends_on:
+      - api

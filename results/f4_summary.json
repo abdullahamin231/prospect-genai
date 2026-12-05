@@ -1,0 +1,21 @@
+{
+  "task": "F4 cited fit explanations",
+  "model": "deterministic",
+  "examples": 60,
+  "verified_rate": 1,
+  "mean_citation_correctness": 1.0,
+  "mean_groundedness": 1.0,
+  "examples_with_valid_citations": 60,
+  "examples_with_unsupported_sentences": 0,
+  "latency": {
+    "mean_ms": 2.5,
+    "p50_ms": 2.3,
+    "p95_ms": 3.5,
+    "n": 60
+  },
+  "cost": {
+    "mean_usd": 0.0,
+    "total_usd": 0.0
+  },
+  "failure_causes": {}
+}
