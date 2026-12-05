@@ -211,6 +211,13 @@ h1, h2, h3, p { margin-top: 0; }
 .sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; text-decoration: none; }
 .sidebar-brand span:last-child { font-family: var(--serif); font-size: 16px; }
 .sidebar-nav { display: grid; gap: 0; }
+.nav-label {
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding: 10px 8px 4px;
+}
 .sidebar-link {
   display: flex;
   align-items: baseline;
@@ -250,6 +257,31 @@ h1, h2, h3, p { margin-top: 0; }
 .topline h1 { font: 500 21px var(--serif); margin: 0; letter-spacing: -.01em; }
 .topline .spacer { flex: 1; }
 .content { padding: 24px 26px 40px; max-width: 1120px; }
+.flow-strip {
+  display: flex;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 18px;
+  overflow-x: auto;
+}
+.flow-step {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--faint);
+  padding: 9px 20px 8px 0;
+  margin-right: 6px;
+  font: 11px var(--sans);
+  white-space: nowrap;
+}
+.flow-step span { font: 9px var(--mono); }
+.flow-step b { font-weight: 400; }
+.flow-step:hover { color: var(--ink); }
+.flow-step.active { color: var(--oxblood); border-color: var(--oxblood); }
+.flow-step.done { color: var(--moss); }
+.flow-step.done span { color: var(--moss); }
 
 .card {
   border: 0;

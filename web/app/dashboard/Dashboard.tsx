@@ -15,6 +15,13 @@ const SECTIONS: { id: Section; label: string; icon: string }[] = [
   { id: "evaluation", label: "Evaluation", icon: "06" },
 ];
 
+const FLOW: { id: Section; label: string; n: string }[] = [
+  { id: "profile", label: "Profile", n: "01" },
+  { id: "targets", label: "Targets", n: "02" },
+  { id: "shortlist", label: "Shortlist", n: "03" },
+  { id: "draft", label: "Email", n: "04" },
+];
+
 const STATUS_LABELS: Record<string, string> = {
   draft_saved: "draft saved",
   sent: "sent",
@@ -152,9 +159,11 @@ function ClaimPreview({ body, claims }: { body: string; claims: Json[] }) {
 export default function Dashboard({
   user,
   demo,
+  authEnabled,
 }: {
   user: { name: string; email: string; image: string };
   demo: boolean;
+  authEnabled: boolean;
 }) {
   const [section, setSection] = useState<Section>("profile");
   const [health, setHealth] = useState<Json | null>(null);
@@ -446,7 +455,19 @@ export default function Dashboard({
           <span>PROSPECT</span>
         </Link>
         <nav className="sidebar-nav">
-          {SECTIONS.map((item) => (
+          <div className="nav-label">Workflow</div>
+          {SECTIONS.slice(0, 4).map((item) => (
+            <button
+              key={item.id}
+              className={`sidebar-link ${section === item.id ? "active" : ""}`}
+              onClick={() => setSection(item.id)}
+            >
+              <span>{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+          <div className="nav-label">Manage</div>
+          {SECTIONS.slice(4).map((item) => (
             <button
               key={item.id}
               className={`sidebar-link ${section === item.id ? "active" : ""}`}
@@ -463,9 +484,11 @@ export default function Dashboard({
             {user.image ? <img src={user.image} alt="" /> : <span className="brand-mark" style={{ width: 26, height: 26, fontSize: 16 }}>P</span>}
             <span>{user.email}</span>
           </div>
-          {demo ? (
-            <Link className="btn btn-secondary btn-sm" href="/login">Exit demo</Link>
-          ) : (
+          {demo && authEnabled && (
+            <Link className="btn btn-secondary btn-sm" href="/login">Sign in</Link>
+          )}
+          {demo && !authEnabled && <span className="small faint">Demo mode · local data</span>}
+          {!demo && (
             <Link className="btn btn-secondary btn-sm" href="/api/auth/signout">Sign out</Link>
           )}
         </div>
@@ -480,6 +503,25 @@ export default function Dashboard({
         </div>
 
         <div className="content">
+          {FLOW.some((item) => item.id === section) && (
+            <div className="flow-strip" aria-label="Workflow progress">
+              {FLOW.map((item, index) => {
+                const current = FLOW.findIndex((f) => f.id === section);
+                const done = index < current;
+                return (
+                  <button
+                    key={item.id}
+                    className={`flow-step ${item.id === section ? "active" : ""} ${done ? "done" : ""}`}
+                    onClick={() => setSection(item.id)}
+                    type="button"
+                  >
+                    <span>{item.n}</span>
+                    <b>{item.label}</b>
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <Notice message={notice.message} type={notice.type} />
 
           {section === "profile" && (

@@ -6,6 +6,7 @@ const state = {
   currentProfessor: null,
   currentDraft: null,
   health: null,
+  unlocked: 1,
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -31,12 +32,22 @@ function clear(node) {
   node.replaceChildren();
 }
 
+let noticeTimer = null;
+
 function notice(message, type = "") {
   const box = $("#notice");
-  box.textContent = message || "";
+  clearTimeout(noticeTimer);
+  if (!message) {
+    box.hidden = true;
+    return;
+  }
+  box.textContent = message;
   box.className = `notice ${type}`;
-  box.hidden = !message;
-  if (message) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  box.title = "Click to dismiss";
+  box.hidden = false;
+  noticeTimer = setTimeout(() => {
+    box.hidden = true;
+  }, type === "error" ? 9000 : 5200);
 }
 
 async function api(path, options = {}) {
@@ -90,12 +101,41 @@ function countryName(code) {
   return COUNTRY_NAMES[code] || code || "";
 }
 
-function setStep(number) {
-  $$(".step").forEach((step) => {
-    const n = Number(step.dataset.step);
-    step.classList.toggle("active", n === number);
-    step.classList.toggle("done", n < number);
+const STEP_PANELS = { 1: "profile-panel", 2: "targets-panel", 3: "shortlist-panel", 4: "drafts-panel" };
+const STEP_HINTS = {
+  1: "Step 1 of 4 · Upload your CV, check the extracted fields, then confirm.",
+  2: "Step 2 of 4 · Choose where you want to go, then build the shortlist.",
+  3: "Step 3 of 4 · Read the evidence for a match, then write one email.",
+  4: "Step 4 of 4 · Review every flagged claim, then save a Gmail draft. It is never sent.",
+};
+
+function scrollToAnchor(node, block = "start") {
+  if (!node) return;
+  node.scrollIntoView({ behavior: "smooth", block });
+}
+
+/**
+ * Only one workflow panel is visible at a time. The step rail is the map, so a
+ * student always knows where they are and can go back without hunting.
+ */
+function setStep(number, { scroll = true, focus = false } = {}) {
+  const step = Math.min(4, Math.max(1, Number(number) || 1));
+  if (step > state.unlocked) {
+    notice("Finish the current step first.", "error");
+    return;
+  }
+  Object.entries(STEP_PANELS).forEach(([num, id]) => {
+    $(`#${id}`).hidden = Number(num) !== step;
   });
+  $$(".step").forEach((button) => {
+    const n = Number(button.dataset.step);
+    button.classList.toggle("active", n === step);
+    button.classList.toggle("done", n < step);
+  });
+  $("#step-hint").textContent = STEP_HINTS[step];
+  document.body.classList.add("app-active");
+  if (scroll) scrollToAnchor($("#workflow-anchor"));
+  if (focus) $("#workflow-anchor").focus({ preventScroll: true });
 }
 
 function setTab(name) {
@@ -105,7 +145,7 @@ function setTab(name) {
   });
   if (name === "evaluation") loadEvaluation();
   if (name === "outreach") loadOutreach();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  scrollToAnchor($("#tabs"));
 }
 
 /* ------------------------------------------------------------------ health */
@@ -152,10 +192,9 @@ function fillProfile(row) {
   $("#p-skills").value = (profile.skills || []).join(", ");
   $("#p-summary").value = profile.summary || "";
   $("#profile-editor").hidden = false;
-  $("#targets-panel").hidden = true;
-  $("#shortlist-panel").hidden = true;
-  $("#drafts-panel").hidden = true;
-  setStep(1);
+  state.unlocked = Math.max(state.unlocked, 1);
+  setStep(1, { scroll: false });
+  scrollToAnchor($("#profile-editor"));
 }
 
 function renderTargets() {
@@ -262,17 +301,22 @@ function renderShortlist(rows) {
     const explanation = el("div", "explanation-box");
     explanation.hidden = true;
     actions.append(
-      actionButton("Show evidence", async (event) => {
+      actionButton("Why this match?", async (event) => {
         const button = event.currentTarget;
         if (!explanation.hidden) {
           explanation.hidden = true;
-          button.textContent = "Show evidence";
+          button.textContent = "Why this match?";
           return;
         }
-        busy(button, true, "Checking papers…");
+        busy(button, true, "Reading papers…");
+        clear(explanation);
+        explanation.append(el("div", "empty-state small", "Reading the professor’s recent papers…"));
+        explanation.hidden = false;
+        scrollToAnchor(explanation, "nearest");
         try {
           const exp = await api(`/api/shortlists/${encodeURIComponent(row.id)}/explain`, { method: "POST" });
           clear(explanation);
+          explanation.append(el("div", "evidence-title", "Evidence from recent papers"));
           explanation.append(el("p", "explanation", exp.text));
           const citations = el("div", "citation-list");
           (exp.citations || []).forEach((cite) => citations.append(citationLink(cite)));
@@ -281,25 +325,21 @@ function renderShortlist(rows) {
           if (!exp.verified) {
             explanation.append(el("div", "draft-status warn", "Some explanation sentences could not be verified against the cited abstracts."));
           }
-          explanation.hidden = false;
           button.textContent = "Hide evidence";
           notice("Evidence loaded from the professor’s recent papers.", "success");
         } catch (error) {
+          clear(explanation);
+          explanation.append(el("div", "notice error inline", `Could not load evidence: ${error.message}`));
+          button.textContent = "Try again";
           notice(error.message, "error");
         } finally {
           button.disabled = false;
+          scrollToAnchor(explanation, "nearest");
         }
       }),
       actionButton(
-        "Draft email",
+        "Write email",
         async (event) => {
-          state.currentShortlistId = row.id;
-          state.currentProfessor = professor;
-          setStep(4);
-          $("#drafts-panel").hidden = false;
-          $("#draft-placeholder").hidden = true;
-          $("#draft-editor").hidden = false;
-          $("#draft-editor").scrollIntoView({ behavior: "smooth", block: "start" });
           const button = event.currentTarget;
           busy(button, true, "Writing and checking…");
           try {
@@ -309,13 +349,19 @@ function renderShortlist(rows) {
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ mode }),
             });
+            state.currentShortlistId = row.id;
+            state.currentProfessor = professor;
+            $("#draft-placeholder").hidden = true;
+            $("#draft-editor").hidden = false;
             setDraft(draft);
+            state.unlocked = Math.max(state.unlocked, 4);
+            setStep(4);
             notice("Draft is ready for your review.", "success");
           } catch (error) {
             notice(error.message, "error");
           } finally {
             button.disabled = false;
-            button.textContent = "Draft email";
+            button.textContent = "Write email";
           }
         },
         false
@@ -324,7 +370,7 @@ function renderShortlist(rows) {
     card.append(actions, explanation);
     root.append(card);
   });
-  $("#shortlist-panel").hidden = false;
+  state.unlocked = Math.max(state.unlocked, 3);
   setStep(3);
 }
 
@@ -792,8 +838,8 @@ function actionButton(label, action, secondary = true) {
 
 function bind() {
   $$(".tab").forEach((tab) => tab.addEventListener("click", () => setTab(tab.dataset.tab)));
-  $("#jump-eval").addEventListener("click", () => setTab("evaluation"));
-  $("#start-button").addEventListener("click", () => $("#choose-cv").click());
+  $$(".step").forEach((button) => button.addEventListener("click", () => setStep(button.dataset.step)));
+  $("#notice").addEventListener("click", () => { $("#notice").hidden = true; });
   $("#choose-cv").addEventListener("click", () => $("#cv-file").click());
   $("#cv-file").addEventListener("change", () => {
     const file = $("#cv-file").files[0];
@@ -841,11 +887,11 @@ function bind() {
       state.profile = row.data;
       if (!state.institutions.length) state.institutions = await api("/api/institutions");
       renderTargets();
-      $("#targets-panel").hidden = false;
       $("#target-degree").value = profile.degree_goal || "MS";
       $("#target-topics").value = (profile.research_interests || []).join(", ");
+      state.unlocked = Math.max(state.unlocked, 2);
       setStep(2);
-      notice("Profile confirmed. Set your target countries and institutions.", "success");
+      notice("Profile confirmed. Now choose where you want to go.", "success");
     } catch (error) {
       notice(error.message, "error");
     } finally {
@@ -875,11 +921,10 @@ function bind() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ method: "hybrid_rerank", top: 10 }),
       });
-      renderShortlist(rows);
-      $("#drafts-panel").hidden = false;
       $("#draft-editor").hidden = true;
       $("#draft-placeholder").hidden = false;
-      notice(`Found ${rows.length} potential supervisor match(es).`, "success");
+      renderShortlist(rows);
+      notice(`Found ${rows.length} potential supervisor match(es). Choose one to email.`, "success");
     } catch (error) {
       notice(error.message, "error");
     } finally {
@@ -969,10 +1014,10 @@ function bind() {
       state.profile = null;
       state.currentDraft = null;
       state.currentShortlistId = null;
+      state.unlocked = 1;
       $("#profile-editor").hidden = true;
-      $("#targets-panel").hidden = true;
-      $("#shortlist-panel").hidden = true;
-      $("#drafts-panel").hidden = true;
+      $("#draft-editor").hidden = true;
+      $("#draft-placeholder").hidden = false;
       setStep(1);
       loadOutreach();
       notice("Your profile and related data were deleted.", "success");
