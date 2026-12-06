@@ -134,6 +134,7 @@ API on port 8000, web app on port 3000. See
 - [docs/privacy.md](docs/privacy.md) — data handling, OAuth scopes, deletion
 - [docs/deployment.md](docs/deployment.md) — local, Docker, Vercel, Google Cloud
 - [docs/demo-paper.md](docs/demo-paper.md) — system demonstration paper
+- [docs/PROSPECT-System-Demonstration-Paper.pdf](docs/PROSPECT-System-Demonstration-Paper.pdf) — IEEE-style 4-page system demonstration paper
 - [docs/pitch.md](docs/pitch.md) — investor pitch outline
 - [docs/usability-study.md](docs/usability-study.md) — SUS protocol (8 participants pending)
 - [docs/rating-protocol.md](docs/rating-protocol.md) — two-rater protocol

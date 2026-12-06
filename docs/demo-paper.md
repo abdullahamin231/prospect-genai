@@ -145,6 +145,47 @@ hosted model, an empty or malformed retrieval result, and an ambiguous reply.
 All should produce visible fallback or human-review behavior rather than an
 automatic send.
 
+## 4.3 Implementation and data model
+
+The implementation uses a Next.js frontend, a FastAPI service, and SQLite.
+The web application provides profile editing, target selection, shortlist
+cards, evidence views, claim-highlighted drafts, reply confirmation and
+export/delete controls. The API owns deterministic parsing, ranking,
+verification, database operations and external integrations.
+
+SQLite stores users, CV-derived profiles, targets, shortlist snapshots,
+explanations, drafts, outreach status, events and follow-up dates. The
+scholarly corpus is stored as reproducible JSONL files containing professor,
+paper and seed metadata. A zero-build static interface is also served by
+FastAPI for offline demonstrations and environments without Node.js.
+
+## 4.4 Engineering and observability
+
+The repository includes Dockerfiles for both services and a Docker Compose
+configuration that starts the complete product. GitHub Actions runs Python
+tests, the no-send guard, Next.js typechecking and building, and Docker builds.
+Environment variables configure model providers, OAuth credentials, database
+locations and allowed browser origins.
+
+Every provider call passes through a common abstraction that records the
+provider, model, token counts, latency, cost, success state and error text.
+The system appends traces to JSONL locally and can export events to Langfuse.
+Prompt and completion content is disabled by default to protect student data.
+
+## 4.5 Safety and fallback behavior
+
+Prompt-injection text embedded in a CV is removed before the text reaches a
+hosted parser. Invalid PDF types and uploads above 12 MB are rejected by the
+API. Provider exceptions and empty completions return deterministic fallbacks
+instead of failing the workflow. The claim verifier checks citations against
+retrieved paper IDs and blocks unsupported professor-work sentences.
+
+Gmail integration requests compose and tracked-read scopes, not a send scope.
+The product creates drafts and student actions remain approval-gated.
+Calendar integration creates only a follow-up event after the student records
+that outreach was sent. The CI no-send guard scans product code for send
+endpoints and send scopes.
+
 ## 4.2 Safety evaluation
 
 The repository includes a focused adversarial safety dataset for prompt
