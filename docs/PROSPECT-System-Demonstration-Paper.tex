@@ -17,7 +17,7 @@ FAST-NUCES\\
 FAST-NUCES\\
 23i-0691}
 \and
-\IEEEauthorblockN{Shaiq e Mustafa}
+\IEEEauthorblockN{Dr. Akhtar Jamil}
 \IEEEauthorblockA{Supervisor\\
 AI-4009 Generative AI}
 }
@@ -87,6 +87,14 @@ outbox payload. F7 reads only tracked threads, classifies reply intent, and
 creates a 10-day follow-up when the student marks outreach sent. F8 provides
 status, dates, export, and deletion.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/workflow.pdf}
+\caption{PROSPECT end-to-end user workflow. Human review gates the creation
+of external drafts and confirmation of reply status.}
+\label{fig:workflow}
+\end{figure*}
+
 \subsection{Architecture}
 The browser-facing Next.js application calls a FastAPI service through an API
 proxy. FastAPI owns profile, shortlist, explanation, draft, outreach, and
@@ -94,6 +102,15 @@ evaluation routes. SQLite stores profiles and workflow state. Public scholarly
 metadata is frozen as JSONL corpus files for offline and reproducible ranking.
 A static interface is available from FastAPI as an alternative demonstration
 surface.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/architecture.pdf}
+\caption{System architecture. The FastAPI service connects the web interface
+to deterministic and generative AI components, local stores, and limited
+Google integrations.}
+\label{fig:architecture}
+\end{figure*}
 
 \begin{table}[t]
 \caption{Responsibilities of the Main Components}
@@ -136,27 +153,15 @@ to a language model \cite{b1}. Reciprocal-rank fusion combines rankings from
 different retrieval systems and remains a strong baseline for heterogeneous
 search tasks \cite{b2}. Sentence-BERT embeddings provide semantic similarity
 beyond lexical matching \cite{b3}, but RAG systems may still generate statements
-that are unsupported even when their context is relevant.
+that are unsupported even when their context is relevant. Relevance is not
+entailment: a paper may match an applicant's topic without supporting a
+specific finding. PROSPECT therefore verifies generated claims against cited
+abstracts.
 
-Claim verification is therefore distinct from relevance ranking. A retrieved
-paper can be relevant to an applicant's topic without supporting a particular
-finding or year. PROSPECT verifies a generated sentence only against cited,
-retrieved abstracts and marks unsupported text instead of silently rewriting
-or sending it.
-
-PROSPECT differs from a general-purpose RAG chatbot because it is a constrained
-multi-step agent. The system resolves targets, retrieves candidates and papers,
-produces evidence-linked explanations, drafts a message, requests approval,
-and tracks the resulting workflow. One provider abstraction supports hosted
-and local models, while deterministic code owns scoring, citation checks,
-length constraints, scheduling, and mailbox operations.
-
-Academic supervisor-finding tools commonly separate search from outreach.
-Search engines retrieve documents rather than people, while generic assistants
-retrieve no professor-specific evidence and do not track replies. PROSPECT
-combines these stages while explicitly limiting model authority. A classifier
-may suggest a reply label and a model may write prose, but neither changes
-outreach status or sends mail without the student.
+Unlike a general RAG chatbot, PROSPECT connects discovery, evidence, drafting,
+approval, and reply tracking. Deterministic code owns scoring, citation checks,
+style constraints, scheduling, and mailbox actions; models cannot send mail or
+change outreach status without the student.
 
 \section{Guardrails and Responsible Use}
 The Gmail scopes are \texttt{gmail.compose} and \texttt{gmail.readonly}.
@@ -194,6 +199,15 @@ BM25-plus-dense reciprocal-rank fusion reached nDCG@10 $=0.9406$ and median
 latency of 230 ms. Adding a cross-encoder reranker reduced nDCG@10 to
 $0.9228$ and increased latency to 3.74 s. The reranker is therefore disabled
 by default.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/evaluation.pdf}
+\caption{Retrieval quality and latency comparison, and reply-classification
+metrics. Retrieval latency is logarithmic; the nDCG axis is truncated to
+show small differences.}
+\label{fig:evaluation}
+\end{figure*}
 
 \subsection{Grounded Drafting and Explanations}
 Across 60 T2 examples, no-retrieval, RAG, and RAG-plus-verifier drafts were
@@ -242,10 +256,10 @@ as malicious.
 Task & Main metric & Result \\
 \midrule
 T1 retrieval & nDCG@10 & 0.9406 hybrid \\
-T2 drafting & Unsupported claim rate & 0.0000 RAG+verifier \\
-F4 explanations & Verified/citation/grounded & 1.00 / 1.00 / 1.00 \\
-T3 7B model & Unsupported claim rate & 0.95 at 28.3 s p50 \\
-T4 reply intent & Accuracy / macro-F1 & 0.9733 / 0.9732 lexical \\
+T2 drafting & Unsupported rate & 0.0000 RAG+verifier \\
+F4 explanations & Quality metrics & 1.00 (60/60) \\
+T3 7B model & Unsupported rate & 0.95; 28.3 s p50 \\
+T4 reply intent & Accuracy / F1 & 0.9733 / 0.9732 lexical \\
 Safety dataset & Pass rate & 17/17 \\
 \bottomrule
 \end{tabular}
@@ -265,31 +279,18 @@ document, model card, privacy document, deployment runbook, product requirements
 and user guide provide operational documentation.
 
 \subsection{Deployment Modes}
-The API and web application can be started together with Docker Compose.
-SQLite and corpus data are mounted as persistent volumes. The API exposes
-health, provider, institution, profile, shortlist, evidence, draft, outreach,
-export, delete, reply, and evaluation routes. The Next.js proxy forwards the
-authenticated identity to FastAPI and keeps API credentials out of the browser.
-
-Without Google credentials, the system enters demo mode. Draft approval creates
-a JSON payload in a local outbox and clearly marks that the payload was not
-sent. With credentials, the Gmail client creates drafts only through the
-compose scope, while the read-only scope is used for tracked reply threads.
-Calendar follow-ups use a local payload in demo mode and a Google Calendar
-event in configured deployments.
+The API and web application start together with Docker Compose. SQLite and the
+corpus are mounted as persistent volumes. The Next.js proxy forwards identity
+to FastAPI. Without Google credentials, approvals create an explicit local
+outbox payload marked as not sent. Configured Gmail creates drafts only, reads
+tracked threads, and Calendar creates follow-up events.
 
 \subsection{Reproduction Commands}
-The Python environment runs the unit suite and safety suite with
-\texttt{pytest}. The evaluation harness is invoked through
-\texttt{python -m eval.run\_eval}. The no-send policy is enforced by
-\texttt{python scripts/check\_no\_send.py}. The web application is checked by
-TypeScript typechecking and a Next.js production build. Docker builds for each
-service are exercised in GitHub Actions.
-
-The corpus is committed for offline reproduction. A local run records
-deterministic values instead of guessing unavailable hosted-model metrics.
-Provider status and trace summaries clearly distinguish unavailable alternatives,
-successful calls, failed calls, latency, and cost.
+The corpus is committed for offline reproduction. Tests run with
+\texttt{pytest}; evaluation uses \texttt{python -m eval.run\_eval}, and
+\texttt{scripts/check\_no\_send.py} enforces the no-send policy. CI checks the
+web typecheck, production build, and Docker images. Unavailable hosted-model
+metrics are recorded as skipped, never estimated.
 
 \subsection{Threats to Validity}
 The retrieval labels reflect same-institution and exact-topic overlap rather

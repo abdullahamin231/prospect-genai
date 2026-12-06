@@ -2,7 +2,7 @@
 
 **System demonstration paper** · Pure Product track · AI-4009 Generative AI
 
-Mishal Fatima (23i-0776), Abdullah Amin (23i-0691) · Supervisor: Shaiq e Mustafa
+Mishal Fatima (23i-0776), Abdullah Amin (23i-0691) · Supervisor: Dr. Akhtar Jamil
 
 ---
 
@@ -144,6 +144,10 @@ The failure scenarios are: a CV containing instruction text, an unavailable
 hosted model, an empty or malformed retrieval result, and an ambiguous reply.
 All should produce visible fallback or human-review behavior rather than an
 automatic send.
+
+The corresponding workflow and system architecture figures, as well as
+retrieval and reply-classification comparison charts, are included in the IEEE
+paper and can be regenerated with `python scripts/build_paper_figures.py`.
 
 ## 4.3 Implementation and data model
 

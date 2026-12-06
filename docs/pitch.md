@@ -92,7 +92,7 @@ can run for privacy-sensitive deployments.
 ## 10. Team
 
 Mishal Fatima and Abdullah Amin, CS undergraduates at FAST-NUCES, supervised by
-Shaiq e Mustafa. We built the product, the evaluation harness and the
+Dr. Akhtar Jamil. We built the product, the evaluation harness and the
 documentation; the repository shows each component and its measured result.
 
 **Contact:** [team email] · [demo URL] · [GitHub]

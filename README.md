@@ -7,7 +7,7 @@ every claim about the professor is checked against a real publication. The
 student approves every Gmail draft; the product has no send capability.
 
 Built for AI-4009 Generative AI (FAST-NUCES) by **Mishal Fatima (23i-0776)** and
-**Abdullah Amin (23i-0691)**, supervised by **Shaiq e Mustafa**. Pure Product
+**Abdullah Amin (23i-0691)**, supervised by **Dr. Akhtar Jamil**. Pure Product
 track.
 
 ## Features

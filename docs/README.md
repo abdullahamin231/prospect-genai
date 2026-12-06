@@ -2,8 +2,8 @@
 
 PROSPECT is an evidence-grounded supervisor discovery and outreach product for
 graduate applicants. It was built for AI-4009 Generative AI (FAST-NUCES) by
-Mishal Fatima (23i-0776) and Abdullah Amin (23i-0691), supervised by Shaiq e
-Mustafa.
+Mishal Fatima (23i-0776) and Abdullah Amin (23i-0691), supervised by Dr. Akhtar
+Jamil.
 
 This folder is the Assignment 4 documentation set:
 
@@ -17,6 +17,7 @@ This folder is the Assignment 4 documentation set:
 | [demo-paper.md](demo-paper.md) | System demonstration paper (Pure Product track) |
 | [PROSPECT-System-Demonstration-Paper.pdf](PROSPECT-System-Demonstration-Paper.pdf) | IEEE-style 4-page system demonstration paper (PDF) |
 | [PROSPECT-System-Demonstration-Paper.tex](PROSPECT-System-Demonstration-Paper.tex) | IEEEtran editable LaTeX source |
+| [figures/](figures/) | Workflow, architecture, and evaluation figures used in the paper |
 | [pitch.md](pitch.md) | Investor pitch outline |
 | [usability-study.md](usability-study.md) | SUS protocol and analysis template |
 | [rating-protocol.md](rating-protocol.md) | Two-rater protocol for T2/F4 quality ratings |
@@ -26,3 +27,6 @@ This folder is the Assignment 4 documentation set:
 | [safety-evaluation.md](safety-evaluation.md) | Prompt-injection and robustness evidence |
 
 The repository root [README.md](../README.md) is the quick-start guide.
+
+Regenerate the paper's vector figures with
+`python scripts/build_paper_figures.py` after installing the `paper` extra.

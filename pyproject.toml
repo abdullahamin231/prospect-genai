@@ -21,6 +21,7 @@ retrieval = ["sentence-transformers>=3.0"]
 gemini = ["google-genai>=1.0"]
 local-model = ["torch>=2.2", "transformers>=4.44", "accelerate>=0.34"]
 gmail = ["google-api-python-client>=2.130", "google-auth-oauthlib>=1.2"]
+paper = ["matplotlib>=3.8"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
