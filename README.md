@@ -138,6 +138,9 @@ API on port 8000, web app on port 3000. See
 - [docs/usability-study.md](docs/usability-study.md) — SUS protocol (8 participants pending)
 - [docs/rating-protocol.md](docs/rating-protocol.md) — two-rater protocol
 - [docs/ai-tool-declaration.md](docs/ai-tool-declaration.md) — AI tool declaration
+- [docs/product-requirements.md](docs/product-requirements.md) — requirements and acceptance criteria
+- [docs/user-guide.md](docs/user-guide.md) — end-user guide and runbook
+- [docs/safety-evaluation.md](docs/safety-evaluation.md) — safety and robustness suite
 
 ## API
 

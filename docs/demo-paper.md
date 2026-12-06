@@ -129,6 +129,31 @@ actions (Gmail drafts, Calendar events) and explicit human confirmation points.
 The evaluation follows the assignment's controlled-comparison requirement:
 each AI choice is compared against an alternative on a fixed dataset.
 
+## 4.1 Demonstration scenario
+
+The live demonstration should use a realistic CV and a fixed target:
+
+1. Upload a PDF CV for a student interested in privacy-preserving machine learning.
+2. Confirm the extracted profile and select Canada plus the pilot institution.
+3. Build a shortlist and open a professor with at least two recent papers.
+4. Inspect the cited fit explanation and one unsupported or malformed model output.
+5. Generate a verified draft and approve the local outbox draft.
+6. Mark the draft sent and confirm a simulated reply plus the 10-day follow-up.
+
+The failure scenarios are: a CV containing instruction text, an unavailable
+hosted model, an empty or malformed retrieval result, and an ambiguous reply.
+All should produce visible fallback or human-review behavior rather than an
+automatic send.
+
+## 4.2 Safety evaluation
+
+The repository includes a focused adversarial safety dataset for prompt
+injection, noisy text, malformed text and invalid API operations. The lexical
+CV guard removes instruction-like lines before hosted generation. API tests
+cover wrong file types, files over 12 MB, invalid draft modes and the Gmail
+offline mode. The zero-send CI check prohibits Gmail send endpoints and send
+scopes.
+
 ## 5. Limitations and lessons
 
 - **Data scale.** The pilot corpus has 21 professors and 66 papers; the label

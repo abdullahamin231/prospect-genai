@@ -96,3 +96,17 @@ Shaiq e Mustafa. We built the product, the evaluation harness and the
 documentation; the repository shows each component and its measured result.
 
 **Contact:** [team email] · [demo URL] · [GitHub]
+
+## Lean Canvas appendix
+
+| Lean Canvas field | PROSPECT |
+| --- | --- |
+| Problem | Supervisor search is slow, fragmented and prone to unsupported claims |
+| Customer segments | MS/PhD applicants, university career offices, international applicants |
+| Unique value proposition | Evidence-grounded supervisor discovery with no automatic sending |
+| Solution | CV profiling, hybrid retrieval, cited explanations, verified drafts, reply tracking |
+| Channels | University career offices, student communities, scholarship programs |
+| Revenue streams | Seasonal subscriptions, university licences, partner API usage |
+| Cost structure | Engineering, model usage, hosting, evaluation, support |
+| Key metrics | Shortlist completion, verified claim rate, draft approval, SUS, conversion |
+| Unfair advantage | Verification contract, privacy controls and measured baselines |

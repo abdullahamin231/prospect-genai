@@ -808,6 +808,7 @@ def run_dashboard(out_dir: Path) -> dict:
         "f4": _load(out_dir / "f4_summary.json"),
         "t3": _load(out_dir / "t3_summary.json"),
         "t4": _load(out_dir / "t4_summary.json"),
+        "safety": _load(out_dir / "safety_summary.json"),
         "errors": _load(out_dir / "error_analysis_summary.json"),
         "traces": trace_summary(),
         "datasets": {
@@ -837,7 +838,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--task",
-        choices=("t1", "t2", "f4", "t3", "t4", "error", "dashboard", "all"),
+        choices=("t1", "t2", "f4", "t3", "t4", "safety", "error", "dashboard", "all"),
         default="all",
     )
     parser.add_argument("--limit", type=int, default=60)
@@ -862,6 +863,12 @@ def main() -> None:
         print(json.dumps(run_t3(corpus, seeds, min(args.limit, 20), out_dir), indent=2))
     if args.task in ("t4", "all"):
         print(json.dumps(run_t4(out_dir), indent=2))
+    if args.task in ("safety", "all"):
+        from .safety import run_safety
+
+        summary = run_safety(config.ROOT / "eval_sets" / "adversarial_safety.jsonl")
+        write_json(out_dir / "safety_summary.json", summary)
+        print(json.dumps(summary, indent=2))
     if args.task in ("error", "all"):
         print(json.dumps(run_error_analysis(out_dir), indent=2))
     if args.task in ("dashboard", "all"):

@@ -19,5 +19,8 @@ This folder is the Assignment 4 documentation set:
 | [usability-study.md](usability-study.md) | SUS protocol and analysis template |
 | [rating-protocol.md](rating-protocol.md) | Two-rater protocol for T2/F4 quality ratings |
 | [ai-tool-declaration.md](ai-tool-declaration.md) | AI tool use declaration |
+| [product-requirements.md](product-requirements.md) | Pure Product requirements and acceptance criteria |
+| [user-guide.md](user-guide.md) | End-user workflow and deployment runbook |
+| [safety-evaluation.md](safety-evaluation.md) | Prompt-injection and robustness evidence |
 
 The repository root [README.md](../README.md) is the quick-start guide.

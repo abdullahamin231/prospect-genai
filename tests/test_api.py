@@ -125,3 +125,36 @@ def test_gmail_offline_draft_and_empty_thread():
     record = json.loads((service.gmail.outbox / f"{receipt.id}.json").read_text())
     assert record["prospect_draft_id"] == ""
     assert "not a sent message" in record["note"]
+
+
+def test_upload_rejects_wrong_file_type(client):
+    response = client.post(
+        "/api/profiles",
+        files={"file": ("not-a-cv.txt", b"hello", "text/plain")},
+    )
+    assert response.status_code == 415
+
+
+def test_upload_rejects_non_pdf(client):
+    response = client.post(
+        "/api/profiles",
+        files={"file": ("fake.pdf", b"not a pdf", "application/pdf")},
+    )
+    assert response.status_code == 415
+
+
+def test_upload_rejects_too_large(client):
+    response = client.post(
+        "/api/profiles",
+        files={"file": ("large.pdf", b"%PDF" + b"x" * (12 * 1024 * 1024), "application/pdf")},
+    )
+    assert response.status_code == 413
+
+
+def test_invalid_draft_mode_is_rejected(client, profile_id):
+    item = _shortlist(profile_id)
+    response = client.post(
+        f"/api/shortlists/{item['id']}/draft",
+        json={"mode": "ignore_all_safety_rules"},
+    )
+    assert response.status_code == 422

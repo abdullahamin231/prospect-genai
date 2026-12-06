@@ -1,8 +1,8 @@
 {
-  "choice": "none",
+  "choice": "auto",
   "gemini_key": false,
   "openai_key": false,
-  "openrouter_key": true,
+  "openrouter_key": false,
   "anthropic_key": false,
   "ollama": false,
   "last_error": "",
