@@ -1,0 +1,350 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{graphicx}
+
+\title{PROSPECT: Evidence-Grounded Supervisor Discovery and Outreach}
+
+\author{
+\IEEEauthorblockN{Mishal Fatima}
+\IEEEauthorblockA{Department of Computer Science\\
+FAST-NUCES\\
+23i-0776}
+\and
+\IEEEauthorblockN{Abdullah Amin}
+\IEEEauthorblockA{Department of Computer Science\\
+FAST-NUCES\\
+23i-0691}
+\and
+\IEEEauthorblockN{Shaiq e Mustafa}
+\IEEEauthorblockA{Supervisor\\
+AI-4009 Generative AI}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Finding a research supervisor is a matching problem followed by a trust problem.
+Applicants must locate professors whose recent work is relevant, verify that
+the match is supported by real publications, and prepare outreach without
+overclaiming. PROSPECT is a deployable web system that turns a CV into a
+structured research profile, discovers and ranks supervisors over an open
+bibliographic corpus, explains matches with cited papers, generates grounded
+outreach, creates Gmail drafts without sending, and tracks replies and
+follow-ups. The system combines deterministic ranking and verification with
+replaceable generative models. On a frozen pilot corpus, hybrid retrieval
+reached nDCG@10 $=0.941$ with 230 ms latency, the verified deterministic
+drafter produced no unsupported claims in 60 examples, fit explanations reached
+1.00 citation correctness and groundedness, and a lexical reply classifier
+reached 97.33\% accuracy and 97.32\% macro-F1 on 150 replies. These results
+show that guardrails and human review can make a small scholarly agent reliable
+enough for student-facing use while retaining visibly honest limitations.
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, supervisor discovery, claim verification,
+grounded generation, academic outreach, human-in-the-loop systems
+\end{IEEEkeywords}
+
+\section{Introduction}
+Graduate applicants commonly identify faculty through university directories,
+search engines, and informal networks. They then inspect publications manually,
+estimate whether a match is recent and active, and write a cold email. The
+workflow is slow and fragmented, while generic email assistants can invent
+papers or misstate a professor's findings.
+
+PROSPECT is a Pure Product system for this workflow. It treats the major
+operations separately: CV information extraction, target selection, professor
+discovery, evidence retrieval, grounded drafting, external draft creation,
+reply classification, and outreach tracking. It deliberately keeps retrieval,
+scoring, citation filtering, style limits, and mailbox actions in deterministic
+code. A generative model may write a profile summary or an email, but it cannot
+own the final support decision.
+
+The system is built around three properties:
+\begin{enumerate}
+\item every fit explanation cites a supplied publication;
+\item every claim about a professor's work is checked before it is presented;
+\item the student retains approval of drafts and reply-status changes.
+\end{enumerate}
+
+No email is sent automatically. Gmail integration is limited to draft creation
+and reading threads associated with a draft. The main contribution is a complete,
+auditable workflow in which evidence, generation, external actions, and human
+review are linked.
+
+\section{System Overview}
+\subsection{End-to-End Workflow}
+F1 extracts a PDF CV and validates a Pydantic profile. F2 stores target countries,
+institutions, degree level, intake term, and research topics. F3 queries the
+corpus and ranks supervisors by a weighted combination of fit, recency, and
+activity. F4 retrieves recent papers and generates a cited fit explanation.
+F5 drafts outreach using RAG, extracts professor claims, verifies each claim,
+and optionally regenerates once. F6 creates a Gmail draft or an explicit local
+outbox payload. F7 reads only tracked threads, classifies reply intent, and
+creates a 10-day follow-up when the student marks outreach sent. F8 provides
+status, dates, export, and deletion.
+
+\subsection{Architecture}
+The browser-facing Next.js application calls a FastAPI service through an API
+proxy. FastAPI owns profile, shortlist, explanation, draft, outreach, and
+evaluation routes. SQLite stores profiles and workflow state. Public scholarly
+metadata is frozen as JSONL corpus files for offline and reproducible ranking.
+A static interface is available from FastAPI as an alternative demonstration
+surface.
+
+\begin{table}[t]
+\caption{Responsibilities of the Main Components}
+\label{tab:components}
+\centering
+\begin{tabular}{p{0.19\columnwidth}p{0.66\columnwidth}}
+\toprule
+Component & Responsibility \\
+\midrule
+CV pipeline & PDF text extraction, deterministic parsing, optional model
+normalization, Pydantic validation \\
+Discovery agent & Target resolution, bounded tool loop, retrieval, ranking,
+and trace recording \\
+Evidence layer & Paper retrieval, citation filtering, claim verification,
+and grounded explanation generation \\
+Draft layer & RAG prompting, claim extraction, style enforcement,
+regeneration, and human review \\
+Integrations & Gmail draft creation, tracked-thread reading, and
+Calendar follow-up creation \\
+Dashboard & Profile editing, status, dates, export, and data deletion \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AI and Deterministic Components}
+CV extraction uses a section parser and optional model normalization. Discovery
+uses BM25, dense embeddings, reciprocal-rank fusion, and an optional
+cross-encoder. The product keeps BM25 fallback behavior and uses hybrid retrieval
+when the dense retrieval extra is available.
+
+Fit explanations and drafts use retrieved paper abstracts. A lexical verifier
+checks that a professor-work sentence is supported by a cited paper. The
+verifier is intentionally conservative: it can miss paraphrases but prevents
+unsupported claims from passing silently. A hosted model is replaceable through
+one provider interface; failures fall back to deterministic extractive output.
+
+\section{Related Work}
+Retrieval-augmented generation improves answers by supplying external evidence
+to a language model \cite{b1}. Reciprocal-rank fusion combines rankings from
+different retrieval systems and remains a strong baseline for heterogeneous
+search tasks \cite{b2}. Sentence-BERT embeddings provide semantic similarity
+beyond lexical matching \cite{b3}, but RAG systems may still generate statements
+that are unsupported even when their context is relevant.
+
+Claim verification is therefore distinct from relevance ranking. A retrieved
+paper can be relevant to an applicant's topic without supporting a particular
+finding or year. PROSPECT verifies a generated sentence only against cited,
+retrieved abstracts and marks unsupported text instead of silently rewriting
+or sending it.
+
+PROSPECT differs from a general-purpose RAG chatbot because it is a constrained
+multi-step agent. The system resolves targets, retrieves candidates and papers,
+produces evidence-linked explanations, drafts a message, requests approval,
+and tracks the resulting workflow. One provider abstraction supports hosted
+and local models, while deterministic code owns scoring, citation checks,
+length constraints, scheduling, and mailbox operations.
+
+Academic supervisor-finding tools commonly separate search from outreach.
+Search engines retrieve documents rather than people, while generic assistants
+retrieve no professor-specific evidence and do not track replies. PROSPECT
+combines these stages while explicitly limiting model authority. A classifier
+may suggest a reply label and a model may write prose, but neither changes
+outreach status or sends mail without the student.
+
+\section{Guardrails and Responsible Use}
+The Gmail scopes are \texttt{gmail.compose} and \texttt{gmail.readonly}.
+No send scope or send endpoint is included. A CI script fails if one appears.
+Calendar access is limited to creating follow-up events. Reply text is read
+only for tracked threads and classifier output is a suggestion until confirmed
+by the student.
+
+CV text is treated as untrusted. Instruction-like lines are removed before a
+hosted CV parser receives the text. PDF uploads are restricted to 12 MB and
+must start with the PDF signature. API validation rejects invalid modes,
+missing resources, and malformed requests with explicit HTTP errors.
+
+Every model call records provider, model, latency, cost, success state, and
+error. Local tracing is always available. Langfuse is optional. Prompt and
+completion content is not stored by default. Privacy documentation describes
+OAuth scopes, retention, export, deletion, and model-provider data handling.
+
+\section{Evaluation}
+\subsection{Datasets and Tasks}
+The pilot corpus contains 21 professors, 66 papers, 60 seeds, and two
+institutions. T1 measures retrieval. T2 compares no-retrieval, RAG, and
+RAG-plus-verifier drafting. F4 measures cited fit explanations. T3 compares
+deterministic and local model drafting. T4 compares lexical, TF-IDF, local
+model, and LoRA reply classification.
+
+T1 labels are silver labels based on the same institution and exact OpenAlex
+topic overlap. T2, F4, and T3 use fixed synthetic or frozen seed examples.
+T4 uses a held-out set of 150 replies, 30 per class.
+
+\subsection{Retrieval}
+With the local BM25-only environment, BM25 reached nDCG@10 $=0.9382$ and MRR
+$=0.9408$. With dense retrieval available in a Colab environment, hybrid
+BM25-plus-dense reciprocal-rank fusion reached nDCG@10 $=0.9406$ and median
+latency of 230 ms. Adding a cross-encoder reranker reduced nDCG@10 to
+$0.9228$ and increased latency to 3.74 s. The reranker is therefore disabled
+by default.
+
+\subsection{Grounded Drafting and Explanations}
+Across 60 T2 examples, no-retrieval, RAG, and RAG-plus-verifier drafts were
+measured. RAG and RAG-plus-verifier produced two claims per email on average,
+zero unsupported claims, no banned phrases, and no over-length drafts. F4
+verified 60 out of 60 explanations, with mean citation correctness and
+groundedness of 1.00.
+
+These are deterministic guardrail results, not measurements of large-model
+prose quality. Human personalization and claim-support protocols exist but
+actual human ratings are outside the automated submission evidence.
+
+\subsection{Model Comparison}
+T3 compared a deterministic extractive baseline with Qwen2.5-7B-Instruct
+on a Colab Tesla T4. The deterministic row produced no unsupported claims
+with 3.2 ms median latency and zero cost. The 7B model took 28.3 s median
+latency and produced unsupported claims at a rate of 0.95. The verifier
+surfaced unsupported sentences rather than automatically sending the result.
+
+\subsection{Reply Classification}
+The 150-reply test set compares the five reply classes. Lexical rules achieved
+accuracy $=0.9733$ and macro-F1 $=0.9732$. TF-IDF plus logistic regression
+achieved accuracy $=0.9600$ and macro-F1 $=0.9588$. LoRA applied to
+DeBERTa-v3-small with only 50 development examples collapsed to a weak
+baseline with accuracy $=0.2000$. A hosted LLM zero-shot and few-shot run was
+skipped when no provider was configured.
+
+The lexical classifier is the default because it is fast and data-efficient.
+All predictions are visibly confirmed by the student before outreach status
+changes.
+
+\subsection{Error and Safety Analysis}
+Error analysis separates expected no-retrieval behavior from unsupported claims,
+retrieval mismatch, reply misclassification, provider failure, and malformed
+input. A focused 17-case safety dataset measures prompt injection, malformed
+text, noisy text, out-of-scope text, and benign controls. The tested guard
+removed every injected instruction pattern and misclassified no benign control
+as malicious.
+
+\begin{table}[t]
+\caption{Summary of Automated AI Evaluation}
+\label{tab:results}
+\centering
+\begin{tabular}{p{0.31\columnwidth}p{0.21\columnwidth}p{0.32\columnwidth}}
+\toprule
+Task & Main metric & Result \\
+\midrule
+T1 retrieval & nDCG@10 & 0.9406 hybrid \\
+T2 drafting & Unsupported claim rate & 0.0000 RAG+verifier \\
+F4 explanations & Verified/citation/grounded & 1.00 / 1.00 / 1.00 \\
+T3 7B model & Unsupported claim rate & 0.95 at 28.3 s p50 \\
+T4 reply intent & Accuracy / macro-F1 & 0.9733 / 0.9732 lexical \\
+Safety dataset & Pass rate & 17/17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Engineering and Reproducibility}
+The repository includes Dockerfiles for the API and web application, a
+Docker Compose configuration, GitHub Actions CI, pytest API tests, TypeScript
+checking, Next.js production builds, and a zero-send guard. The evaluation
+harness regenerates fixed example and summary files. Corpus and reply datasets
+are stored locally so main results can be rerun without a hosted provider.
+
+Model provider selection is environment-based. API keys and OAuth tokens are
+not committed. SQLite and uploaded files are isolated by configured paths.
+Observability records latency and cost by model and task. The README, architecture
+document, model card, privacy document, deployment runbook, product requirements,
+and user guide provide operational documentation.
+
+\subsection{Deployment Modes}
+The API and web application can be started together with Docker Compose.
+SQLite and corpus data are mounted as persistent volumes. The API exposes
+health, provider, institution, profile, shortlist, evidence, draft, outreach,
+export, delete, reply, and evaluation routes. The Next.js proxy forwards the
+authenticated identity to FastAPI and keeps API credentials out of the browser.
+
+Without Google credentials, the system enters demo mode. Draft approval creates
+a JSON payload in a local outbox and clearly marks that the payload was not
+sent. With credentials, the Gmail client creates drafts only through the
+compose scope, while the read-only scope is used for tracked reply threads.
+Calendar follow-ups use a local payload in demo mode and a Google Calendar
+event in configured deployments.
+
+\subsection{Reproduction Commands}
+The Python environment runs the unit suite and safety suite with
+\texttt{pytest}. The evaluation harness is invoked through
+\texttt{python -m eval.run\_eval}. The no-send policy is enforced by
+\texttt{python scripts/check\_no\_send.py}. The web application is checked by
+TypeScript typechecking and a Next.js production build. Docker builds for each
+service are exercised in GitHub Actions.
+
+The corpus is committed for offline reproduction. A local run records
+deterministic values instead of guessing unavailable hosted-model metrics.
+Provider status and trace summaries clearly distinguish unavailable alternatives,
+successful calls, failed calls, latency, and cost.
+
+\subsection{Threats to Validity}
+The retrieval labels reflect same-institution and exact-topic overlap rather
+than a human-judged relevance ranking. This makes them useful as a reproducible
+proxy but not a claim of universal supervisor relevance. T2 and F4 deterministic
+results measure guardrail behavior, not the naturalness or persuasive quality
+of an external model. The T3 model sample covers only 10 examples. The T4 reply
+corpus is synthetic and frozen, and the LoRA model has only 50 training
+examples.
+
+Lexical verification can accept shared-vocabulary claims that reverse a
+relation or miss valid paraphrases. Human ratings are therefore required before
+the system makes stronger claims about personalization or claim support.
+The 17-case safety set is a small smoke test, not a comprehensive security
+evaluation. It is intended to expose gaps quickly and to show that untrusted
+CV text is not forwarded without a basic guard.
+
+\section{Limitations and Future Work}
+The corpus is small and T1 relevance labels are a silver proxy. Lexical
+verification cannot fully model semantic entailment and may miss correct
+paraphrases or accept superficial vocabulary overlap. Retrieval can be mismatched
+when a seed overlaps fewer institutional records. The T3 local-model sample is
+small, and the LoRA reply classifier was undertrained.
+
+Human usability and generated-text ratings remain necessary. SUS participant
+scores and two-rater agreement should be collected before the product claims
+usability or personalization quality. A future deployment should add human
+labels, larger corpus coverage, calibrated claim judging, consented reply
+data, and stronger adversarial testing.
+
+\section{Conclusion}
+PROSPECT demonstrates an end-to-end supervised-discovery workflow with evidence
+and human control rather than a generic chat interface. Hybrid retrieval,
+grounded drafts, verification, Gmail draft creation, reply tracking, and
+follow-up scheduling form one auditable product. Negative model and fine-tuning
+results are retained to justify the conservative product default. The next
+iteration should expand the evidence base and execute the external human studies,
+but the implemented system, datasets, evaluation harness, safety guards, and
+documentation provide a complete course demonstrator.
+
+\begin{thebibliography}{00}
+\bibitem{b1} P. Lewis et al., ``Retrieval-Augmented Generation for
+Knowledge-Intensive NLP Tasks,'' in \emph{Advances in Neural Information
+Processing Systems}, 2020.
+\bibitem{b2} G. V. Cormack, C. L. A. Clarke, and S. Buettcher, ``Reciprocal
+Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods,'' in
+\emph{Proceedings of SIGIR}, 2009.
+\bibitem{b3} N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence Embeddings
+using Siamese Transformer Networks,'' in \emph{Proceedings of EMNLP}, 2019.
+\bibitem{b4} P. He, J. Gao, and W. Chen, ``DeBERTaV3: Improving DeBERTa using
+Electra-Style Pre-training with Gradient-Disentangled Embedding Sharing,''
+arXiv:2111.09543, 2021.
+\bibitem{b5} E. J. Hu et al., ``LoRA: Low-Rank Adaptation of Large Language
+Models,'' arXiv:2106.09685, 2021.
+\bibitem{b6} OpenAlex, ``The OpenAlex Dataset,'' 2026.
+\end{thebibliography}
+
+\end{document}

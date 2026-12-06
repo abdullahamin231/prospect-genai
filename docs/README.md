@@ -16,6 +16,7 @@ This folder is the Assignment 4 documentation set:
 | [deployment.md](deployment.md) | Local, Docker, Vercel and Google Cloud setup |
 | [demo-paper.md](demo-paper.md) | System demonstration paper (Pure Product track) |
 | [PROSPECT-System-Demonstration-Paper.pdf](PROSPECT-System-Demonstration-Paper.pdf) | IEEE-style 4-page system demonstration paper (PDF) |
+| [PROSPECT-System-Demonstration-Paper.tex](PROSPECT-System-Demonstration-Paper.tex) | IEEEtran editable LaTeX source |
 | [pitch.md](pitch.md) | Investor pitch outline |
 | [usability-study.md](usability-study.md) | SUS protocol and analysis template |
 | [rating-protocol.md](rating-protocol.md) | Two-rater protocol for T2/F4 quality ratings |
