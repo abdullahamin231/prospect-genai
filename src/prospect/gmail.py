@@ -25,9 +25,15 @@ class DraftReceipt:
     id: str
     mode: str
     created_at: str
+    thread_id: str = ""
 
     def to_dict(self) -> dict:
-        return {"id": self.id, "mode": self.mode, "created_at": self.created_at}
+        return {
+            "id": self.id,
+            "mode": self.mode,
+            "created_at": self.created_at,
+            "thread_id": self.thread_id,
+        }
 
 
 class GmailClient:
@@ -58,40 +64,138 @@ class GmailClient:
             )
         return build("gmail", "v1", credentials=creds, cache_discovery=False)
 
-    def create_draft(self, subject: str, body: str, to: str = "") -> DraftReceipt:
+    def create_draft(
+        self,
+        subject: str,
+        body: str,
+        to: str = "",
+        thread_id: str = "",
+        draft_id: str = "",
+    ) -> DraftReceipt:
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if self.service is not None:
             msg = EmailMessage()
-            msg["To"] = to
+            if to:
+                msg["To"] = to
             msg["Subject"] = subject
             msg.set_content(body)
             raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
+            message: dict = {"raw": raw}
+            if thread_id:
+                message["threadId"] = thread_id
             created = (
                 self.service.users()
                 .drafts()
-                .create(userId="me", body={"message": {"raw": raw}})
+                .create(userId="me", body={"message": message})
                 .execute()
             )
-            return DraftReceipt(id=created["id"], mode="gmail", created_at=now)
+            return DraftReceipt(
+                id=created["id"],
+                mode="gmail",
+                created_at=now,
+                thread_id=(created.get("message") or {}).get("threadId", thread_id),
+            )
 
-        draft_id = f"local-{uuid.uuid4().hex[:12]}"
+        local_id = f"local-{uuid.uuid4().hex[:12]}"
         record = {
-            "id": draft_id,
+            "id": local_id,
             "mode": "local_outbox",
             "to": to,
             "subject": subject,
             "body": body,
             "created_at": now,
+            "thread_id": thread_id,
+            "prospect_draft_id": draft_id,
             "note": "Demo mode: no Google credentials. This is a Gmail draft payload, not a sent message.",
         }
-        (self.outbox / f"{draft_id}.json").write_text(json.dumps(record, indent=2))
-        return DraftReceipt(id=draft_id, mode="local_outbox", created_at=now)
+        (self.outbox / f"{local_id}.json").write_text(json.dumps(record, indent=2))
+        return DraftReceipt(id=local_id, mode="local_outbox", created_at=now, thread_id=thread_id)
 
     def list_drafts(self) -> list[dict]:
+        if self.service is not None:
+            response = (
+                self.service.users()
+                .drafts()
+                .list(userId="me", maxResults=50)
+                .execute()
+            )
+            return response.get("drafts", [])
         out = []
         for path in sorted(self.outbox.glob("local-*.json")):
             out.append(json.loads(path.read_text()))
         return out
+
+    # ------------------------------------------------------------- read threads
+    def get_thread(self, thread_id: str) -> dict:
+        """Read one tracked thread, including every message body."""
+        if self.service is None:
+            return {
+                "id": thread_id,
+                "mode": "local_outbox",
+                "messages": [],
+                "note": "No Gmail credentials; connect Google OAuth to read replies.",
+            }
+        thread = (
+            self.service.users()
+            .threads()
+            .get(userId="me", id=thread_id, format="full")
+            .execute()
+        )
+        messages = []
+        for message in thread.get("messages", []):
+            messages.append(self._parse_message(message))
+        return {"id": thread_id, "mode": "gmail", "messages": messages}
+
+    def list_messages(self, query: str, max_results: int = 20) -> list[dict]:
+        if self.service is None:
+            return []
+        response = (
+            self.service.users()
+            .messages()
+            .list(userId="me", q=query, maxResults=max_results)
+            .execute()
+        )
+        out = []
+        for item in response.get("messages", []):
+            message = (
+                self.service.users()
+                .messages()
+                .get(userId="me", id=item["id"], format="full")
+                .execute()
+            )
+            out.append(self._parse_message(message))
+        return out
+
+    @staticmethod
+    def _parse_message(message: dict) -> dict:
+        headers = {
+            h.get("name", "").lower(): h.get("value", "")
+            for h in (message.get("payload") or {}).get("headers", [])
+        }
+        return {
+            "id": message.get("id"),
+            "thread_id": message.get("threadId"),
+            "label_ids": message.get("labelIds", []),
+            "from": headers.get("from", ""),
+            "to": headers.get("to", ""),
+            "subject": headers.get("subject", ""),
+            "date": headers.get("date", ""),
+            "snippet": message.get("snippet", ""),
+            "body": GmailClient._body_text(message.get("payload") or {}),
+        }
+
+    @staticmethod
+    def _body_text(payload: dict) -> str:
+        data = (payload.get("body") or {}).get("data")
+        if data:
+            try:
+                return base64.urlsafe_b64decode(data.encode()).decode("utf-8", "replace")
+            except Exception:  # noqa: BLE001
+                return ""
+        parts = []
+        for part in payload.get("parts", []) or []:
+            parts.append(GmailClient._body_text(part))
+        return "\n".join(p for p in parts if p).strip()
 
     @property
     def mode(self) -> str:

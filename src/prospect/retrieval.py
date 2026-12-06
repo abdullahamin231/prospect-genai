@@ -12,7 +12,7 @@ import numpy as np
 from . import config
 from .corpus import Corpus, Paper
 from .embed import Embedder
-from .rerank import Reranker
+from .rerank import Reranker, rerank_available
 from .text import BM25, tokenize
 
 
@@ -25,6 +25,16 @@ def _minmax(scores: list[float]) -> list[float]:
     return [(s - lo) / (hi - lo) for s in scores]
 
 
+def dense_available() -> bool:
+    """True when Sentence Transformers is installed; false triggers BM25 fallback."""
+    try:
+        import sentence_transformers  # noqa: F401
+
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
 class ProfessorIndex:
     """Rank professors for a student profile under one of four configurations."""
 
@@ -35,6 +45,10 @@ class ProfessorIndex:
         self._bm25 = BM25(self.docs, config.BM25_K1, config.BM25_B)
         self._emb: np.ndarray | None = None
         self.timings: dict[str, float] = {}
+        self.dense = dense_available()
+        self.fallback_note = (
+            "" if self.dense else "sentence-transformers not installed; using BM25"
+        )
 
     @property
     def embeddings(self) -> np.ndarray:
@@ -50,8 +64,19 @@ class ProfessorIndex:
         return order, scores
 
     def _dense_ranking(self, query: str) -> tuple[list[int], list[float]]:
-        q = Embedder.get().encode([query])[0]
-        scores = (self.embeddings @ q).tolist()
+        if not self.dense:
+            return self._bm25_ranking(query)
+        try:
+            q = Embedder.get().encode([query])[0]
+            scores = (self.embeddings @ q).tolist()
+        except Exception as exc:  # noqa: BLE001
+            # A missing package is caught at construction; this also covers a
+            # failed model download or an out-of-memory GPU. Ranking must still work.
+            self.dense = False
+            self.fallback_note = (
+                f"dense retrieval unavailable ({type(exc).__name__}); using BM25"
+            )
+            return self._bm25_ranking(query)
         order = list(np.argsort(-np.asarray(scores)))
         return order, scores
 
@@ -85,16 +110,29 @@ class ProfessorIndex:
             if method == "hybrid":
                 ranked = [(self.ids[i], fused[i]) for i in order[:k]]
             elif method == "hybrid_rerank":
-                pool = order[: config.RERANK_TOP]
-                rr = Reranker.get().score(query, [self.docs[i] for i in pool])
-                rr_order = [pool[j] for j in np.argsort(-np.asarray(rr))]
-                # The reranker only scores its candidate pool; preserve the
-                # fused-ranking tail when the requested k extends beyond it.
-                tail = [i for i in order if i not in set(pool)]
-                ranked = [(self.ids[i], 0.0) for i in rr_order] + [
-                    (self.ids[i], -1.0) for i in tail
-                ]
-                ranked = ranked[:k]
+                if not rerank_available():
+                    self.fallback_note = (
+                        "cross-encoder reranker unavailable; using hybrid ranking"
+                    )
+                    ranked = [(self.ids[i], fused[i]) for i in order[:k]]
+                else:
+                    try:
+                        pool = order[: config.RERANK_TOP]
+                        rr = Reranker.get().score(query, [self.docs[i] for i in pool])
+                    except Exception as exc:  # noqa: BLE001
+                        self.fallback_note = (
+                            f"reranker unavailable ({type(exc).__name__}); using hybrid ranking"
+                        )
+                        ranked = [(self.ids[i], fused[i]) for i in order[:k]]
+                    else:
+                        rr_order = [pool[j] for j in np.argsort(-np.asarray(rr))]
+                        # The reranker only scores its candidate pool; preserve the
+                        # fused-ranking tail when the requested k extends beyond it.
+                        tail = [i for i in order if i not in set(pool)]
+                        ranked = [(self.ids[i], 0.0) for i in rr_order] + [
+                            (self.ids[i], -1.0) for i in tail
+                        ]
+                        ranked = ranked[:k]
             else:
                 raise ValueError(f"unknown method {method}")
         self.timings[method] = (time.perf_counter() - t0) * 1000
@@ -110,14 +148,19 @@ def rank_papers(
     method: str = "hybrid",
     k: int = 3,
 ) -> list[tuple[Paper, float]]:
-    """Retrieve evidence papers for one professor (T2 / F4)."""
+    """Retrieve evidence papers for one professor (T2 / F4).
+
+    Dense fusion needs Sentence Transformers. When the optional retrieval extra
+    is not installed the function degrades to BM25 instead of failing, so the
+    demo and the offline evaluation always run.
+    """
     if not papers:
         return []
     docs = [f"{p.title}. {p.abstract}" for p in papers]
     bm = BM25(docs)
     b_scores = bm.scores(query)
     b_order = list(np.argsort(-np.asarray(b_scores)))
-    if method == "bm25" or len(papers) <= 2:
+    if method == "bm25" or len(papers) <= 2 or not dense_available():
         order, scores = b_order, b_scores
     else:
         emb = Embedder.get().encode(docs)

@@ -153,7 +153,7 @@ def fetch_authors(author_ids: list[str]) -> dict[str, dict]:
                     "per-page": 50,
                     "select": (
                         "id,display_name,orcid,works_count,cited_by_count,"
-                        "last_known_institutions,topics,summary_stats,homepage_url"
+                        "last_known_institutions,topics,summary_stats"
                     ),
                 },
             )
@@ -167,7 +167,7 @@ def fetch_authors(author_ids: list[str]) -> dict[str, dict]:
                 try:
                     r = get(
                         f"{BASE}/authors/{aid}",
-                        {"select": "id,display_name,orcid,works_count,cited_by_count,last_known_institutions,topics,summary_stats,homepage_url"},
+                        {"select": "id,display_name,orcid,works_count,cited_by_count,last_known_institutions,topics,summary_stats"},
                     )
                     meta[short_id(r["id"])] = r
                 except Exception as e2:

@@ -1,0 +1,205 @@
+{
+  "task": "T4 reply classification",
+  "dataset": "eval_sets/replies.jsonl",
+  "dev_examples": 50,
+  "test_examples": 150,
+  "labels": [
+    "interested",
+    "apply_formally",
+    "no_funding",
+    "decline",
+    "auto_reply"
+  ],
+  "methods": {
+    "lexical": {
+      "accuracy": 0.9733,
+      "macro_f1": 0.9732,
+      "per_class": {
+        "interested": {
+          "precision": 0.8824,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "support": 30
+        },
+        "apply_formally": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "no_funding": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "decline": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "auto_reply": {
+          "precision": 1.0,
+          "recall": 0.8667,
+          "f1": 0.9286,
+          "support": 30
+        }
+      },
+      "confusion_matrix": {
+        "interested": {
+          "interested": 30,
+          "apply_formally": 0,
+          "no_funding": 0,
+          "decline": 0,
+          "auto_reply": 0
+        },
+        "apply_formally": {
+          "interested": 0,
+          "apply_formally": 30,
+          "no_funding": 0,
+          "decline": 0,
+          "auto_reply": 0
+        },
+        "no_funding": {
+          "interested": 0,
+          "apply_formally": 0,
+          "no_funding": 30,
+          "decline": 0,
+          "auto_reply": 0
+        },
+        "decline": {
+          "interested": 0,
+          "apply_formally": 0,
+          "no_funding": 0,
+          "decline": 30,
+          "auto_reply": 0
+        },
+        "auto_reply": {
+          "interested": 4,
+          "apply_formally": 0,
+          "no_funding": 0,
+          "decline": 0,
+          "auto_reply": 26
+        }
+      },
+      "n": 150,
+      "latency": {
+        "mean_ms": 0.4,
+        "p50_ms": 0.4,
+        "p95_ms": 0.4,
+        "n": 1
+      },
+      "cost": {
+        "total_usd": 0.0
+      }
+    },
+    "tfidf_logreg": {
+      "accuracy": 0.96,
+      "macro_f1": 0.9588,
+      "per_class": {
+        "interested": {
+          "precision": 0.8824,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "support": 30
+        },
+        "apply_formally": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "no_funding": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 30
+        },
+        "decline": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.9677,
+          "support": 30
+        },
+        "auto_reply": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        }
+      },
+      "confusion_matrix": {
+        "interested": {
+          "interested": 30,
+          "apply_formally": 0,
+          "no_funding": 0,
+          "decline": 0,
+          "auto_reply": 0
+        },
+        "apply_formally": {
+          "interested": 0,
+          "apply_formally": 30,
+          "no_funding": 0,
+          "decline": 0,
+          "auto_reply": 0
+        },
+        "no_funding": {
+          "interested": 4,
+          "apply_formally": 0,
+          "no_funding": 24,
+          "decline": 2,
+          "auto_reply": 0
+        },
+        "decline": {
+          "interested": 0,
+          "apply_formally": 0,
+          "no_funding": 0,
+          "decline": 30,
+          "auto_reply": 0
+        },
+        "auto_reply": {
+          "interested": 0,
+          "apply_formally": 0,
+          "no_funding": 0,
+          "decline": 0,
+          "auto_reply": 30
+        }
+      },
+      "n": 150,
+      "latency": {
+        "mean_ms": 1068.8,
+        "p50_ms": 1068.8,
+        "p95_ms": 1068.8,
+        "n": 1
+      },
+      "cost": {
+        "total_usd": 0.0
+      },
+      "note": "trained on the 50-example development split"
+    },
+    "llm_zero_shot": {
+      "skipped": "no model provider configured"
+    },
+    "llm_few_shot": {
+      "skipped": "no model provider configured"
+    },
+    "deberta_lora": {
+      "accuracy": 0.2,
+      "macro_f1": 0.0667,
+      "n": 150,
+      "latency": {
+        "mean_ms": 2.6,
+        "p50_ms": 2.6,
+        "p95_ms": 2.6,
+        "n": 150
+      },
+      "cost": {
+        "total_usd": 0.0
+      },
+      "note": "LoRA DeBERTa-v3-small trained on 50 dev replies on a T4; underfits and collapses to one class."
+    }
+  },
+  "best_macro_f1": 0.9732,
+  "note": "The lexical baseline is strongest at this data scale. LoRA DeBERTa-v3-small was trained on the 50-example dev split and underfits (accuracy 0.20); this is reported as a negative result."
+}

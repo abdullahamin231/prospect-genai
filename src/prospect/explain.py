@@ -16,7 +16,7 @@ from .llm import get_provider
 from .retrieval import rank_papers
 from .schemas import Citation, FitExplanation, PaperOut, Profile
 from .text import sentences, strip_citations, truncate
-from .verify import Verifier
+from .verify import Verifier, is_professor_claim
 
 SYSTEM = (
     "You explain research fit to a graduate applicant. You are precise, specific and "
@@ -65,20 +65,35 @@ def _extractive(profile: Profile, professor: Professor, evidence: list[Paper]) -
         detail = truncate(first[0], 180) if first else truncate(paper.title, 140)
         out.append(f"Their paper \"{paper.title}\" ({paper.year}) reports that {detail} [{paper.id}].")
     out.append(
-        f"This connects to your interest in {interests[0]}, and the group's recent work "
-        f"at {professor.institution} covers {', '.join(professor.topic_names[:2]) or 'related topics'}."
+        f"This connects to your interest in {interests[0]}, and I would like to build on "
+        f"these directions in a group working on {', '.join(professor.topic_names[:2]) or 'related topics'}."
     )
     return " ".join(out)
 
 
 def generate_explanation(
-    profile: Profile, professor: Professor, papers: list[Paper], verifier: Verifier | None = None
+    profile: Profile,
+    professor: Professor,
+    papers: list[Paper],
+    verifier: Verifier | None = None,
+    provider=None,
+    use_model: bool = True,
 ) -> FitExplanation:
-    verifier = verifier or Verifier()
+    verifier = verifier or Verifier(provider=provider)
+    active_provider = (provider if provider is not None else get_provider()) if use_model else None
+    verifier.last_meta = {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+    }
     evidence = evidence_for(profile, papers)
     if not evidence:
-        return FitExplanation(text="No recent papers were available to ground a fit explanation.", verified=False)
-    provider = get_provider()
+        return FitExplanation(
+            text="No recent papers were available to ground a fit explanation.",
+            verified=False,
+        )
+    provider = active_provider
     text = ""
     meta = {}
     if provider is not None:
@@ -90,7 +105,7 @@ def generate_explanation(
             evidence=_evidence_block(evidence),
         )
         res = provider.generate(prompt, SYSTEM, max_tokens=320)
-        text = res.text.strip()
+        text = (res.text or "").strip()
         meta = {
             "input_tokens": res.input_tokens,
             "output_tokens": res.output_tokens,
@@ -101,14 +116,21 @@ def generate_explanation(
     cited = _citations(text)
     if not text or not cited or not set(cited).issubset(evidence_ids):
         text = _extractive(profile, professor, evidence)
+        cited = _citations(text)
 
-    # Verify each cited sentence against its source abstract.
+    # Verify each sentence that describes the professor's work. A sentence
+    # without a citation is unsupported even when the prose is otherwise true,
+    # because the product contract is "every factual claim is linked".
     by_id = {p.id: p for p in evidence}
     unsupported = []
-    all_sentences = sentences(text)
-    for s in all_sentences:
+    checked = 0
+    for s in sentences(text):
+        if not is_professor_claim(s):
+            continue
+        checked += 1
         ids = _citations(s)
         if not ids:
+            unsupported.append(s)
             continue
         ok = False
         for pid in ids:
@@ -128,11 +150,14 @@ def generate_explanation(
         for p in evidence
         if p.id in set(cited)
     ]
+    judge = verifier.last_meta
     return FitExplanation(
         text=text,
         citations=citations,
-        verified=not unsupported,
+        verified=(not unsupported and checked > 0),
         unsupported_sentences=unsupported,
+        latency_ms=round(float(meta.get("latency_ms", 0.0)) + judge.get("latency_ms", 0.0), 1),
+        cost_usd=round(float(meta.get("cost_usd", 0.0)) + judge.get("cost_usd", 0.0), 6),
     )
 
 

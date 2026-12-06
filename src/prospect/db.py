@@ -42,11 +42,20 @@ CREATE TABLE IF NOT EXISTS drafts (
   unsupported INTEGER, verified INTEGER, mode TEXT, word_count INTEGER,
   gmail_id TEXT, gmail_mode TEXT, latency_ms REAL, cost_usd REAL, created_at TEXT
 );
+CREATE TABLE IF NOT EXISTS outreach (
+  id TEXT PRIMARY KEY, profile_id TEXT, shortlist_id TEXT, draft_id TEXT,
+  professor_id TEXT, professor_name TEXT, institution TEXT, status TEXT,
+  created_at TEXT, draft_created_at TEXT, sent_at TEXT, follow_up_at TEXT,
+  reply_at TEXT, reply_label TEXT, suggested_status TEXT, suggested_reply_label TEXT,
+  next_action TEXT, gmail_thread_id TEXT, calendar_event_id TEXT, notes TEXT
+);
 CREATE TABLE IF NOT EXISTS events (
   id TEXT PRIMARY KEY, draft_id TEXT, kind TEXT, detail TEXT, created_at TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_shortlist_profile ON shortlists(profile_id);
 CREATE INDEX IF NOT EXISTS idx_draft_shortlist ON drafts(shortlist_id);
+CREATE INDEX IF NOT EXISTS idx_outreach_profile ON outreach(profile_id);
+CREATE INDEX IF NOT EXISTS idx_outreach_draft ON outreach(draft_id);
 """
 
 
@@ -67,8 +76,44 @@ class Repository:
         self.conn.row_factory = sqlite3.Row
         with self._lock:
             self.conn.executescript(SCHEMA)
+            self._ensure_columns()
             self.conn.commit()
         self.ensure_demo_user()
+
+    def _ensure_columns(self) -> None:
+        """Small additive migrations for an existing demo database."""
+        expected = {
+            "drafts": ["gmail_id", "gmail_mode", "latency_ms", "cost_usd"],
+            "outreach": [
+                "profile_id",
+                "shortlist_id",
+                "draft_id",
+                "professor_id",
+                "professor_name",
+                "institution",
+                "status",
+                "created_at",
+                "draft_created_at",
+                "sent_at",
+                "follow_up_at",
+                "reply_at",
+                "reply_label",
+                "suggested_status",
+                "suggested_reply_label",
+                "next_action",
+                "gmail_thread_id",
+                "calendar_event_id",
+                "notes",
+            ],
+        }
+        for table, columns in expected.items():
+            existing = {
+                row["name"]
+                for row in self.conn.execute(f"PRAGMA table_info({table})").fetchall()
+            }
+            for column in columns:
+                if column not in existing:
+                    self.conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT")
 
     def ensure_demo_user(self) -> str:
         row = self.conn.execute("SELECT id FROM users LIMIT 1").fetchone()
@@ -79,6 +124,19 @@ class Repository:
             self.conn.execute(
                 "INSERT INTO users (id,email,name,created_at) VALUES (?,?,?,?)",
                 (uid, "demo@prospect.local", "Demo Student", _now()),
+            )
+            self.conn.commit()
+        return uid
+
+    def get_or_create_user(self, email: str, name: str = "") -> str:
+        row = self.conn.execute("SELECT id FROM users WHERE email=?", (email,)).fetchone()
+        if row:
+            return row["id"]
+        uid = _id("us")
+        with self._lock:
+            self.conn.execute(
+                "INSERT INTO users (id,email,name,created_at) VALUES (?,?,?,?)",
+                (uid, email, name or email.split("@")[0], _now()),
             )
             self.conn.commit()
         return uid
@@ -261,6 +319,176 @@ class Repository:
             d["professor"] = json.loads(d["professor"])
             out.append(d)
         return out
+
+    # ------------------------------------------------------------------- outreach
+    def ensure_outreach_for_draft(
+        self,
+        draft_id: str,
+        gmail_thread_id: str = "",
+        calendar_event_id: str = "",
+    ) -> dict:
+        row = self.conn.execute(
+            "SELECT d.*, s.profile_id, s.professor_id, s.professor, s.id AS shortlist_id "
+            "FROM drafts d JOIN shortlists s ON d.shortlist_id=s.id WHERE d.id=?",
+            (draft_id,),
+        ).fetchone()
+        if not row:
+            raise ValueError("draft not found")
+        existing = self.conn.execute(
+            "SELECT * FROM outreach WHERE draft_id=?", (draft_id,)
+        ).fetchone()
+        if existing:
+            fields = {}
+            if gmail_thread_id:
+                fields["gmail_thread_id"] = gmail_thread_id
+            if calendar_event_id:
+                fields["calendar_event_id"] = calendar_event_id
+            if fields:
+                self.update_outreach(existing["id"], fields)
+            return self.get_outreach(existing["id"]) or dict(existing)
+        professor = json.loads(row["professor"] or "{}")
+        oid = _id("ou")
+        now = _now()
+        self._execute(
+            "INSERT INTO outreach (id,profile_id,shortlist_id,draft_id,professor_id,"
+            "professor_name,institution,status,created_at,draft_created_at,"
+            "gmail_thread_id,calendar_event_id,next_action) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                oid,
+                row["profile_id"],
+                row["shortlist_id"],
+                draft_id,
+                row["professor_id"],
+                professor.get("name", ""),
+                professor.get("institution", ""),
+                "draft_saved",
+                now,
+                now,
+                gmail_thread_id,
+                calendar_event_id,
+                "Send the draft from Gmail, then schedule the 10-day follow-up.",
+            ),
+        )
+        self.log_event(draft_id, "outreach_created", {"outreach_id": oid})
+        return self.get_outreach(oid)  # type: ignore[return-value]
+
+    def get_outreach(self, outreach_id: str) -> dict | None:
+        row = self.conn.execute(
+            "SELECT * FROM outreach WHERE id=?", (outreach_id,)
+        ).fetchone()
+        return dict(row) if row else None
+
+    def list_outreach(self, profile_id: str) -> list[dict]:
+        rows = self.conn.execute(
+            "SELECT * FROM outreach WHERE profile_id=? ORDER BY created_at DESC",
+            (profile_id,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def update_outreach(self, outreach_id: str, fields: dict) -> dict:
+        allowed = {
+            "status",
+            "sent_at",
+            "follow_up_at",
+            "reply_at",
+            "reply_label",
+            "suggested_status",
+            "suggested_reply_label",
+            "next_action",
+            "gmail_thread_id",
+            "calendar_event_id",
+            "notes",
+        }
+        updates = {k: v for k, v in fields.items() if k in allowed}
+        if not updates:
+            return self.get_outreach(outreach_id) or {}
+        assignments = ", ".join(f"{key}=?" for key in updates)
+        self._execute(
+            f"UPDATE outreach SET {assignments} WHERE id=?",
+            tuple(updates.values()) + (outreach_id,),
+        )
+        return self.get_outreach(outreach_id) or {}
+
+    def confirm_reply(self, outreach_id: str, status: str, reply_label: str = "") -> dict:
+        return self.update_outreach(
+            outreach_id,
+            {
+                "status": status,
+                "reply_label": reply_label or None,
+                "suggested_status": None,
+                "suggested_reply_label": None,
+            },
+        )
+
+    # --------------------------------------------------------------- data rights
+    def delete_profile_data(self, profile_id: str) -> dict:
+        """Delete every row and uploaded file for one profile (delete-my-data)."""
+        profile = self.get_profile(profile_id)
+        if not profile:
+            return {"deleted": False, "reason": "profile not found"}
+        draft_rows = self.conn.execute(
+            "SELECT d.id FROM drafts d JOIN shortlists s ON d.shortlist_id=s.id "
+            "WHERE s.profile_id=?",
+            (profile_id,),
+        ).fetchall()
+        draft_ids = [r["id"] for r in draft_rows]
+        with self._lock:
+            self.conn.execute(
+                "DELETE FROM events WHERE draft_id IN (SELECT d.id FROM drafts d "
+                "JOIN shortlists s ON d.shortlist_id=s.id WHERE s.profile_id=?)",
+                (profile_id,),
+            )
+            self.conn.execute("DELETE FROM outreach WHERE profile_id=?", (profile_id,))
+            self.conn.execute(
+                "DELETE FROM drafts WHERE shortlist_id IN "
+                "(SELECT id FROM shortlists WHERE profile_id=?)",
+                (profile_id,),
+            )
+            self.conn.execute(
+                "DELETE FROM explanations WHERE shortlist_id IN "
+                "(SELECT id FROM shortlists WHERE profile_id=?)",
+                (profile_id,),
+            )
+            self.conn.execute("DELETE FROM shortlists WHERE profile_id=?", (profile_id,))
+            self.conn.execute("DELETE FROM targets WHERE profile_id=?", (profile_id,))
+            self.conn.execute("DELETE FROM profiles WHERE id=?", (profile_id,))
+            self.conn.commit()
+        removed_files = []
+        for folder, pattern in (
+            (config.UPLOADS, f"*{profile_id}*"),
+            (config.OUTBOX, "local-*.json"),
+        ):
+            if not folder.exists():
+                continue
+            for path in folder.glob(pattern):
+                try:
+                    if folder == config.OUTBOX and path.stem not in draft_ids:
+                        continue
+                    path.unlink()
+                    removed_files.append(str(path))
+                except OSError:
+                    pass
+        return {
+            "deleted": True,
+            "profile_id": profile_id,
+            "drafts": len(draft_ids),
+            "files_removed": removed_files,
+        }
+
+    def export_profile_data(self, profile_id: str) -> dict:
+        profile = self.get_profile(profile_id)
+        if not profile:
+            raise ValueError("profile not found")
+        return {
+            "profile": profile,
+            "targets": self.get_targets(profile_id),
+            "shortlist": self.get_shortlist(profile_id),
+            "drafts": self.drafts_for_profile(profile_id),
+            "outreach": self.list_outreach(profile_id),
+            "events": [e for e in self.events(500) if e.get("draft_id") in {
+                d["id"] for d in self.drafts_for_profile(profile_id)
+            }],
+        }
 
     # --------------------------------------------------------------------- events
     def log_event(self, draft_id: str | None, kind: str, detail: Any) -> None:

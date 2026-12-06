@@ -11,3 +11,21 @@ data/outbox/
 data/uploads/
 results/*.json
 results/*.jsonl
+# Keep the small evaluation artifacts the UI and documentation need.
+!results/dashboard.json
+!results/t1_summary.json
+!results/t2_summary.json
+!results/f4_summary.json
+!results/t3_summary.json
+!results/t4_summary.json
+!results/trace_summary.json
+!results/provider_status.json
+!results/error_analysis_summary.json
+!results/t4_lora_summary.json
+results/traces.jsonl
+models/
+web/node_modules/
+web/.next/
+web/.env
+web/.env.local
+*.log

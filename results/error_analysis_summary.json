@@ -1,0 +1,12 @@
+{
+  "task": "Error analysis",
+  "total_cases": 64,
+  "groups": {
+    "no_claims": 60,
+    "reply_misclassification": 4
+  },
+  "fixes": {
+    "no_claims": "The draft made no verifiable claim about the professor. Require at least one cited sentence in the prompt and block empty-evidence drafts.",
+    "reply_misclassification": "Review and add a targeted guardrail."
+  }
+}

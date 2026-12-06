@@ -20,7 +20,7 @@ from .llm import get_provider
 from .retrieval import rank_papers
 from .schemas import Claim, EmailDraft, Profile
 from .text import sentences, strip_citations, truncate, word_count
-from .verify import Verifier
+from .verify import Verifier, is_professor_claim
 
 SYSTEM = (
     "You write short, specific academic outreach emails for a graduate applicant. "
@@ -70,19 +70,7 @@ def _evidence_block(papers: list[Paper]) -> str:
 
 
 def _is_professor_claim(sentence: str) -> bool:
-    s = sentence.strip()
-    if not s or s.endswith("?") or len(s) < 20:
-        return False
-    if re.search(config.CITATION_RE, s):
-        return True
-    if re.search(
-        r"\b(your (recent )?(work|research|paper|group|lab|study|project)|"
-        r"you (have|developed|showed|study|studied|work|proposed|introduced|found)|"
-        r"prof(essor)?\.?\s+[A-Z][a-z]+'s (work|research))",
-        s,
-    ):
-        return True
-    return False
+    return is_professor_claim(sentence)
 
 
 def extract_claims(body: str, evidence_ids: set[str], profile_text: str = "") -> list[Claim]:
@@ -154,8 +142,8 @@ def _extractive(
     return subject, "\n\n".join(paras)
 
 
-def _call_model(prompt: str, max_tokens: int = 420):
-    provider = get_provider()
+def _call_model(prompt: str, max_tokens: int = 420, provider=None):
+    provider = provider or get_provider()
     if provider is None:
         return None
     return provider.generate(prompt, SYSTEM, max_tokens=max_tokens)
@@ -169,8 +157,11 @@ def draft_email(
     degree: str = "MS",
     intake: str = "Fall 2027",
     verifier: Verifier | None = None,
+    provider=None,
+    use_model: bool = True,
 ) -> EmailDraft:
-    verifier = verifier or Verifier()
+    verifier = verifier or Verifier(provider=provider)
+    active_provider = (provider if provider is not None else get_provider()) if use_model else None
     # Keep judge cost and latency local to this email even when a verifier is
     # reused by a service or evaluation run.
     verifier.last_meta = {
@@ -198,9 +189,10 @@ def draft_email(
                 intake=intake,
                 banned="; ".join(config.BANNED_PHRASES[:5]),
                 feedback=feedback,
-            )
+            ),
+            provider=active_provider,
         )
-        if res is None:
+        if res is None or not res.text:
             return _extractive(profile, professor, evidence, degree, intake)
         cost += res.cost_usd
         tokens_in += res.input_tokens
@@ -216,7 +208,7 @@ def draft_email(
     unsupported = sum(1 for c in claims if not c.supported)
     regenerated = False
 
-    if mode == "rag_verified" and unsupported and get_provider() is not None:
+    if mode == "rag_verified" and unsupported and active_provider is not None:
         bad = [c.text for c in claims if not c.supported][:4]
         feedback = (
             "\nREWRITE REQUIRED. These sentences were not supported by the cited abstracts:\n- "

@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 from .llm import get_provider, parse_json
 from .schemas import Education, Profile
+from .safety import sanitize_untrusted_text
 
 DEGREE_WORDS = (
     "bachelor",
@@ -209,20 +210,28 @@ def merge(primary: Profile, fallback: Profile) -> Profile:
     return Profile(**data)
 
 
-def extract_profile(text: str) -> tuple[Profile, ExtractionMeta]:
+def extract_profile(text: str, provider=None) -> tuple[Profile, ExtractionMeta]:
     fallback = rule_profile(text)
     meta = ExtractionMeta()
-    provider = get_provider()
+    provider = provider or get_provider()
+    cleaned_text, injection_matches = sanitize_untrusted_text(text)
+    if injection_matches:
+        meta.warnings.append("Removed instruction-like text found in CV")
     if provider is None or not text.strip():
         meta.used_fallback = True
         meta.schema_valid = True
         return fallback, meta
-    prompt = PROMPT.format(cv=text[:9000])
+    prompt = PROMPT.format(cv=cleaned_text[:9000])
     result = provider.generate(prompt, SYSTEM, max_tokens=900, json_mode=True)
     meta.provider, meta.model = result.provider, result.model
     meta.latency_ms = result.latency_ms
     meta.input_tokens, meta.output_tokens = result.input_tokens, result.output_tokens
     meta.cost_usd = result.cost_usd
+    if not result.text:
+        meta.warnings.append(result.error or "model returned no text")
+        meta.used_fallback = True
+        meta.schema_valid = True
+        return fallback, meta
     try:
         parsed = parse_json(result.text)
         profile = Profile(**parsed)
