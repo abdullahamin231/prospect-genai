@@ -5,7 +5,7 @@
   "openrouter_key": false,
   "anthropic_key": false,
   "ollama": false,
-  "last_error": "",
+  "last_error": "GEMINI_API_KEY is not set; PROSPECT_LLM_API_KEY / PROSPECT_LLM_BASE_URL are not set; OPENROUTER_API_KEY is not set; Ollama not reachable at http://127.0.0.1:11434; local model unavailable: No module named 'torch'",
   "model": {
     "gemini": "gemini-2.5-flash",
     "openai": "gpt-4o-mini",

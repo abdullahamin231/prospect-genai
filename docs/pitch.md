@@ -95,7 +95,7 @@ Mishal Fatima and Abdullah Amin, CS undergraduates at FAST-NUCES, supervised by
 Dr. Akhtar Jamil. We built the product, the evaluation harness and the
 documentation; the repository shows each component and its measured result.
 
-**Contact:** [team email] · [demo URL] · [GitHub]
+**Contact:** `abdullahamin231@gmail.com` · Demo URL: **to be added after VPS deployment** · [GitHub](https://github.com/abdullahamin231/prospect-genai)
 
 ## Lean Canvas appendix
 

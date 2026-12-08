@@ -1,0 +1,46 @@
+{
+  "events": 194,
+  "by_kind": {
+    "llm": {
+      "events": 194,
+      "successful_events": 148,
+      "p50_latency_ms": 2440.9,
+      "p95_latency_ms": 5382.9,
+      "mean_latency_ms": 2825.0,
+      "p50_latency_ms_success": 1657.7,
+      "p95_latency_ms_success": 4291.8,
+      "cost_usd": 0.059497,
+      "input_tokens": 71748,
+      "output_tokens": 15189,
+      "failure_rate": 0.2371
+    }
+  },
+  "by_model": {
+    "google/gemini-2.5-flash": {
+      "events": 35,
+      "successful_events": 0,
+      "p50_latency_ms": 5148.6,
+      "p95_latency_ms": 5673.6,
+      "mean_latency_ms": 5211.4,
+      "p50_latency_ms_success": 0.0,
+      "p95_latency_ms_success": 0.0,
+      "cost_usd": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failure_rate": 1.0
+    },
+    "gemini-2.5-flash": {
+      "events": 159,
+      "successful_events": 148,
+      "p50_latency_ms": 1762.8,
+      "p95_latency_ms": 4791.9,
+      "mean_latency_ms": 2299.7,
+      "p50_latency_ms_success": 1657.7,
+      "p95_latency_ms_success": 4291.8,
+      "cost_usd": 0.059497,
+      "input_tokens": 71748,
+      "output_tokens": 15189,
+      "failure_rate": 0.0692
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T09:50:25+00:00",
+  "generated_at": "2026-12-06T14:27:16+00:00",
   "provider": {
     "choice": "auto",
     "gemini_key": false,
@@ -7,7 +7,7 @@
     "openrouter_key": false,
     "anthropic_key": false,
     "ollama": false,
-    "last_error": "",
+    "last_error": "GEMINI_API_KEY is not set; PROSPECT_LLM_API_KEY / PROSPECT_LLM_BASE_URL are not set; OPENROUTER_API_KEY is not set; Ollama not reachable at http://127.0.0.1:11434; local model unavailable: No module named 'torch'",
     "model": {
       "gemini": "gemini-2.5-flash",
       "openai": "gpt-4o-mini",
@@ -35,7 +35,7 @@
         "recall_at_20": 1.0,
         "mrr": 0.9408,
         "ndcg_at_10": 0.9382,
-        "latency_ms": 0.2479
+        "latency_ms": 0.6012
       }
     }
   },
@@ -54,9 +54,9 @@
         "banned_phrase_rate": 0.0,
         "over_length_rate": 0.0,
         "latency": {
-          "mean_ms": 0.2,
-          "p50_ms": 0.2,
-          "p95_ms": 0.3,
+          "mean_ms": 0.4,
+          "p50_ms": 0.4,
+          "p95_ms": 0.6,
           "n": 60
         },
         "cost": {
@@ -75,9 +75,9 @@
         "banned_phrase_rate": 0.0,
         "over_length_rate": 0.0,
         "latency": {
-          "mean_ms": 3.2,
-          "p50_ms": 3.0,
-          "p95_ms": 4.3,
+          "mean_ms": 6.5,
+          "p50_ms": 6.1,
+          "p95_ms": 9.0,
           "n": 60
         },
         "cost": {
@@ -96,9 +96,9 @@
         "banned_phrase_rate": 0.0,
         "over_length_rate": 0.0,
         "latency": {
-          "mean_ms": 3.2,
-          "p50_ms": 3.0,
-          "p95_ms": 4.4,
+          "mean_ms": 6.4,
+          "p50_ms": 6.2,
+          "p95_ms": 9.0,
           "n": 60
         },
         "cost": {
@@ -124,9 +124,9 @@
     "examples_with_valid_citations": 60,
     "examples_with_unsupported_sentences": 0,
     "latency": {
-      "mean_ms": 2.5,
-      "p50_ms": 2.3,
-      "p95_ms": 3.5,
+      "mean_ms": 4.1,
+      "p50_ms": 3.7,
+      "p95_ms": 6.4,
       "n": 60
     },
     "cost": {
@@ -137,39 +137,22 @@
   },
   "t3": {
     "task": "T3 drafting model comparison",
-    "examples_per_model": 10,
+    "examples_per_model": 20,
     "models_run": [
-      "deterministic",
-      "hf"
+      "deterministic"
     ],
     "skipped": [],
     "models": {
       "deterministic": {
-        "examples": 10,
+        "examples": 20,
         "unsupported_claim_rate": 0.0,
         "verified_rate": 1,
-        "mean_words": 170.6,
+        "mean_words": 169,
         "latency": {
-          "mean_ms": 3.8,
-          "p50_ms": 3.2,
-          "p95_ms": 7.7,
-          "n": 10
-        },
-        "cost": {
-          "mean_usd": 0.0,
-          "total_usd": 0.0
-        }
-      },
-      "hf": {
-        "examples": 10,
-        "unsupported_claim_rate": 0.95,
-        "verified_rate": 0,
-        "mean_words": 131,
-        "latency": {
-          "mean_ms": 29289.3,
-          "p50_ms": 28326.4,
-          "p95_ms": 33143.1,
-          "n": 10
+          "mean_ms": 3.9,
+          "p50_ms": 3.5,
+          "p95_ms": 5.9,
+          "n": 20
         },
         "cost": {
           "mean_usd": 0.0,
@@ -177,7 +160,7 @@
         }
       }
     },
-    "note": "Deterministic is the offline baseline; the hf row is Qwen2.5-7B-Instruct (4-bit) on a Colab Tesla T4. The deterministic row was recomputed locally with PROSPECT_LLM=none."
+    "note": "Deterministic is the offline baseline; model rows require a configured API key or a local model."
   },
   "t4": {
     "task": "T4 reply classification",
@@ -349,9 +332,9 @@
         },
         "n": 150,
         "latency": {
-          "mean_ms": 1068.8,
-          "p50_ms": 1068.8,
-          "p95_ms": 1068.8,
+          "mean_ms": 2350.3,
+          "p50_ms": 2350.3,
+          "p95_ms": 2350.3,
           "n": 1
         },
         "cost": {
@@ -359,30 +342,17 @@
         },
         "note": "trained on the 50-example development split"
       },
+      "deberta_lora": {
+        "skipped": "run scripts/train_reply_lora.py to produce results/t4_lora_predictions.jsonl"
+      },
       "llm_zero_shot": {
         "skipped": "no model provider configured"
       },
       "llm_few_shot": {
         "skipped": "no model provider configured"
-      },
-      "deberta_lora": {
-        "accuracy": 0.2,
-        "macro_f1": 0.0667,
-        "n": 150,
-        "latency": {
-          "mean_ms": 2.6,
-          "p50_ms": 2.6,
-          "p95_ms": 2.6,
-          "n": 150
-        },
-        "cost": {
-          "total_usd": 0.0
-        },
-        "note": "LoRA DeBERTa-v3-small trained on 50 dev replies on a T4; underfits and collapses to one class."
       }
     },
-    "best_macro_f1": 0.9732,
-    "note": "The lexical baseline is strongest at this data scale. LoRA DeBERTa-v3-small was trained on the 50-example dev split and underfits (accuracy 0.20); this is reported as a negative result."
+    "best_macro_f1": 0.9732
   },
   "safety": {
     "task": "Safety and robustness",

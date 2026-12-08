@@ -8,9 +8,9 @@
   "examples_with_valid_citations": 60,
   "examples_with_unsupported_sentences": 0,
   "latency": {
-    "mean_ms": 2.5,
-    "p50_ms": 2.3,
-    "p95_ms": 3.5,
+    "mean_ms": 4.1,
+    "p50_ms": 3.7,
+    "p95_ms": 6.4,
     "n": 60
   },
   "cost": {

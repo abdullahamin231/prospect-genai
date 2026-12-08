@@ -13,9 +13,9 @@
       "banned_phrase_rate": 0.0,
       "over_length_rate": 0.0,
       "latency": {
-        "mean_ms": 0.2,
-        "p50_ms": 0.2,
-        "p95_ms": 0.3,
+        "mean_ms": 0.4,
+        "p50_ms": 0.4,
+        "p95_ms": 0.6,
         "n": 60
       },
       "cost": {
@@ -34,9 +34,9 @@
       "banned_phrase_rate": 0.0,
       "over_length_rate": 0.0,
       "latency": {
-        "mean_ms": 3.2,
-        "p50_ms": 3.0,
-        "p95_ms": 4.3,
+        "mean_ms": 6.5,
+        "p50_ms": 6.1,
+        "p95_ms": 9.0,
         "n": 60
       },
       "cost": {
@@ -55,9 +55,9 @@
       "banned_phrase_rate": 0.0,
       "over_length_rate": 0.0,
       "latency": {
-        "mean_ms": 3.2,
-        "p50_ms": 3.0,
-        "p95_ms": 4.4,
+        "mean_ms": 6.4,
+        "p50_ms": 6.2,
+        "p95_ms": 9.0,
         "n": 60
       },
       "cost": {

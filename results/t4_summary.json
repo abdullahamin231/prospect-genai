@@ -168,9 +168,9 @@
       },
       "n": 150,
       "latency": {
-        "mean_ms": 1068.8,
-        "p50_ms": 1068.8,
-        "p95_ms": 1068.8,
+        "mean_ms": 2350.3,
+        "p50_ms": 2350.3,
+        "p95_ms": 2350.3,
         "n": 1
       },
       "cost": {
@@ -178,28 +178,15 @@
       },
       "note": "trained on the 50-example development split"
     },
+    "deberta_lora": {
+      "skipped": "run scripts/train_reply_lora.py to produce results/t4_lora_predictions.jsonl"
+    },
     "llm_zero_shot": {
       "skipped": "no model provider configured"
     },
     "llm_few_shot": {
       "skipped": "no model provider configured"
-    },
-    "deberta_lora": {
-      "accuracy": 0.2,
-      "macro_f1": 0.0667,
-      "n": 150,
-      "latency": {
-        "mean_ms": 2.6,
-        "p50_ms": 2.6,
-        "p95_ms": 2.6,
-        "n": 150
-      },
-      "cost": {
-        "total_usd": 0.0
-      },
-      "note": "LoRA DeBERTa-v3-small trained on 50 dev replies on a T4; underfits and collapses to one class."
     }
   },
-  "best_macro_f1": 0.9732,
-  "note": "The lexical baseline is strongest at this data scale. LoRA DeBERTa-v3-small was trained on the 50-example dev split and underfits (accuracy 0.20); this is reported as a negative result."
+  "best_macro_f1": 0.9732
 }

@@ -1,0 +1,75 @@
+{
+  "task": "T2 grounded drafting",
+  "model": "deterministic",
+  "examples": 60,
+  "modes": {
+    "no_retrieval": {
+      "examples": 60,
+      "examples_with_claims": 0,
+      "examples_with_unsupported_claims": 0,
+      "unsupported_claim_rate": null,
+      "mean_claims": 0,
+      "mean_words": 74.4,
+      "banned_phrase_rate": 0.0,
+      "over_length_rate": 0.0,
+      "latency": {
+        "mean_ms": 0.4,
+        "p50_ms": 0.4,
+        "p95_ms": 0.6,
+        "n": 60
+      },
+      "cost": {
+        "mean_usd": 0.0,
+        "total_usd": 0.0
+      },
+      "model": "deterministic"
+    },
+    "rag": {
+      "examples": 60,
+      "examples_with_claims": 60,
+      "examples_with_unsupported_claims": 0,
+      "unsupported_claim_rate": 0.0,
+      "mean_claims": 2,
+      "mean_words": 169.9,
+      "banned_phrase_rate": 0.0,
+      "over_length_rate": 0.0,
+      "latency": {
+        "mean_ms": 6.5,
+        "p50_ms": 6.1,
+        "p95_ms": 9.0,
+        "n": 60
+      },
+      "cost": {
+        "mean_usd": 0.0,
+        "total_usd": 0.0
+      },
+      "model": "deterministic"
+    },
+    "rag_verified": {
+      "examples": 60,
+      "examples_with_claims": 60,
+      "examples_with_unsupported_claims": 0,
+      "unsupported_claim_rate": 0.0,
+      "mean_claims": 2,
+      "mean_words": 169.9,
+      "banned_phrase_rate": 0.0,
+      "over_length_rate": 0.0,
+      "latency": {
+        "mean_ms": 6.4,
+        "p50_ms": 6.2,
+        "p95_ms": 9.0,
+        "n": 60
+      },
+      "cost": {
+        "mean_usd": 0.0,
+        "total_usd": 0.0
+      },
+      "model": "deterministic"
+    }
+  },
+  "failure_causes": {
+    "no_claims": 60,
+    "condition_no_retrieval": 60
+  },
+  "note": "Personalization and claim-support ratings are left blank for two human raters."
+}

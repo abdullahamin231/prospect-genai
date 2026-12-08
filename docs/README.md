@@ -25,6 +25,8 @@ This folder is the Assignment 4 documentation set:
 | [product-requirements.md](product-requirements.md) | Pure Product requirements and acceptance criteria |
 | [user-guide.md](user-guide.md) | End-user workflow and deployment runbook |
 | [safety-evaluation.md](safety-evaluation.md) | Prompt-injection and robustness evidence |
+| [product-evaluation-report.md](product-evaluation-report.md) | Pure Product functional, AI and performance evaluation report |
+| [api-documentation.md](api-documentation.md) | Route, validation and OpenAPI documentation |
 
 The repository root [README.md](../README.md) is the quick-start guide.
 

@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PROSPECT Assignment 4 Group Self-Evaluation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 36px; color: #111; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    h2 { font-size: 16px; margin-top: 24px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #777; padding: 6px; vertical-align: top; }
+    th { background: #dde5f2; }
+    .meta td { border: none; padding: 3px 6px; }
+    .score { text-align: center; width: 70px; }
+    .comment { width: 40%; }
+  </style>
+</head>
+<body>
+  <h1>Assignment 4 — Group Self-Evaluation</h1>
+  <table class="meta">
+    <tr><td><b>Group number:</b> __________________</td><td><b>Project track:</b> Pure Product</td></tr>
+    <tr><td><b>Project title:</b> PROSPECT</td><td><b>Evaluator:</b> __________________</td></tr>
+    <tr><td><b>Date and slot:</b> __________________</td><td><b>Deployed link:</b> Pending VPS deployment</td></tr>
+  </table>
+
+  <h2>Group team</h2>
+  <table>
+    <tr><th>Member</th><th>Roll number</th><th>Self-declared contribution</th></tr>
+    <tr><td>Mishal Fatima</td><td>23i-0776</td><td>To be agreed by the team</td></tr>
+    <tr><td>Abdullah Amin</td><td>23i-0691</td><td>To be agreed by the team</td></tr>
+  </table>
+
+  <h2>Stage B — Product Completeness</h2>
+  <table>
+    <tr><th>Checkpoint</th><th>Max</th><th class="score">Self</th><th class="comment">Evidence</th></tr>
+    <tr><td>B1 Core features complete</td><td>8</td><td class="score">8</td><td>F1–F8 implemented and demonstrated locally.</td></tr>
+    <tr><td>B2 End-to-end integration</td><td>5</td><td class="score">5</td><td>Next.js, FastAPI, SQLite, OpenAlex corpus and Gmail/Calendar integrations are linked.</td></tr>
+    <tr><td>B3 Feedback and scope changes</td><td>3</td><td class="score">3</td><td>Assignment 3 scope is completed; Pure Product scope remains unchanged.</td></tr>
+    <tr><td>B4 Robustness in use</td><td>4</td><td class="score">3</td><td>Validation and deterministic fallbacks exist; final VPS/human failure testing remains pending.</td></tr>
+  </table>
+
+  <h2>Stage C — Engineering and Deployment</h2>
+  <table>
+    <tr><th>Checkpoint</th><th>Max</th><th class="score">Self</th><th class="comment">Evidence</th></tr>
+    <tr><td>C1 Git repository</td><td>2</td><td class="score">2</td><td>Organized repository and meaningful commit history.</td></tr>
+    <tr><td>C2 Containerisation</td><td>3</td><td class="score">3</td><td>API and web Dockerfiles plus Docker Compose.</td></tr>
+    <tr><td>C3 Configuration and secrets</td><td>2</td><td class="score">2</td><td>Environment-based configuration; no tracked secret credentials found.</td></tr>
+    <tr><td>C4 CI/CD and testing</td><td>3</td><td class="score">3</td><td>Main GitHub Actions CI runs Python, web and Docker builds.</td></tr>
+    <tr><td>C5 Public deployment</td><td>2</td><td class="score">0</td><td>Deployment will be performed on the team's VPS later; no public link at submission.</td></tr>
+    <tr><td>C6 AI observability</td><td>2</td><td class="score">2</td><td>Local traces and optional Langfuse export record provider, model, latency, cost and errors.</td></tr>
+  </table>
+
+  <h2>Stage D — Extensive AI Evaluation</h2>
+  <table>
+    <tr><th>Checkpoint</th><th>Max</th><th class="score">Self</th><th class="comment">Evidence</th></tr>
+    <tr><td>D1 Evaluation datasets</td><td>3</td><td class="score">2</td><td>Frozen datasets are provided; main quality sets are 60 examples and need scale/limitation justification.</td></tr>
+    <tr><td>D2 Metrics</td><td>3</td><td class="score">3</td><td>nDCG, MRR, macro-F1, correctness, groundedness and latency are reported.</td></tr>
+    <tr><td>D3 Comparison of alternatives</td><td>4</td><td class="score">3</td><td>Retrieval, drafting, model and reply-classification alternatives are compared.</td></tr>
+    <tr><td>D4 Error analysis</td><td>2</td><td class="score">2</td><td>Failures are categorized with examples and fixes.</td></tr>
+    <tr><td>D5 Robustness and safety</td><td>3</td><td class="score">3</td><td>17-case prompt-injection/noisy/malformed suite passes and claim/hallucination guards exist.</td></tr>
+    <tr><td>D6 Human evaluation</td><td>3</td><td class="score">0</td><td>Protocols and sheets are ready, but human ratings/agreements remain pending.</td></tr>
+    <tr><td>D7 Performance and cost</td><td>2</td><td class="score">2</td><td>p50/p95 latency and $0 or trace-based cost are reported.</td></tr>
+  </table>
+
+  <h2>Stage E — Pure Product Evidence</h2>
+  <table>
+    <tr><th>Checkpoint</th><th>Max</th><th class="score">Self</th><th class="comment">Evidence</th></tr>
+    <tr><td>E1 System description</td><td>4</td><td class="score">4</td><td>Problem, users, workflow and architecture are described in the 4-page paper.</td></tr>
+    <tr><td>E2 AI components and evaluation</td><td>4</td><td class="score">4</td><td>Each AI component and comparison is summarized with evaluation evidence.</td></tr>
+    <tr><td>E3 Demonstration scenario and writing</td><td>4</td><td class="score">4</td><td>IEEE four-page paper, figures and realistic workflow are complete.</td></tr>
+    <tr><td>E4 Product evaluation report</td><td>8</td><td class="score">7</td><td>Full automated report exists; pending human studies prevent full evidence.</td></tr>
+    <tr><td>E5 Product documents</td><td>5</td><td class="score">5</td><td>PRD, API documentation, user guide and deployment runbook are included.</td></tr>
+  </table>
+
+  <h2>Stage F — Shared Documentation and Pitch</h2>
+  <table>
+    <tr><th>Checkpoint</th><th>Max</th><th class="score">Self</th><th class="comment">Evidence</th></tr>
+    <tr><td>F1 README</td><td>1</td><td class="score">1</td><td>Purpose, setup, Docker, tests and repository status are documented.</td></tr>
+    <tr><td>F2 Architecture</td><td>2</td><td class="score">2</td><td>Architecture diagram, components, data model and AI/deterministic split are documented.</td></tr>
+    <tr><td>F3 AI card</td><td>2</td><td class="score">2</td><td>Models, purpose, data, evaluation, limitations, risks and safeguards are documented.</td></tr>
+    <tr><td>F4 Investor pitch</td><td>5</td><td class="score">4</td><td>10 slides contain the required pitch content and Lean Canvas; deployed URL remains pending.</td></tr>
+  </table>
+
+  <h2>Stage G — Demonstration</h2>
+  <table>
+    <tr><th>Checkpoint</th><th>Max</th><th class="score">Self</th><th class="comment">Evidence</th></tr>
+    <tr><td>G1 Demonstration delivery</td><td>3</td><td class="score">3</td><td>Live workflow and difficult/fallback cases will be demonstrated locally and on VPS after deployment.</td></tr>
+  </table>
+
+  <p><b>Honest self-evaluation subtotal: 83/92</b>, excluding the individual viva and pending public deployment evidence.</p>
+  <p><b>Pending before final delivery:</b> VPS deployment URL, human ratings, SUS study, and individual contribution percentages.</p>
+</body>
+</html>

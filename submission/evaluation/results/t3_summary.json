@@ -1,0 +1,27 @@
+{
+  "task": "T3 drafting model comparison",
+  "examples_per_model": 20,
+  "models_run": [
+    "deterministic"
+  ],
+  "skipped": [],
+  "models": {
+    "deterministic": {
+      "examples": 20,
+      "unsupported_claim_rate": 0.0,
+      "verified_rate": 1,
+      "mean_words": 169,
+      "latency": {
+        "mean_ms": 3.9,
+        "p50_ms": 3.5,
+        "p95_ms": 5.9,
+        "n": 20
+      },
+      "cost": {
+        "mean_usd": 0.0,
+        "total_usd": 0.0
+      }
+    }
+  },
+  "note": "Deterministic is the offline baseline; model rows require a configured API key or a local model."
+}
