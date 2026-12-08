@@ -17,6 +17,7 @@ from . import config
 from .auth import identity
 from .corpus import Corpus
 from .llm import provider_status
+from .observability import summarize_traces
 from .pipeline import ProspectService
 from .rerank import rerank_available
 from .retrieval import dense_available
@@ -112,6 +113,12 @@ def providers() -> dict:
     return provider_status()
 
 
+@app.get("/api/observability/summary")
+def observability_summary(limit: int = 500) -> dict:
+    """Return p50/p95 latency, cost, failure/fallback rate, and prompt versions (C6/D7)."""
+    return summarize_traces(limit=limit)
+
+
 @app.get("/api/institutions")
 def institutions() -> list[dict]:
     return service.corpus.institutions
@@ -145,6 +152,15 @@ def get_profile(profile_id: str) -> dict:
     if not row:
         raise HTTPException(status_code=404, detail="Profile not found.")
     return row
+
+
+@app.delete("/api/profiles/{profile_id}")
+def delete_profile(profile_id: str) -> dict:
+    """Delete all database rows and uploaded CV files for a profile (Requirement R8)."""
+    try:
+        return service.delete_profile(profile_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.put("/api/profiles/{profile_id}/confirm")

@@ -17,6 +17,7 @@ from . import config
 
 BASE = "https://api.openalex.org"
 MAILTO = os.getenv("OPENALEX_MAILTO", "prospect-demo@example.com")
+API_KEY = os.getenv("OPENALEX_API_KEY", "").strip()
 
 
 def short_id(url: str | None) -> str | None:
@@ -39,11 +40,14 @@ class OpenAlexClient:
         self.cache.mkdir(parents=True, exist_ok=True)
 
     def _get(self, path: str, params: dict) -> dict:
-        url = f"{BASE}/{path}?{urllib.parse.urlencode(params)}"
+        query = dict(params)
+        if API_KEY and "api_key" not in query:
+            query["api_key"] = API_KEY
+        url = f"{BASE}/{path}?{urllib.parse.urlencode(query)}"
         key = hashlib.sha256(url.encode()).hexdigest()[:20]
         cached = self.cache / f"{key}.json"
         if cached.exists():
-            return json.loads(cached.read_text())
+            return json.loads(cached.read_text(encoding="utf-8"))
         req = urllib.request.Request(
             url, headers={"User-Agent": f"prospect-a3 (mailto:{MAILTO})"}
         )
@@ -51,7 +55,7 @@ class OpenAlexClient:
             try:
                 with urllib.request.urlopen(req, timeout=30) as r:
                     data = json.load(r)
-                cached.write_text(json.dumps(data))
+                cached.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
                 time.sleep(0.12)
                 return data
             except Exception:  # noqa: BLE001
@@ -78,7 +82,7 @@ class OpenAlexClient:
             "filter": f"last_known_institutions.id:{institution_id}",
             "search": query,
             "per-page": min(limit, 50),
-            "select": "id,display_name,orcid,works_count,cited_by_count,last_known_institutions,topics,summary_stats,homepage_url",
+            "select": "id,display_name,orcid,works_count,cited_by_count,last_known_institutions,topics,summary_stats",
         }
         r = self._get("authors", params)
         out = []

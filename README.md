@@ -91,6 +91,17 @@ PROSPECT_LLM=none PYTHONPATH=src python -m eval.run_eval --task all --limit 60
 PYTHONPATH=src python -m pytest -q
 ```
 
+The extended harness also covers CV extraction, the T1 retrieval study, T5 and
+agent safety:
+
+```bash
+python eval/build_cv_dataset.py
+python -m eval.eval_t1 --limit 60
+python -m eval.eval_cv
+python -m eval.eval_t5
+python -m eval.eval_agent_safety
+```
+
 | Task | What it measures |
 | --- | --- |
 | T1 | Retrieval: BM25 vs dense vs hybrid vs rerank (nDCG@10, MRR, latency) |
@@ -122,8 +133,13 @@ typecheck/build and both Docker builds.
 docker compose up --build
 ```
 
-API on port 8000, web app on port 3000. See
-[`docs/deployment.md`](docs/deployment.md) for Vercel + hosted API deployment.
+This starts FastAPI (`http://127.0.0.1:8000`), PostgreSQL 16 with `pgvector` (`db/schema_postgres.sql`), Redis, and the Celery worker + beat scheduler. The static demo is on port 8000 and the Next.js app on port 3000. See [`docs/deployment.md`](docs/deployment.md) for Vercel + hosted API deployment.
+
+T1 uses exact OpenAlex topic-ID overlap within an institution as a reproducible
+silver label. It is a proxy for human relevance judgments, not a substitute for
+them. T2 saves the three drafting conditions and leaves two personalization
+rating fields blank in `results/t2_examples.jsonl` for human review. Summaries
+are written under `results/`.
 
 ## Documentation
 

@@ -3,14 +3,44 @@ services:
     build: .
     ports:
       - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
     environment:
       PROSPECT_LLM: ${PROSPECT_LLM:-none}
+      PROSPECT_DATA: /app/data
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       PROSPECT_GMAIL_CREDENTIALS: ${PROSPECT_GMAIL_CREDENTIALS:-}
       PROSPECT_CORS_ORIGINS: http://localhost:3000
+      DATABASE_URL: postgresql://prospect:prospect@db:5432/prospect
+      REDIS_URL: redis://redis:6379/0
     volumes:
       - ./data:/app/data
       - ./results:/app/results
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: ["celery", "-A", "prospect.worker.celery_app", "worker", "--beat", "--loglevel=info"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PROSPECT_LLM: ${PROSPECT_LLM:-none}
+      PROSPECT_DATA: /app/data
+      DATABASE_URL: postgresql://prospect:prospect@db:5432/prospect
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
   web:
     build: ./web
@@ -24,3 +54,33 @@ services:
       PROSPECT_API_URL: http://api:8000
     depends_on:
       - api
+
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: prospect
+      POSTGRES_PASSWORD: prospect
+      POSTGRES_DB: prospect
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema_postgres.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prospect -d prospect"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:

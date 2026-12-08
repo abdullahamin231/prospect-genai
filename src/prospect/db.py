@@ -176,6 +176,51 @@ class Repository:
             (json.dumps(data), int(confirmed), pid),
         )
 
+    def delete_profile(self, pid: str) -> dict[str, int]:
+        """Delete a profile and all dependent rows (Requirement R8: delete-my-data)."""
+        with self._lock:
+            shortlist_ids = [
+                r["id"]
+                for r in self.conn.execute(
+                    "SELECT id FROM shortlists WHERE profile_id=?", (pid,)
+                ).fetchall()
+            ]
+            draft_ids: list[str] = []
+            if shortlist_ids:
+                placeholders = ",".join("?" for _ in shortlist_ids)
+                draft_ids = [
+                    r["id"]
+                    for r in self.conn.execute(
+                        f"SELECT id FROM drafts WHERE shortlist_id IN ({placeholders})",
+                        tuple(shortlist_ids),
+                    ).fetchall()
+                ]
+            counts = {"events": 0, "drafts": 0, "explanations": 0, "shortlists": 0, "targets": 0, "profiles": 0}
+            if draft_ids:
+                ph = ",".join("?" for _ in draft_ids)
+                counts["events"] = self.conn.execute(
+                    f"DELETE FROM events WHERE draft_id IN ({ph})", tuple(draft_ids)
+                ).rowcount
+                counts["drafts"] = self.conn.execute(
+                    f"DELETE FROM drafts WHERE id IN ({ph})", tuple(draft_ids)
+                ).rowcount
+            if shortlist_ids:
+                ph = ",".join("?" for _ in shortlist_ids)
+                counts["explanations"] = self.conn.execute(
+                    f"DELETE FROM explanations WHERE shortlist_id IN ({ph})", tuple(shortlist_ids)
+                ).rowcount
+            counts["shortlists"] = self.conn.execute(
+                "DELETE FROM shortlists WHERE profile_id=?", (pid,)
+            ).rowcount
+            counts["targets"] = self.conn.execute(
+                "DELETE FROM targets WHERE profile_id=?", (pid,)
+            ).rowcount
+            counts["profiles"] = self.conn.execute(
+                "DELETE FROM profiles WHERE id=?", (pid,)
+            ).rowcount
+            self.conn.commit()
+            return counts
+
     # ------------------------------------------------------------------- targets
     def save_targets(self, profile_id: str, data: dict) -> str:
         self._execute("DELETE FROM targets WHERE profile_id=?", (profile_id,))
@@ -502,3 +547,15 @@ class Repository:
             "SELECT * FROM events ORDER BY created_at DESC LIMIT ?", (limit,)
         ).fetchall()
         return [dict(r) for r in rows]
+
+
+def get_repository(path: Path | None = None):
+    """Select PostgreSQL + pgvector when DATABASE_URL is configured, else SQLite."""
+    import os
+
+    dsn = os.getenv("DATABASE_URL", "").strip()
+    if dsn.startswith("postgresql://") or dsn.startswith("postgres://"):
+        from .db_postgres import PostgresRepository
+
+        return PostgresRepository(dsn)
+    return Repository(path)

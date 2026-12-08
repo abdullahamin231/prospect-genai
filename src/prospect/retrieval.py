@@ -125,14 +125,19 @@ class ProfessorIndex:
                         )
                         ranked = [(self.ids[i], fused[i]) for i in order[:k]]
                     else:
-                        rr_order = [pool[j] for j in np.argsort(-np.asarray(rr))]
+                        ranked_idx = list(np.argsort(-np.asarray(rr)))
+                        reranked = [(self.ids[pool[j]], float(rr[j])) for j in ranked_idx]
                         # The reranker only scores its candidate pool; preserve the
-                        # fused-ranking tail when the requested k extends beyond it.
-                        tail = [i for i in order if i not in set(pool)]
-                        ranked = [(self.ids[i], 0.0) for i in rr_order] + [
-                            (self.ids[i], -1.0) for i in tail
+                        # fused-ranking tail below the lowest reranker score when k
+                        # extends beyond it.
+                        pool_set = set(pool)
+                        tail = [i for i in order if i not in pool_set]
+                        floor = (min(rr) - 1.0) if rr else -1.0
+                        tail_ranked = [
+                            (self.ids[i], floor - 1e-4 * (pos + 1))
+                            for pos, i in enumerate(tail)
                         ]
-                        ranked = ranked[:k]
+                        ranked = (reranked + tail_ranked)[:k]
             else:
                 raise ValueError(f"unknown method {method}")
         self.timings[method] = (time.perf_counter() - t0) * 1000

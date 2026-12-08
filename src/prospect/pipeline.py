@@ -12,8 +12,8 @@ from . import config
 from .agent import DiscoveryAgent
 from .calendar import CalendarClient
 from .corpus import Corpus, Professor
-from .cv import extract_profile, extract_text
-from .db import Repository
+from .cv import extract_profile, extract_profile_from_pdf, extract_text
+from .db import Repository, get_repository
 from .draft import draft_email
 from .explain import generate_explanation
 from .gmail import GmailClient
@@ -47,7 +47,7 @@ class ProspectService:
         corpus: Corpus | None = None,
         gmail: GmailClient | None = None,
     ):
-        self.repo = repo or Repository()
+        self.repo = repo or get_repository()
         self.corpus = corpus or Corpus()
         self.agent = DiscoveryAgent(self.corpus)
         self.gmail = gmail or GmailClient()
@@ -58,11 +58,23 @@ class ProspectService:
     def create_profile(self, pdf_bytes: bytes, filename: str, user_id: str = "") -> dict:
         user_id = user_id or self.repo.ensure_demo_user()
         text = extract_text(pdf_bytes)
-        if not text.strip():
-            raise ValueError("No text layer found in the PDF. Scanned CVs need the multimodal fallback.")
-        profile, meta = extract_profile(text)
-        pid = self.repo.create_profile(user_id, filename, text, profile.model_dump(), meta.__dict__)
+        profile, meta = extract_profile_from_pdf(pdf_bytes, text=text)
+        pid = self.repo.create_profile(user_id, filename, text or "[scanned-pdf]", profile.model_dump(), meta.__dict__)
+        upload_path = config.UPLOADS / f"{pid}.pdf"
+        upload_path.write_bytes(pdf_bytes)
         return self.repo.get_profile(pid)
+
+    def delete_profile(self, profile_id: str) -> dict:
+        """Delete all DB rows and uploaded CV files for a profile (Requirement R8)."""
+        if not self.repo.get_profile(profile_id):
+            raise ValueError("profile not found")
+        counts = self.repo.delete_profile(profile_id)
+        file_deleted = False
+        upload_path = config.UPLOADS / f"{profile_id}.pdf"
+        if upload_path.exists():
+            upload_path.unlink()
+            file_deleted = True
+        return {"deleted": True, "profile_id": profile_id, "rows_deleted": counts, "file_deleted": file_deleted}
 
     def confirm_profile(self, profile_id: str, data: dict) -> dict:
         profile = Profile(**data)
@@ -103,6 +115,7 @@ class ProspectService:
         items = []
         for (pid, _), fit in zip(ranked, fits):
             prof = self.corpus.professors[pid]
+            inactive = prof.is_inactive(now_year)
             recency = 0.5 ** (max(0, now_year - prof.last_pub_year) / config.RECENCY_HALF_LIFE_YEARS)
             activity = min(1.0, prof.works_count / config.ACTIVITY_SATURATION)
             score = (
@@ -110,9 +123,14 @@ class ProspectService:
                 + config.SCORE_WEIGHTS["recency"] * recency
                 + config.SCORE_WEIGHTS["activity"] * activity
             )
+            if inactive:
+                # Safeguard (Section 11): down-rank authors with no paper in >3 years
+                score *= 0.7
+            prof_dict = prof.to_dict()
+            prof_dict["inactive"] = inactive
             items.append(
                 {
-                    "professor": prof.to_dict(),
+                    "professor": prof_dict,
                     "score": round(score, 4),
                     "fit": round(fit, 4),
                     "recency": round(recency, 4),

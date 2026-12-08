@@ -9,6 +9,8 @@ data/*.sqlite3
 data/cache/
 data/outbox/
 data/uploads/
+data/eval_sets/
+*.egg-info/
 results/*.json
 results/*.jsonl
 # Keep the small evaluation artifacts the UI and documentation need.
